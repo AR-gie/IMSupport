@@ -1,0 +1,13 @@
+Target,Model,Top_K,RMSE,MAE,WAPE,WAPE_accuracy,Training_top_SKU_share,Test_tail_WAPE
+gross,Whole-series SARIMA,,11943.55,7518.03,0.354826,0.645174,,
+gross,Whole-series Prophet,,11813.05,7392.16,0.348885,0.651115,,
+gross,Whole-series Seasonal Naive,,14756.96,10272.61,0.484833,0.515167,,
+gross,Pooled SKU Extra Trees + tail SARIMA,50.0,12050.59,7579.02,0.357705,0.642295,0.230395,0.367103
+gross,Pooled SKU Extra Trees + tail SARIMA,100.0,11842.09,7387.56,0.348668,0.651332,0.33175,0.376301
+gross,Pooled SKU Extra Trees + tail SARIMA,200.0,11110.18,6863.45,0.323932,0.676068,0.467409,0.347158
+cancellation_adjusted,Whole-series SARIMA,,9028.17,6559.0,0.322044,0.677956,,
+cancellation_adjusted,Whole-series Prophet,,9011.53,6511.72,0.319722,0.680278,,
+cancellation_adjusted,Whole-series Seasonal Naive,,12499.13,9475.95,0.465265,0.534735,,
+cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,50.0,9188.21,6646.23,0.326327,0.673673,0.214019,0.335923
+cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,100.0,9043.5,6522.98,0.320276,0.679724,0.317056,0.341712
+cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,200.0,8609.97,6231.85,0.305981,0.694019,0.455432,0.3205

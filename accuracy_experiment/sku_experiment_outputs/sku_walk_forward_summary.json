@@ -1,0 +1,130 @@
+{
+  "origins": [
+    "2011-06-06",
+    "2011-08-05",
+    "2011-10-04"
+  ],
+  "top_k": 200,
+  "SKU_method": "last-week same-weekday repeat, with SARIMA tail",
+  "selection_note": "Top-K=200 was selected in the preliminary 70/30 experiment. Three non-overlapping 60-day-spaced origins are used to keep this validation tractable; it is diagnostic, not a final independent holdout.",
+  "results": [
+    {
+      "Horizon_days": 30,
+      "Model": "Whole-series SARIMA",
+      "RMSE": 7171.89,
+      "MAE": 5137.0,
+      "WAPE": 0.331186,
+      "WAPE_accuracy": 0.668814
+    },
+    {
+      "Horizon_days": 30,
+      "Model": "Whole-series Prophet",
+      "RMSE": 6456.95,
+      "MAE": 4684.38,
+      "WAPE": 0.302006,
+      "WAPE_accuracy": 0.697994
+    },
+    {
+      "Horizon_days": 30,
+      "Model": "SKU top 200 seasonal naive + tail SARIMA",
+      "RMSE": 6942.66,
+      "MAE": 4919.08,
+      "WAPE": 0.317137,
+      "WAPE_accuracy": 0.682863
+    }
+  ],
+  "folds": [
+    {
+      "Origin": "2011-06-06",
+      "Train_days": 187,
+      "Model": "Whole-series SARIMA",
+      "Top_training_SKU_share": null,
+      "RMSE": 4783.42,
+      "MAE": 3400.39,
+      "WAPE": 0.261806,
+      "WAPE_accuracy": 0.738194
+    },
+    {
+      "Origin": "2011-06-06",
+      "Train_days": 187,
+      "Model": "Whole-series Prophet",
+      "Top_training_SKU_share": null,
+      "RMSE": 5043.79,
+      "MAE": 3856.55,
+      "WAPE": 0.296927,
+      "WAPE_accuracy": 0.703073
+    },
+    {
+      "Origin": "2011-06-06",
+      "Train_days": 187,
+      "Model": "SKU top 200 seasonal naive + tail SARIMA",
+      "Top_training_SKU_share": 0.469768,
+      "RMSE": 6173.37,
+      "MAE": 4471.78,
+      "WAPE": 0.344296,
+      "WAPE_accuracy": 0.655704
+    },
+    {
+      "Origin": "2011-08-05",
+      "Train_days": 247,
+      "Model": "Whole-series SARIMA",
+      "Top_training_SKU_share": null,
+      "RMSE": 9111.9,
+      "MAE": 7166.54,
+      "WAPE": 0.562596,
+      "WAPE_accuracy": 0.437404
+    },
+    {
+      "Origin": "2011-08-05",
+      "Train_days": 247,
+      "Model": "Whole-series Prophet",
+      "Top_training_SKU_share": null,
+      "RMSE": 6910.29,
+      "MAE": 5117.0,
+      "WAPE": 0.401701,
+      "WAPE_accuracy": 0.598299
+    },
+    {
+      "Origin": "2011-08-05",
+      "Train_days": 247,
+      "Model": "SKU top 200 seasonal naive + tail SARIMA",
+      "Top_training_SKU_share": 0.457075,
+      "RMSE": 7807.24,
+      "MAE": 5457.64,
+      "WAPE": 0.428442,
+      "WAPE_accuracy": 0.571558
+    },
+    {
+      "Origin": "2011-10-04",
+      "Train_days": 307,
+      "Model": "Whole-series SARIMA",
+      "Top_training_SKU_share": null,
+      "RMSE": 6957.02,
+      "MAE": 4844.06,
+      "WAPE": 0.232819,
+      "WAPE_accuracy": 0.767181
+    },
+    {
+      "Origin": "2011-10-04",
+      "Train_days": 307,
+      "Model": "Whole-series Prophet",
+      "Top_training_SKU_share": null,
+      "RMSE": 7203.09,
+      "MAE": 5079.6,
+      "WAPE": 0.24414,
+      "WAPE_accuracy": 0.75586
+    },
+    {
+      "Origin": "2011-10-04",
+      "Train_days": 307,
+      "Model": "SKU top 200 seasonal naive + tail SARIMA",
+      "Top_training_SKU_share": 0.442111,
+      "RMSE": 6748.19,
+      "MAE": 4827.83,
+      "WAPE": 0.232039,
+      "WAPE_accuracy": 0.767961
+    }
+  ],
+  "target_definition": "positive sales excluding exact quick cancellations",
+  "matched_pairs": 453
+}

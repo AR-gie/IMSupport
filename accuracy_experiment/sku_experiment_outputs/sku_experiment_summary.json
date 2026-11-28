@@ -1,0 +1,175 @@
+{
+  "experiment": "Transaction correction and SKU-aware pooled forecasts",
+  "train_share": 0.7,
+  "train_days": 261,
+  "test_days": 113,
+  "train_period": [
+    "2010-12-01",
+    "2011-08-18"
+  ],
+  "test_period": [
+    "2011-08-19",
+    "2011-12-09"
+  ],
+  "quick_cancellation_matching": {
+    "sale_lines_before_matching": 524878,
+    "sale_lines_removed": 453,
+    "unique_cancellations_matched": 453,
+    "matched_units_removed": 172782.0,
+    "match_rule": "Exact customer, StockCode, unit price and quantity; cancellation within one hour after an earlier sale; one-to-one line matching."
+  },
+  "data_targets": [
+    {
+      "Target": "Gross positive invoices",
+      "Total_units": 5572420.0,
+      "Max_daily_units": 93949.0,
+      "Max_date": "2011-12-09",
+      "Zero_days": 69,
+      "Dec_9_units": 93949.0,
+      "Jan_18_units": 82964.0
+    },
+    {
+      "Target": "Excluding quick matched cancellations",
+      "Total_units": 5399638.0,
+      "Max_daily_units": 47236.0,
+      "Max_date": "2011-11-14",
+      "Zero_days": 69,
+      "Dec_9_units": 12954.0,
+      "Jan_18_units": 8743.0
+    }
+  ],
+  "model_results": [
+    {
+      "Target": "gross",
+      "Model": "Whole-series SARIMA",
+      "Top_K": NaN,
+      "RMSE": 11943.55,
+      "MAE": 7518.03,
+      "WAPE": 0.354826,
+      "WAPE_accuracy": 0.645174,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "gross",
+      "Model": "Whole-series Prophet",
+      "Top_K": NaN,
+      "RMSE": 11813.05,
+      "MAE": 7392.16,
+      "WAPE": 0.348885,
+      "WAPE_accuracy": 0.651115,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "gross",
+      "Model": "Whole-series Seasonal Naive",
+      "Top_K": NaN,
+      "RMSE": 14756.96,
+      "MAE": 10272.61,
+      "WAPE": 0.484833,
+      "WAPE_accuracy": 0.515167,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "gross",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 50.0,
+      "RMSE": 12050.59,
+      "MAE": 7579.02,
+      "WAPE": 0.357705,
+      "WAPE_accuracy": 0.642295,
+      "Training_top_SKU_share": 0.230395,
+      "Test_tail_WAPE": 0.367103
+    },
+    {
+      "Target": "gross",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 100.0,
+      "RMSE": 11842.09,
+      "MAE": 7387.56,
+      "WAPE": 0.348668,
+      "WAPE_accuracy": 0.651332,
+      "Training_top_SKU_share": 0.33175,
+      "Test_tail_WAPE": 0.376301
+    },
+    {
+      "Target": "gross",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 200.0,
+      "RMSE": 11110.18,
+      "MAE": 6863.45,
+      "WAPE": 0.323932,
+      "WAPE_accuracy": 0.676068,
+      "Training_top_SKU_share": 0.467409,
+      "Test_tail_WAPE": 0.347158
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Whole-series SARIMA",
+      "Top_K": NaN,
+      "RMSE": 9028.17,
+      "MAE": 6559.0,
+      "WAPE": 0.322044,
+      "WAPE_accuracy": 0.677956,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Whole-series Prophet",
+      "Top_K": NaN,
+      "RMSE": 9011.53,
+      "MAE": 6511.72,
+      "WAPE": 0.319722,
+      "WAPE_accuracy": 0.680278,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Whole-series Seasonal Naive",
+      "Top_K": NaN,
+      "RMSE": 12499.13,
+      "MAE": 9475.95,
+      "WAPE": 0.465265,
+      "WAPE_accuracy": 0.534735,
+      "Training_top_SKU_share": NaN,
+      "Test_tail_WAPE": NaN
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 50.0,
+      "RMSE": 9188.21,
+      "MAE": 6646.23,
+      "WAPE": 0.326327,
+      "WAPE_accuracy": 0.673673,
+      "Training_top_SKU_share": 0.214019,
+      "Test_tail_WAPE": 0.335923
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 100.0,
+      "RMSE": 9043.5,
+      "MAE": 6522.98,
+      "WAPE": 0.320276,
+      "WAPE_accuracy": 0.679724,
+      "Training_top_SKU_share": 0.317056,
+      "Test_tail_WAPE": 0.341712
+    },
+    {
+      "Target": "cancellation_adjusted",
+      "Model": "Pooled SKU Extra Trees + tail SARIMA",
+      "Top_K": 200.0,
+      "RMSE": 8609.97,
+      "MAE": 6231.85,
+      "WAPE": 0.305981,
+      "WAPE_accuracy": 0.694019,
+      "Training_top_SKU_share": 0.455432,
+      "Test_tail_WAPE": 0.3205
+    }
+  ]
+}

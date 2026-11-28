@@ -1,0 +1,238 @@
+{
+  "experiment": "More isolated experiments",
+  "seed": 42,
+  "walk_forward": "expanding window, 30-day horizons",
+  "origins": [
+    "2011-08-19",
+    "2011-09-18",
+    "2011-10-18",
+    "2011-11-17"
+  ],
+  "sarima_tuning_winner": {
+    "order": "(1, 1, 1)",
+    "seasonal": "(1, 1, 1, 7)"
+  },
+  "prophet_tuning_winner": {
+    "changepoint_prior_scale": 0.03,
+    "UK_holidays": true
+  },
+  "benchmark": [
+    {
+      "Model": "Equal Ensemble",
+      "RMSE": 7004.22,
+      "MAE": 5206.42,
+      "R2": 0.6677,
+      "WAPE": 0.253591,
+      "Accuracy_WAPE": 0.746409,
+      "Open_MAPE": 0.26857,
+      "Open_Accuracy_MAPE": 0.73143
+    },
+    {
+      "Model": "Rolling Inverse-WAPE Ensemble",
+      "RMSE": 7004.01,
+      "MAE": 5216.54,
+      "R2": 0.6677,
+      "WAPE": 0.254084,
+      "Accuracy_WAPE": 0.745916,
+      "Open_MAPE": 0.269337,
+      "Open_Accuracy_MAPE": 0.730663
+    },
+    {
+      "Model": "Extra Trees",
+      "RMSE": 7102.24,
+      "MAE": 5279.64,
+      "R2": 0.6584,
+      "WAPE": 0.257157,
+      "Accuracy_WAPE": 0.742843,
+      "Open_MAPE": 0.273262,
+      "Open_Accuracy_MAPE": 0.726738
+    },
+    {
+      "Model": "SARIMA",
+      "RMSE": 6962.1,
+      "MAE": 5287.28,
+      "R2": 0.6717,
+      "WAPE": 0.257529,
+      "Accuracy_WAPE": 0.742471,
+      "Open_MAPE": 0.29651,
+      "Open_Accuracy_MAPE": 0.70349
+    },
+    {
+      "Model": "Direct Extra Trees",
+      "RMSE": 7365.6,
+      "MAE": 5426.13,
+      "R2": 0.6326,
+      "WAPE": 0.264292,
+      "Accuracy_WAPE": 0.735708,
+      "Open_MAPE": 0.26978,
+      "Open_Accuracy_MAPE": 0.73022
+    },
+    {
+      "Model": "Prophet",
+      "RMSE": 8015.36,
+      "MAE": 5848.92,
+      "R2": 0.5649,
+      "WAPE": 0.284885,
+      "Accuracy_WAPE": 0.715115,
+      "Open_MAPE": 0.27398,
+      "Open_Accuracy_MAPE": 0.72602
+    },
+    {
+      "Model": "Naive",
+      "RMSE": 15668.58,
+      "MAE": 11918.41,
+      "R2": -0.6628,
+      "WAPE": 0.580514,
+      "Accuracy_WAPE": 0.419486,
+      "Open_MAPE": 0.780988,
+      "Open_Accuracy_MAPE": 0.219012
+    }
+  ],
+  "sarima_tuning_top5": [
+    {
+      "order": "(1, 1, 1)",
+      "seasonal": "(1, 1, 1, 7)",
+      "RMSE": 5235.35,
+      "MAE": 3623.16,
+      "R2": 0.6431,
+      "WAPE": 0.272237,
+      "Accuracy_WAPE": 0.727763,
+      "Open_MAPE": 0.372928,
+      "Open_Accuracy_MAPE": 0.627072
+    },
+    {
+      "order": "(1, 1, 1)",
+      "seasonal": "(0, 1, 1, 7)",
+      "RMSE": 6067.01,
+      "MAE": 4049.51,
+      "R2": 0.5208,
+      "WAPE": 0.304271,
+      "Accuracy_WAPE": 0.695729,
+      "Open_MAPE": 0.34396,
+      "Open_Accuracy_MAPE": 0.65604
+    },
+    {
+      "order": "(1, 1, 2)",
+      "seasonal": "(0, 1, 1, 7)",
+      "RMSE": 6271.43,
+      "MAE": 4174.56,
+      "R2": 0.4879,
+      "WAPE": 0.313667,
+      "Accuracy_WAPE": 0.686333,
+      "Open_MAPE": 0.335614,
+      "Open_Accuracy_MAPE": 0.664386
+    },
+    {
+      "order": "(1, 1, 2)",
+      "seasonal": "(1, 1, 1, 7)",
+      "RMSE": 6347.18,
+      "MAE": 4227.95,
+      "R2": 0.4755,
+      "WAPE": 0.317679,
+      "Accuracy_WAPE": 0.682321,
+      "Open_MAPE": 0.336785,
+      "Open_Accuracy_MAPE": 0.663215
+    },
+    {
+      "order": "(1, 1, 1)",
+      "seasonal": "(1, 1, 0, 7)",
+      "RMSE": 6249.0,
+      "MAE": 4342.15,
+      "R2": 0.4916,
+      "WAPE": 0.326259,
+      "Accuracy_WAPE": 0.673741,
+      "Open_MAPE": 0.505896,
+      "Open_Accuracy_MAPE": 0.494104
+    }
+  ],
+  "prophet_tuning": [
+    {
+      "changepoint_prior_scale": 0.03,
+      "UK_holidays": true,
+      "RMSE": 5442.11,
+      "MAE": 3638.21,
+      "R2": 0.6144,
+      "WAPE": 0.273367,
+      "Accuracy_WAPE": 0.726633,
+      "Open_MAPE": 0.304322,
+      "Open_Accuracy_MAPE": 0.695678
+    },
+    {
+      "changepoint_prior_scale": 0.03,
+      "UK_holidays": false,
+      "RMSE": 5540.53,
+      "MAE": 3656.71,
+      "R2": 0.6003,
+      "WAPE": 0.274757,
+      "Accuracy_WAPE": 0.725243,
+      "Open_MAPE": 0.299505,
+      "Open_Accuracy_MAPE": 0.700495
+    },
+    {
+      "changepoint_prior_scale": 0.1,
+      "UK_holidays": false,
+      "RMSE": 5221.53,
+      "MAE": 3707.82,
+      "R2": 0.645,
+      "WAPE": 0.278597,
+      "Accuracy_WAPE": 0.721403,
+      "Open_MAPE": 0.33817,
+      "Open_Accuracy_MAPE": 0.66183
+    },
+    {
+      "changepoint_prior_scale": 0.3,
+      "UK_holidays": false,
+      "RMSE": 5168.16,
+      "MAE": 3746.1,
+      "R2": 0.6522,
+      "WAPE": 0.281474,
+      "Accuracy_WAPE": 0.718526,
+      "Open_MAPE": 0.355471,
+      "Open_Accuracy_MAPE": 0.644529
+    },
+    {
+      "changepoint_prior_scale": 0.5,
+      "UK_holidays": false,
+      "RMSE": 5183.86,
+      "MAE": 3759.99,
+      "R2": 0.6501,
+      "WAPE": 0.282517,
+      "Accuracy_WAPE": 0.717483,
+      "Open_MAPE": 0.357184,
+      "Open_Accuracy_MAPE": 0.642816
+    },
+    {
+      "changepoint_prior_scale": 0.5,
+      "UK_holidays": true,
+      "RMSE": 5508.27,
+      "MAE": 3782.2,
+      "R2": 0.605,
+      "WAPE": 0.284187,
+      "Accuracy_WAPE": 0.715813,
+      "Open_MAPE": 0.343956,
+      "Open_Accuracy_MAPE": 0.656044
+    },
+    {
+      "changepoint_prior_scale": 0.1,
+      "UK_holidays": true,
+      "RMSE": 5409.67,
+      "MAE": 3948.96,
+      "R2": 0.619,
+      "WAPE": 0.296716,
+      "Accuracy_WAPE": 0.703284,
+      "Open_MAPE": 0.377037,
+      "Open_Accuracy_MAPE": 0.622963
+    },
+    {
+      "changepoint_prior_scale": 0.3,
+      "UK_holidays": true,
+      "RMSE": 5401.11,
+      "MAE": 3998.42,
+      "R2": 0.6202,
+      "WAPE": 0.300432,
+      "Accuracy_WAPE": 0.699568,
+      "Open_MAPE": 0.38879,
+      "Open_Accuracy_MAPE": 0.61121
+    }
+  ]
+}

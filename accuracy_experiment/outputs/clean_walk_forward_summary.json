@@ -1,0 +1,140 @@
+{
+  "7": {
+    "horizon_days": 7,
+    "step_days": 7,
+    "initial_training_days": 187,
+    "origins": [
+      "2011-06-06",
+      "2011-06-13",
+      "2011-06-20",
+      "2011-06-27",
+      "2011-07-04",
+      "2011-07-11",
+      "2011-07-18",
+      "2011-07-25",
+      "2011-08-01",
+      "2011-08-08",
+      "2011-08-15",
+      "2011-08-22",
+      "2011-08-29",
+      "2011-09-05",
+      "2011-09-12",
+      "2011-09-19",
+      "2011-09-26",
+      "2011-10-03",
+      "2011-10-10",
+      "2011-10-17",
+      "2011-10-24",
+      "2011-10-31",
+      "2011-11-07",
+      "2011-11-14",
+      "2011-11-21",
+      "2011-11-28"
+    ],
+    "results": [
+      {
+        "Horizon_days": 7,
+        "Model": "Seasonal Naive",
+        "RMSE": 8004.67,
+        "MAE": 5649.89,
+        "R2": 0.5045,
+        "WAPE": 0.324116,
+        "Positive_actual_day_WAPE": 0.319217,
+        "MAPE_nonzero_actual_days": 0.374853,
+        "MASE_7": 0.986773
+      },
+      {
+        "Horizon_days": 7,
+        "Model": "SARIMA",
+        "RMSE": 6623.88,
+        "MAE": 4718.84,
+        "R2": 0.6607,
+        "WAPE": 0.270705,
+        "Positive_actual_day_WAPE": 0.266346,
+        "MAPE_nonzero_actual_days": 0.317376,
+        "MASE_7": 0.824161
+      },
+      {
+        "Horizon_days": 7,
+        "Model": "Prophet",
+        "RMSE": 6757.58,
+        "MAE": 4764.43,
+        "R2": 0.6469,
+        "WAPE": 0.27332,
+        "Positive_actual_day_WAPE": 0.268216,
+        "MAPE_nonzero_actual_days": 0.301495,
+        "MASE_7": 0.832125
+      },
+      {
+        "Horizon_days": 7,
+        "Model": "Extra Trees (recursive)",
+        "RMSE": 6944.07,
+        "MAE": 4817.05,
+        "R2": 0.6271,
+        "WAPE": 0.276339,
+        "Positive_actual_day_WAPE": 0.271771,
+        "MAPE_nonzero_actual_days": 0.304183,
+        "MASE_7": 0.841314
+      }
+    ]
+  },
+  "30": {
+    "horizon_days": 30,
+    "step_days": 30,
+    "initial_training_days": 187,
+    "origins": [
+      "2011-06-06",
+      "2011-07-06",
+      "2011-08-05",
+      "2011-09-04",
+      "2011-10-04",
+      "2011-11-03"
+    ],
+    "results": [
+      {
+        "Horizon_days": 30,
+        "Model": "Seasonal Naive",
+        "RMSE": 9109.57,
+        "MAE": 6302.54,
+        "R2": 0.3562,
+        "WAPE": 0.358975,
+        "Positive_actual_day_WAPE": 0.355282,
+        "MAPE_nonzero_actual_days": 0.438138,
+        "MASE_7": 1.100761
+      },
+      {
+        "Horizon_days": 30,
+        "Model": "SARIMA",
+        "RMSE": 7086.97,
+        "MAE": 4916.21,
+        "R2": 0.6104,
+        "WAPE": 0.280013,
+        "Positive_actual_day_WAPE": 0.274708,
+        "MAPE_nonzero_actual_days": 0.326021,
+        "MASE_7": 0.858633
+      },
+      {
+        "Horizon_days": 30,
+        "Model": "Prophet",
+        "RMSE": 6933.56,
+        "MAE": 4851.83,
+        "R2": 0.6271,
+        "WAPE": 0.276347,
+        "Positive_actual_day_WAPE": 0.271238,
+        "MAPE_nonzero_actual_days": 0.296456,
+        "MASE_7": 0.84739
+      },
+      {
+        "Horizon_days": 30,
+        "Model": "Extra Trees (recursive)",
+        "RMSE": 7127.23,
+        "MAE": 4976.38,
+        "R2": 0.6059,
+        "WAPE": 0.28344,
+        "Positive_actual_day_WAPE": 0.278324,
+        "MAPE_nonzero_actual_days": 0.297429,
+        "MASE_7": 0.869142
+      }
+    ]
+  }
+}

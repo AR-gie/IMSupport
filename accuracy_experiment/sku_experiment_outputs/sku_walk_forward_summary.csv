@@ -1,0 +1,4 @@
+Horizon_days,Model,RMSE,MAE,WAPE,WAPE_accuracy
+30,Whole-series SARIMA,7171.89,5137.0,0.331186,0.668814
+30,Whole-series Prophet,6456.95,4684.38,0.302006,0.697994
+30,SKU top 200 seasonal naive + tail SARIMA,6942.66,4919.08,0.317137,0.682863

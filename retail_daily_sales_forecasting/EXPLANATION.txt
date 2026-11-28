@@ -1,0 +1,587 @@
+RETAIL DAILY SALES FORECASTING
+Plain-language guide to the notebooks, code, packages, and decisions
+
+This folder is an isolated forecasting project for retail-daily-sales.csv. It has its
+own copy of the input data, source code, notebooks, results, and tests. The original
+CSV and the earlier Online Retail project are not changed by running these notebooks.
+
+======================================================================
+1. WHAT IS BEING FORECAST AND WHY
+======================================================================
+
+The target is the total number of units_sold in each calendar month. This follows the
+provided Power BI chart, which displays the sum of units_sold by year and month.
+
+There are 1,000 source rows from January 2023 through December 2024, recorded on 546
+different calendar days. There are 24 represented months. Since the CSV does not tell
+us that an unrecorded day means zero sales, we do not create daily rows with zero units.
+Doing so would invent data and could understate demand. We sum the observed rows into
+months instead.
+
+One record has a valid date but no numeric sales values, including no units_sold. It
+cannot contribute to the target, so the cleaning step excludes it. High unit values are
+not removed just because they look unusual; there is no evidence they are data errors.
+
+The project is univariate: it forecasts the monthly total from the history of monthly
+totals. It does not use store, region, product, discount, or price as predictors. A
+future project could forecast each store/product group separately, but that requires a
+different target design and enough history per group.
+
+WHAT EXACTLY IS ONE OF THE 1,000 SOURCE ROWS?
+
+The 1,000 rows are 1,000 recorded sales entries in the CSV. They are NOT 1,000 days:
+multiple rows can share a date because the file contains different stores and products.
+The date column has 546 distinct dates with at least one recorded entry.
+
+The safest presentation wording is "sales record" or "sales entry." The file has no
+order number, invoice number, receipt number, or transaction ID. Because of that, we
+cannot prove that one row means one customer checkout. A row might be an individual
+product line from a transaction, or it might already summarize sales of a product at a
+store on a date. The file only proves that each row records the fields listed below.
+
+The nine columns mean:
+
+- date: the calendar date attached to this sales entry.
+- store_id: the store's code, such as S006. It identifies a store without giving its
+  name or address.
+- store_region: the store's region, such as South or Central.
+- product_category: a broad product group, such as Books or Electronics.
+- product_name: the product label, such as Self-Help or Smartwatch.
+- units_sold: how many product units this entry records. This is a unit count, not a
+  count of customers or checkouts.
+- unit_price: the recorded price for one unit. The CSV does not identify a currency.
+- total_revenue: the recorded revenue for this entry. It is not the forecasting target.
+- discount_pct: the discount rate stored as a decimal; for example, 0.17 represents
+  17 percent. The sample values are consistent with revenue after discount.
+
+Example from the CSV: one row is dated 2024-06-20, for store S006 in the South region,
+Books / Self-Help, with 113 units_sold, unit_price 164.84, total_revenue 15460.34, and
+discount_pct 0.17. This illustrates a product sales entry. It does not tell us whether
+those 113 units were bought in one checkout or represent a summarized quantity.
+
+The forecast adds units_sold from all retained entries in the same calendar month,
+across all stores and products. For example, the January target is the sum of the
+units_sold field for every usable January-dated row. It is not the number of January
+rows, the number of customers, or monthly revenue.
+
+WHY ARE THERE 546 DATES BUT 727 CALENDAR DAYS?
+
+The full span from the first observed date to the last has 727 calendar days. Only 546
+of those dates occur in at least one CSV row; the other 181 dates have no row. The file
+does not say whether those dates had no sales, the store was closed, or the data was not
+recorded. We cannot safely choose one explanation. That is why this project avoids
+inventing daily zero values and forecasts at the monthly level.
+
+The 24 months from January 2023 through December 2024 are all represented. "Complete
+months" here means there is at least one usable record in every month; it does not mean
+every day in each month has a record.
+
+WORDS USED THROUGHOUT THE PRESENTATION
+
+- Forecast: an estimate of a future value. It is not a guarantee or a promise.
+- Target: the quantity the model is asked to estimate. Here it is monthly units_sold.
+- Model: a mathematical method that uses past target values to produce future estimates.
+- Time series: values arranged in time order; in this project, one monthly total per month.
+- Aggregate: combine lower-level records into a total. Here we add units_sold for all
+  retained records assigned to the same calendar month.
+- Training data: past values available to fit a model.
+- Test/holdout data: later values used to evaluate forecasts. Here the test period is
+  evaluated one month at a time: each month's actual is revealed only after that month
+  has been forecast, then becomes available history for the next month.
+- Feature: an input used by a model to make a prediction. Random Forest uses past-value
+  lags and calendar-month position; the other univariate methods use training history.
+- Baseline: a simple reference forecast, such as repeating the latest month. A complex
+  model should show a useful improvement over a baseline.
+- Seasonality: a pattern that repeats at a regular interval, such as a yearly pattern
+  repeating every 12 months. A seasonal model needs enough cycles to estimate it.
+- Data leakage: allowing information from the future/test period to influence model
+  fitting or prediction. That makes test scores look better than a real forecast could.
+
+======================================================================
+2. NOTEBOOK IMPORTS AND PACKAGES
+======================================================================
+
+The first code cell in each notebook prepares the environment and imports the common
+tools. The helper and model code is defined in later cells in the same notebook. No
+notebook imports functions from src/retail_forecasting.py.
+
+- pathlib.Path: handles paths to the project, input CSV, and output folder safely.
+- json: writes the metrics dictionary as a readable JSON file.
+- warnings: keeps time-series model warnings visible.
+- matplotlib.pyplot (plt): makes the data, forecast, and error charts.
+- numpy (np): supports numeric arrays, NaN values, and error calculations.
+- pandas (pd): reads and inspects CSV files, cleans tabular data, aggregates months,
+  builds time series, and displays results.
+- IPython.display.Image and display: embeds saved PNG charts and rich tables directly
+  into notebook output.
+
+Additional imports are placed in the notebook that needs them:
+
+- mean_absolute_error, mean_squared_error, and r2_score from scikit-learn: calculate
+  the model metrics in individual model notebooks and the comparison notebook.
+- ARIMA from statsmodels: imported by the ARIMA notebook for non-seasonal forecasts.
+- SARIMAX from statsmodels: imported by the SARIMA notebook for seasonal forecasts.
+- Prophet from prophet: imported only by the Prophet notebook.
+- RandomForestRegressor from scikit-learn: imported only by the Random Forest notebook.
+
+The comparison notebook defines all six models, so it contains the model-specific
+imports for all of them. The 00 exploration notebook needs only data, chart, and
+notebook-display imports.
+
+requirements.txt lists the required third-party packages:
+
+- pandas: tabular data processing.
+- numpy: numerical operations.
+- matplotlib: charts.
+- scikit-learn: Random Forest and evaluation metrics.
+- statsmodels: ARIMA and SARIMA.
+- prophet: Prophet forecasting model.
+- jupyter: opens and runs notebooks.
+- nbconvert: runs notebooks from the command line and saves their outputs.
+
+The Python standard library (pathlib, json, warnings) and IPython/Jupyter
+utilities do not need separate lines in requirements.txt.
+
+======================================================================
+3. THE SHARED WORKFLOW, STEP BY STEP
+======================================================================
+
+Each individual model notebook repeats this workflow so it can be opened and run on
+its own. The cleaning, aggregation, split, metrics, and output functions it needs are
+defined in notebook code cells. Notebook 00 performs the data preparation without
+fitting a model.
+
+A. Project setup
+
+1. Import the Python packages listed above.
+2. Build candidate_roots from the current Jupyter folder and its parent folders.
+3. Find the project folder containing retail-daily-sales.csv. This sets PROJECT_ROOT
+   and makes the notebook work whether Jupyter started in the project or notebooks folder.
+4. Set DATA_PATH to this project's CSV and OUTPUT_DIR to its outputs folder.
+5. Create OUTPUT_DIR if it does not already exist.
+
+There is no sys.path change and no import of the local Python module. This is what makes
+the notebook independent of src/retail_forecasting.py.
+
+B. Load and inspect the raw CSV
+
+1. pd.read_csv loads the project-local retail-daily-sales.csv into raw.
+2. raw.shape reports its row and column counts.
+3. raw.head displays example records to check the file loaded as expected.
+4. The inspection table shows each column's data type, missing-value count, and number
+   of distinct non-missing values. These help reveal malformed, incomplete, or
+   unexpectedly repetitive fields before modeling.
+5. raw.duplicated().sum counts exact duplicate rows. Date min/max gives a quick check
+   of the source time range.
+
+C. Clean rows and make the target
+
+1. The notebook-local clean_sales_rows function first checks that all expected columns
+   are present. Missing
+   required columns raise an error instead of silently creating a partial result.
+2. It copies the raw table, parses date as a date, and converts units_sold, unit_price,
+   total_revenue, and discount_pct to numeric values. Invalid parses become missing.
+3. It drops exact duplicate rows, then drops rows with an unusable date or missing
+   units_sold. Negative unit counts are excluded because this target represents units
+   sold, not returns or reversals. The helper raises an error if no usable rows remain.
+4. The notebook-local aggregate_monthly_sales function groups observed units_sold by
+   calendar month and sums
+   them. It checks that every month between the first and last observed months exists.
+   If a month has no source records, it raises an error rather than assuming zero sales.
+5. The notebook repeats date/unit parsing for the cleaning summary only. This makes
+   invalid dates, missing or non-numeric units, negative values, duplicates, retained
+   rows, observed days, and monthly observations visible to the reader.
+6. It displays the cleaned sample, a summary of monthly totals, and the complete monthly
+   target series. This is how we confirm the target is made from the expected fields.
+7. Missing calendar DAYS are not filled. Missing calendar MONTHS are checked and treated
+   as an error. These are different cases: the former are sparse source dates; the latter
+   would leave a hole in the forecast series.
+
+D. Split in time order
+
+1. The notebook-local chronological_split function takes the first 70 percent of months
+   as initial history and the last 30 percent as the rolling evaluation period. For 24
+   months, this is 16 initial months and 8 one-month-ahead forecasts.
+2. The summary table shows each partition's start/end month, size, mean, minimum, and
+   maximum. It makes the benchmark period visible before fitting.
+3. An assert checks that the latest training month is earlier than the first test month.
+   The split is not shuffled because real forecasting predicts future periods from past
+   data. A random split could put future months into training and create leakage.
+
+E. Explore and visualize the series
+
+The four exploratory charts are:
+
+1. Monthly units over time, with the train/test boundary marked. This reveals broad
+   level changes and unusual months.
+2. A histogram of monthly totals. This shows the spread of monthly values.
+3. Average sales for each calendar month. There are only two years, so each bar averages
+   at most two values and is a weak seasonal diagnostic, not proof of a seasonal pattern.
+4. Train and test means. This is descriptive only; test actuals appear in charts so the
+   reader can see the evaluation period. Each actual is revealed to the forecasting
+   history only after that month's prediction has been recorded.
+
+These charts are inspection tools, not training steps. The test period is evaluated as
+an operational rolling forecast: a month is predicted from prior history, then its
+actual becomes known and can inform the next month's forecast. A month is never used to
+predict itself.
+
+F. Fit, score, and inspect
+
+Each model notebook defines its own forecasting function and a walk-forward helper. For
+each test month, the helper passes the model only history available through the prior
+month and a single future date. It records that prediction first, then appends that
+month's actual to the history used for the next forecast. This lets the plotted
+prediction respond to new information without leaking the current target into its
+forecast.
+
+The evaluation table shows actual units, forecast units, signed error (forecast minus
+actual), absolute error, and absolute percentage error. The signed error shows direction:
+positive means over-forecast; negative means under-forecast.
+
+The notebook then displays the saved actual-versus-forecast chart and makes an error
+chart. In the error chart, error is actual minus forecast, so values above zero are
+under-forecasts and values below zero are over-forecasts. The chart helps identify
+whether errors are isolated or consistently biased.
+
+The shared helper writes a forecast CSV, a metrics JSON, and a forecast PNG for each
+model. These results go into this project's outputs folder.
+
+======================================================================
+4. WHAT EACH NOTEBOOK DOES
+======================================================================
+
+NOTEBOOK 00 - DATA EXPLORATION
+
+File: notebooks/00_data_exploration.ipynb
+
+This notebook runs sections A through E of the shared workflow: imports, raw inspection,
+cleaning, monthly aggregation, chronological split, and exploratory charts. It does not
+fit a forecasting model. Its final cell saves the prepared monthly target to
+outputs/monthly_units_sold.csv. This notebook is useful for understanding and checking
+the data before looking at model results.
+
+NOTEBOOK 01 - NAIVE
+
+File: notebooks/01_naive.ipynb
+
+After repeating the data workflow, this notebook defines forecast_naive in a code cell.
+The function takes the latest available value and predicts one month. The walk-forward
+helper records that forecast, reveals the actual for that month, and then calls Naive
+again for the next month. Its forecast line therefore moves with the latest known month.
+This is intentionally simple: it represents "next month will look like the latest
+observed month." More complex models should be judged against it, not just against one
+another.
+
+The notebook then calculates metrics, displays each month's predictions/errors, plots
+forecast versus actual, and plots errors. The model makes no attempt to learn a trend or
+annual pattern.
+
+NOTEBOOK 02 - SEASONAL NAIVE
+
+File: notebooks/02_seasonal_naive.ipynb
+
+The forecast function uses a 12-month period and predicts the value from 12 months
+earlier. In the rolling evaluation, it receives the latest observed history before each
+forecast; after that month's actual is revealed, it can use that observation for later
+months. This keeps the forecast responsive without using the target month to predict
+itself.
+
+This is a simple annual-seasonality baseline. There are only 16 training months, however,
+so most calendar months have only one prior-year observation. The model's seasonal
+pattern is therefore weakly supported. The notebook calls this out so its scores are
+not mistaken for a reliable estimate of a full annual pattern.
+
+NOTEBOOK 03 - ARIMA
+
+File: notebooks/03_arima.ipynb
+
+The notebook fits ARIMA(1,1,1) on the history available before each test month and makes
+a one-month-ahead forecast. The next month is then appended as an observation before
+the model is fitted again. In this notation, 1 means one autoregressive term, the second
+1 means first differencing to model changes, and the final 1 means one moving-average
+error term. It is a fixed, non-seasonal benchmark; parameters are not tuned on the test.
+
+The ARIMA function is defined in this notebook and floors negative unit predictions at
+zero because negative units sold are not meaningful for this target. It returns the
+forecast for evaluation and charting. ARIMA is tested to see whether modeling time-series
+changes improves on the simple Naive baseline.
+
+NOTEBOOK 04 - SARIMA
+
+File: notebooks/04_sarima.ipynb
+
+This notebook fits SARIMA(1,1,1)(1,1,1,12). The first group (1,1,1) is the same
+non-seasonal structure as the ARIMA notebook. The seasonal group adds autoregressive,
+differencing, and moving-average terms for a 12-month cycle.
+
+The model is included to test annual seasonal dynamics, but 16 training months are
+barely more than one annual cycle. Estimating the seasonal terms from so little history
+is unreliable; statsmodels may warn about insufficient starting observations. The
+notebook's forecasts and warnings should be interpreted with this limitation in mind.
+Predictions below zero are floored at zero.
+
+NOTEBOOK 05 - PROPHET
+
+File: notebooks/05_prophet.ipynb
+
+The Prophet function is defined in this notebook. It converts the available history into
+Prophet's required two-column format: ds contains dates and y contains observed units.
+For each step it fits an additive trend-only Prophet model and predicts the next month.
+The walk-forward helper then reveals that month's actual before moving to the next step.
+
+Weekly and daily seasonality are disabled because the target is monthly. Yearly
+seasonality is also disabled: 16 training months are not enough to estimate a dependable
+annual curve. The conservative changepoint setting limits how freely the trend can bend.
+Negative predictions are floored at zero.
+
+This model provides a trend-based alternative to ARIMA and the simple baselines. Its
+good holdout scores do not prove that the trend will continue; more rolling historical
+tests are needed.
+
+NOTEBOOK 06 - RANDOM FOREST
+
+File: notebooks/06_random_forest.ipynb
+
+Random Forest is a collection of decision trees. It does not inherently understand
+dates, so the notebook-local Random Forest function builds numeric features from each
+training month:
+
+- lag_1, lag_2, and lag_3: the previous one, two, and three monthly values.
+- mean_3: the average of the previous three months.
+- month_sin and month_cos: a circular encoding of the calendar month. The paired sine
+  and cosine values let December and January be close in the feature space.
+
+Training examples are formed only from prefixes of train. The model uses 500 trees, a
+minimum leaf size of 2, all available features at each split, and random_state 42 for
+repeatability. The minimum leaf size and limited training history reduce the risk of
+trees memorizing individual examples.
+
+For each test month, the function builds lag features from history available at that
+time. It makes a one-month-ahead prediction; only afterward does the walk-forward
+helper add the actual value to history. This allows future predictions to respond to
+recent observations and avoids feeding a long chain of the model's own guesses into
+later lag features.
+
+NOTEBOOK 07 - MODEL COMPARISON
+
+File: notebooks/07_model_comparison.ipynb
+
+This notebook repeats the raw inspection, cleaning, monthly target, split, and
+exploratory charts. It defines all six forecasting functions and a shared walk-forward
+helper in its own code cells. Each model predicts one test month from prior history; the
+actual is added only after that forecast, allowing later predictions to move as new
+monthly results arrive.
+
+It displays the ranked metric table, a table of actuals and all six forecasts, a
+test-only comparison chart, and a separate full-history chart that includes the training
+series. It also compares WAPE-based accuracy (1 - WAPE) and MAPE-based accuracy
+(1 - MAPE). Both are relative-error complements, not shares of correct predictions.
+Checks confirm that forecast dates match the test dates and that training ends before
+testing begins. The output folder contains both graphs, the comparison CSV, forecast
+CSV, and JSON metrics.
+
+======================================================================
+5. METRICS: WHAT THEY MEAN AND WHY THEY ARE USED
+======================================================================
+
+All metrics are evaluated on the same eight rolling, one-month-ahead forecasts. Lower
+error is better. There is no one universally best metric; the choice depends on what a
+forecast miss costs the business. The comparison chart also shows how much each model's
+forecast moves as new actuals become available.
+
+- RMSE (Root Mean Squared Error) squares errors, averages them, and takes the square
+  root. It is in units sold and penalizes large misses more strongly. ARIMA had the
+  lowest RMSE: 468.28 units. Use it when unusually large misses are especially costly.
+  A single unusual month can dominate this score.
+- MAE (Mean Absolute Error) is the average absolute miss, also in units sold. Prophet's
+  MAE was 335.95 units, about the average absolute miss per month in this test. It is
+  easy to explain and less dominated by one large error than RMSE, but does not scale
+  the miss to the month's sales volume.
+- WAPE (Weighted Absolute Percentage Error) is total absolute error divided by total
+  actual units. Prophet had the lowest WAPE at 7.97%. It is useful when total volume
+  matters; high-volume months carry more weight. It can hide poor performance in a
+  smaller month and is undefined when total actual volume is zero.
+- MAPE (Mean Absolute Percentage Error) averages each non-zero month's absolute
+  percentage error. Prophet had the lowest MAPE at 8.64%. Each non-zero month gets
+  equal weight. It can become very large near zero and is undefined for zero actuals.
+- R-squared (R2) compares the model's sum of squared errors with the errors from
+  predicting the average of the test actuals. A negative score means the model did
+  worse than that constant test-average value on squared error. The test average uses
+  future actuals, so this is a hindsight diagnostic, not a forecast available in
+  advance.
+
+R2 is not useless: it is a warning that none of these models beat the hindsight
+test-average reference on squared error. Prophet's R2 of -0.2666 means its squared error
+was about 26.7% larger than that reference. R2 is not a literal accuracy percentage,
+does not tell the error in units or as a share of sales, and is sensitive to how much the
+short test series varies around its mean. Sales are in the thousands, so a forecast may
+have a low WAPE but still have negative R2. Compare with a deployable forecast baseline
+such as Naive and prioritize the metric that represents the business cost.
+
+Measured results:
+
+Model             WAPE acc. MAPE acc. WAPE    MAPE    MAE      RMSE     R2
+Prophet           92.03%    91.36%    7.97%   8.64%   335.95   504.47   -0.2666
+ARIMA             90.99%    90.58%    9.01%   9.42%   379.40   468.28   -0.0913
+Random Forest     89.70%    89.06%   10.30%  10.94%   433.90   531.29   -0.4048
+Naive             87.50%    87.26%   12.50%  12.74%   526.75   745.20   -1.7638
+Seasonal Naive    82.02%    81.51%   17.98%  18.49%   757.38   896.65   -3.0014
+SARIMA            65.51%    65.89%   34.49%  34.11% 1,452.83 1,832.06  -15.7047
+
+These are aggregate results across the eight test months; they do not designate one
+global model for every month. The intended operating design runs all six models for
+each forecast month, then selects one model's forecast for that month. For example, an
+assignment could use Prophet for January and Naive for February. Those names illustrate
+how assignments may vary; they are not monthly choices established by this benchmark.
+Naive moves across the full 1,645-unit actual range because it repeats the latest actual,
+but its aggregate WAPE-based and MAPE-based accuracy are 87.50% and 87.26%. No option
+predicts every jump.
+
+The current comparison notebook generates and evaluates all six candidate forecasts;
+it does not yet implement the monthly selector. Any selector must use only results
+available before the month being forecast, never that month's actual. Eight aggregate
+test scores are not enough to validate calendar-month-specific assignments.
+
+WAPE-based accuracy is calculated as 1 - WAPE and describes total absolute error
+relative to total actual units. MAPE-based accuracy is calculated as 1 - MAPE and
+averages percentage error equally across non-zero months. Either complement can be
+negative if its error exceeds 100%; neither is the share of exactly correct predictions,
+a hit rate, or a probability of being right.
+
+======================================================================
+6. WHY THESE DATA AND MODELING CHOICES
+======================================================================
+
+- Monthly totals match the requested chart and avoid inventing daily zero-sales records.
+- The target is units sold, not revenue, customers, orders, or number of rows. These
+  quantities answer different business questions.
+- The data has no order identifier or stock-availability field. We cannot count unique
+  checkouts or infer unmet demand during stock-outs from this CSV alone.
+- A chronological split mimics the real use case: learn from the past and forecast the
+  next month. Each test actual is added to history only after that month's forecast,
+  allowing later predictions to respond to newly observed sales without leakage.
+- Six different methods provide simple baselines, statistical time-series methods, a
+  trend method, and a machine-learning method for comparison.
+- Model specifications are fixed and the test set is not used to tune them. This limits
+  test leakage and makes the comparison reproducible.
+- No outlier cap is applied without evidence of data error. Capping valid sales could
+  distort real demand.
+- Seasonal Naive and SARIMA require annual history, but training spans only 16 months.
+  Their yearly pattern estimates are weak. Prophet's yearly seasonality is disabled for
+  the same history-length reason.
+- Only eight test months are available. Results can change substantially with another
+  evaluation period and should be treated as exploratory.
+- Units sold may be less than customer demand if products were out of stock. The file
+  does not record availability, stock-outs, or known future promotions.
+- No daily weekend or holiday rows are removed in this monthly analysis. The target is
+  the sum of recorded units in a month, and the data does not establish whether a missing
+  date is a closure, a zero-sales day, or a recording gap.
+- A professional next step is to collect multiple years of data, validate with rolling
+  time-based splits, and select metrics based on inventory or service-level costs.
+
+======================================================================
+7. QUESTIONS A PRESENTATION AUDIENCE MAY ASK
+======================================================================
+
+Q: Does "1,000 rows" mean there were 1,000 transactions?
+
+A: It means the CSV contains 1,000 sales records. There is no transaction or receipt ID,
+so we cannot prove each record is one checkout. Call them sales records, not confirmed
+transactions. A record describes a date, store, product, quantity, price, revenue, and
+discount.
+
+Q: Does each row represent one day?
+
+A: No. Several records can have the same date because stores and products differ. There
+are 1,000 records but 546 distinct recorded dates.
+
+Q: Why not put zero on the 181 dates with no rows?
+
+A: No row is not proof of zero sales. It could mean zero activity, a closed store, or a
+missing data capture. Filling zeros would make an unsupported assumption and could
+distort the series.
+
+Q: What does the forecast predict: revenue, orders, or units?
+
+A: It predicts monthly units_sold: the sum of product units recorded in that month. It
+does not predict revenue, customer count, transaction count, or store-level results.
+
+Q: Do the WAPE-based and MAPE-based accuracy percentages mean a model is right that
+often?
+
+A: No. Each score is one minus its corresponding error measure. Neither score is a
+percent of correct predictions or a probability of being right.
+
+Q: Why is R2 negative if the percentage errors are relatively small?
+
+A: R2 compares squared errors with the variation of actual values around their test
+average. Sales are in the thousands, but the test has only eight monthly values and
+limited variation. A model can have a small error relative to total sales but still
+have more squared error than the hindsight test-average reference. That reference also
+uses future actuals and is not a forecast available in advance.
+
+Q: Which model should we use for each month?
+
+A: The intended design runs all six models, then a monthly selector chooses one
+candidate forecast for that month. For example, it might choose Prophet for January and
+Naive for February. Those are illustrative assignments, not choices calculated by this
+benchmark. The selector must be validated and must rely only on information available
+before each forecast month. The current comparison notebook does not yet implement it.
+
+Q: Why use a 16-month starting history and only 8 test months?
+
+A: It is a chronological 70/30 split of the 24 available months. The first 16 months
+initialize each model; the following eight are predicted one month at a time, with each
+actual added to history only after its forecast. The test is short and annual models
+have only a little more than one year to learn from. More years would support stronger
+validation.
+
+Q: Were weekends and holidays filtered out?
+
+A: No. This project forecasts monthly totals, not daily operating-day demand. It keeps
+all recorded sales entries and does not invent or remove days based on a calendar. The
+CSV does not supply enough information to interpret unrecorded dates as holidays,
+closures, or zero-sales days.
+
+Q: Is this ready to control inventory automatically?
+
+A: No. It is a reproducible exploratory comparison, not a deployed replenishment system.
+It lacks stock-on-hand, stock-outs, lead times, orders, and known future promotions. A
+real inventory decision also needs a forecast horizon, service-level target, stock
+costs, and validation across more historical periods.
+
+Q: Why don't the models use product, store, price, or discount?
+
+A: This benchmark follows one monthly total series, so those fields are not used as
+predictors. A richer model could forecast by store or product and use known future
+prices/promotions, but it would need a carefully designed dataset and validation to
+avoid leakage.
+
+======================================================================
+8. FILES AND HOW TO USE THEM
+======================================================================
+
+- notebooks/00_data_exploration.ipynb: inspect and prepare the monthly series.
+- notebooks/01_naive.ipynb: run the Naive baseline.
+- notebooks/02_seasonal_naive.ipynb: run the 12-month seasonal baseline.
+- notebooks/03_arima.ipynb: run non-seasonal ARIMA.
+- notebooks/04_sarima.ipynb: run annual seasonal SARIMA.
+- notebooks/05_prophet.ipynb: run the trend-only Prophet model.
+- notebooks/06_random_forest.ipynb: run the lag-feature Random Forest.
+- notebooks/07_model_comparison.ipynb: run and compare all six models.
+- src/retail_forecasting.py: reusable reference implementation exercised by the Python
+  tests. The notebooks do not import or depend on it.
+- generate_notebooks.py: creates notebook files from templates. Generated notebooks
+  include their own required helper and model code.
+- outputs/: generated forecasts, metrics, monthly series, test-only charts, and separate
+  full-history charts that include training.
+- tests/test_retail_forecasting.py: checks cleaning, month completeness, split order,
+  and that each rolling prediction is made before its target actual is added to history.
+- HOW_TO_RUN.md: environment setup and notebook execution commands.
+- FINDINGS.md: detailed results, metric interpretation, and limitations.
+- requirements.txt: third-party package list.
+
+Run the notebooks from this project folder, in order, as described in HOW_TO_RUN.md.
+Each model notebook can also run independently because it repeats the full preparation
+workflow.

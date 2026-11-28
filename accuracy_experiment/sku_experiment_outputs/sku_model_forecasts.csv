@@ -1,0 +1,1357 @@
+Date,Target,Model,Actual,Forecast,Top_K
+2011-08-19,gross,Whole-series SARIMA,10664.0,13347.574020502165,
+2011-08-20,gross,Whole-series SARIMA,0.0,0.0,
+2011-08-21,gross,Whole-series SARIMA,8081.0,8721.65098483385,
+2011-08-22,gross,Whole-series SARIMA,15542.0,13289.93946664613,
+2011-08-23,gross,Whole-series SARIMA,15172.0,16571.33889408597,
+2011-08-24,gross,Whole-series SARIMA,29360.0,20647.417478961797,
+2011-08-25,gross,Whole-series SARIMA,13316.0,30249.850565074437,
+2011-08-26,gross,Whole-series SARIMA,17125.0,13018.109839750483,
+2011-08-27,gross,Whole-series SARIMA,0.0,0.0,
+2011-08-28,gross,Whole-series SARIMA,6701.0,9866.585968138497,
+2011-08-29,gross,Whole-series SARIMA,0.0,14023.610623257515,
+2011-08-30,gross,Whole-series SARIMA,10236.0,17731.205114929493,
+2011-08-31,gross,Whole-series SARIMA,12449.0,19900.54705470286,
+2011-09-01,gross,Whole-series SARIMA,27850.0,29728.360827328128,
+2011-09-02,gross,Whole-series SARIMA,18433.0,13130.472251094085,
+2011-09-03,gross,Whole-series SARIMA,0.0,0.0,
+2011-09-04,gross,Whole-series SARIMA,10920.0,10249.919877631335,
+2011-09-05,gross,Whole-series SARIMA,22742.0,14331.375585831121,
+2011-09-06,gross,Whole-series SARIMA,15070.0,18117.285560989563,
+2011-09-07,gross,Whole-series SARIMA,16390.0,19936.257790750613,
+2011-09-08,gross,Whole-series SARIMA,17404.0,29805.48612807278,
+2011-09-09,gross,Whole-series SARIMA,17358.0,13324.070219297908,
+2011-09-10,gross,Whole-series SARIMA,0.0,0.0,
+2011-09-11,gross,Whole-series SARIMA,20906.0,10493.309855825073,
+2011-09-12,gross,Whole-series SARIMA,16824.0,14560.879492881282,
+2011-09-13,gross,Whole-series SARIMA,36519.0,18361.18022553935,
+2011-09-14,gross,Whole-series SARIMA,14186.0,20115.770735442842,
+2011-09-15,gross,Whole-series SARIMA,29281.0,29992.60915099765,
+2011-09-16,gross,Whole-series SARIMA,15051.0,13532.595522255619,
+2011-09-17,gross,Whole-series SARIMA,0.0,0.0,
+2011-09-18,gross,Whole-series SARIMA,8937.0,10710.984623326192,
+2011-09-19,gross,Whole-series SARIMA,29248.0,14776.002643856013,
+2011-09-20,gross,Whole-series SARIMA,43683.0,18578.94773101031,
+2011-09-21,gross,Whole-series SARIMA,22312.0,20321.70786364669,
+2011-09-22,gross,Whole-series SARIMA,33144.0,30199.94465900129,
+2011-09-23,gross,Whole-series SARIMA,21872.0,13743.863777749153,
+2011-09-24,gross,Whole-series SARIMA,0.0,0.0,
+2011-09-25,gross,Whole-series SARIMA,19424.0,10923.934126502765,
+2011-09-26,gross,Whole-series SARIMA,15249.0,14988.48327813292,
+2011-09-27,gross,Whole-series SARIMA,21231.0,18791.914275129137,
+2011-09-28,gross,Whole-series SARIMA,25530.0,20532.500532532114,
+2011-09-29,gross,Whole-series SARIMA,27456.0,30410.99428530616,
+2011-09-30,gross,Whole-series SARIMA,22553.0,13955.636060836176,
+2011-10-01,gross,Whole-series SARIMA,0.0,0.0,
+2011-10-02,gross,Whole-series SARIMA,8332.0,11136.015345020744,
+2011-10-03,gross,Whole-series SARIMA,25942.0,15200.47834027011,
+2011-10-04,gross,Whole-series SARIMA,25284.0,19003.99862498278,
+2011-10-05,gross,Whole-series SARIMA,46222.0,20744.185424834774,
+2011-10-06,gross,Whole-series SARIMA,35367.0,30622.726394477526,
+2011-10-07,gross,Whole-series SARIMA,30914.0,14167.50096084299,
+2011-10-08,gross,Whole-series SARIMA,0.0,0.0,
+2011-10-09,gross,Whole-series SARIMA,7285.0,11347.937013046612,
+2011-10-10,gross,Whole-series SARIMA,26121.0,15412.384176744865,
+2011-10-11,gross,Whole-series SARIMA,28477.0,19215.92086840307,
+2011-10-12,gross,Whole-series SARIMA,17639.0,20956.03426646429,
+2011-10-13,gross,Whole-series SARIMA,18681.0,30834.583912379923,
+2011-10-14,gross,Whole-series SARIMA,18134.0,14379.382879548666,
+2011-10-15,gross,Whole-series SARIMA,0.0,0.0,
+2011-10-16,gross,Whole-series SARIMA,8649.0,11559.829363084093,
+2011-10-17,gross,Whole-series SARIMA,31319.0,15624.273617676736,
+2011-10-18,gross,Whole-series SARIMA,29285.0,19427.813324171388,
+2011-10-19,gross,Whole-series SARIMA,19178.0,21167.91323438421,
+2011-10-20,gross,Whole-series SARIMA,40855.0,31046.464474596825,
+2011-10-21,gross,Whole-series SARIMA,24779.0,14591.267925502703,
+2011-10-22,gross,Whole-series SARIMA,0.0,0.0,
+2011-10-23,gross,Whole-series SARIMA,6953.0,11771.716325833626,
+2011-10-24,gross,Whole-series SARIMA,25922.0,15836.160045867438,
+2011-10-25,gross,Whole-series SARIMA,26818.0,19639.70030634935,
+2011-10-26,gross,Whole-series SARIMA,20617.0,21379.797738120535,
+2011-10-27,gross,Whole-series SARIMA,32761.0,31258.349271291067,
+2011-10-28,gross,Whole-series SARIMA,23998.0,14803.1535461001,
+2011-10-29,gross,Whole-series SARIMA,0.0,0.0,
+2011-10-30,gross,Whole-series SARIMA,19943.0,11983.602298649228,
+2011-10-31,gross,Whole-series SARIMA,21554.0,16048.045920455894,
+2011-11-01,gross,Whole-series SARIMA,16546.0,19851.586282734996,
+2011-11-02,gross,Whole-series SARIMA,28488.0,21591.68325908344,
+2011-11-03,gross,Whole-series SARIMA,34314.0,31470.234846086063,
+2011-11-04,gross,Whole-series SARIMA,35144.0,15015.039272290323,
+2011-11-05,gross,Whole-series SARIMA,0.0,0.0,
+2011-11-06,gross,Whole-series SARIMA,23089.0,12195.488089560838,
+2011-11-07,gross,Whole-series SARIMA,31299.0,16259.931693317905,
+2011-11-08,gross,Whole-series SARIMA,26366.0,20063.472074302612,
+2011-11-09,gross,Whole-series SARIMA,38139.0,21803.568966965453,
+2011-11-10,gross,Whole-series SARIMA,38079.0,31682.120563859924,
+2011-11-11,gross,Whole-series SARIMA,28967.0,15226.925017883612,
+2011-11-12,gross,Whole-series SARIMA,0.0,0.0,
+2011-11-13,gross,Whole-series SARIMA,20686.0,12407.373847046922,
+2011-11-14,gross,Whole-series SARIMA,47236.0,16471.81744748731,
+2011-11-15,gross,Whole-series SARIMA,30318.0,20275.35783190924,
+2011-11-16,gross,Whole-series SARIMA,32955.0,22015.454709194546,
+2011-11-17,gross,Whole-series SARIMA,31596.0,31894.006307906675,
+2011-11-18,gross,Whole-series SARIMA,23921.0,15438.810767042287,
+2011-11-19,gross,Whole-series SARIMA,0.0,0.0,
+2011-11-20,gross,Whole-series SARIMA,19107.0,12619.25959839094,
+2011-11-21,gross,Whole-series SARIMA,25705.0,16683.703198221876,
+2011-11-22,gross,Whole-series SARIMA,35367.0,20487.243583275413,
+2011-11-23,gross,Whole-series SARIMA,39295.0,22227.340457735037,
+2011-11-24,gross,Whole-series SARIMA,26396.0,32105.892056781173,
+2011-11-25,gross,Whole-series SARIMA,18923.0,15650.696516856115,
+2011-11-26,gross,Whole-series SARIMA,0.0,0.0,
+2011-11-27,gross,Whole-series SARIMA,10942.0,12831.145348606333,
+2011-11-28,gross,Whole-series SARIMA,29334.0,16895.588948325276,
+2011-11-29,gross,Whole-series SARIMA,30809.0,20699.129333494875,
+2011-11-30,gross,Whole-series SARIMA,28356.0,22439.226207435273,
+2011-12-01,gross,Whole-series SARIMA,27004.0,32317.77780654278,
+2011-12-02,gross,Whole-series SARIMA,28690.0,15862.58226679033,
+2011-12-03,gross,Whole-series SARIMA,0.0,0.0,
+2011-12-04,gross,Whole-series SARIMA,12296.0,13043.03109861433,
+2011-12-05,gross,Whole-series SARIMA,44497.0,17107.4746983127,
+2011-12-06,gross,Whole-series SARIMA,30377.0,20911.01508350362,
+2011-12-07,gross,Whole-series SARIMA,41789.0,22651.111957348607,
+2011-12-08,gross,Whole-series SARIMA,35010.0,32529.663556467392,
+2011-12-09,gross,Whole-series SARIMA,93949.0,16074.468016746658,
+2011-08-19,gross,Whole-series Prophet,10664.0,14264.182887766332,
+2011-08-20,gross,Whole-series Prophet,0.0,0.0,
+2011-08-21,gross,Whole-series Prophet,8081.0,8217.074709950411,
+2011-08-22,gross,Whole-series Prophet,15542.0,16046.647911596376,
+2011-08-23,gross,Whole-series Prophet,15172.0,21997.285499063935,
+2011-08-24,gross,Whole-series Prophet,29360.0,18037.977390550423,
+2011-08-25,gross,Whole-series Prophet,13316.0,22750.78471796307,
+2011-08-26,gross,Whole-series Prophet,17125.0,14402.733700602897,
+2011-08-27,gross,Whole-series Prophet,0.0,0.0,
+2011-08-28,gross,Whole-series Prophet,6701.0,8296.667885243387,
+2011-08-29,gross,Whole-series Prophet,0.0,16201.86601593708,
+2011-08-30,gross,Whole-series Prophet,10236.0,22209.77008389297,
+2011-08-31,gross,Whole-series Prophet,12449.0,18211.976605183212,
+2011-09-01,gross,Whole-series Prophet,27850.0,22969.94293979933,
+2011-09-02,gross,Whole-series Prophet,18433.0,14541.284513410143,
+2011-09-03,gross,Whole-series Prophet,0.0,0.0,
+2011-09-04,gross,Whole-series Prophet,10920.0,8376.261060536579,
+2011-09-05,gross,Whole-series Prophet,22742.0,16357.084120277847,
+2011-09-06,gross,Whole-series Prophet,15070.0,22422.25466871947,
+2011-09-07,gross,Whole-series Prophet,16390.0,18385.975819823623,
+2011-09-08,gross,Whole-series Prophet,17404.0,23189.10116164851,
+2011-09-09,gross,Whole-series Prophet,17358.0,14679.835326217251,
+2011-09-10,gross,Whole-series Prophet,0.0,0.0,
+2011-09-11,gross,Whole-series Prophet,20906.0,8455.854235776493,
+2011-09-12,gross,Whole-series Prophet,16824.0,16512.302224602696,
+2011-09-13,gross,Whole-series Prophet,36519.0,22634.739253540964,
+2011-09-14,gross,Whole-series Prophet,14186.0,18559.97503446995,
+2011-09-15,gross,Whole-series Prophet,29281.0,23408.2593835148,
+2011-09-16,gross,Whole-series Prophet,15051.0,14818.38613900704,
+2011-09-17,gross,Whole-series Prophet,0.0,0.0,
+2011-09-18,gross,Whole-series Prophet,8937.0,8535.44741106961,
+2011-09-19,gross,Whole-series Prophet,29248.0,16667.520328943574,
+2011-09-20,gross,Whole-series Prophet,43683.0,22847.223838362388,
+2011-09-21,gross,Whole-series Prophet,22312.0,18733.974249102463,
+2011-09-22,gross,Whole-series Prophet,33144.0,23627.417605365896,
+2011-09-23,gross,Whole-series Prophet,21872.0,14956.936951844333,
+2011-09-24,gross,Whole-series Prophet,0.0,0.0,
+2011-09-25,gross,Whole-series Prophet,19424.0,8615.040586362942,
+2011-09-26,gross,Whole-series Prophet,15249.0,16822.738433284514,
+2011-09-27,gross,Whole-series Prophet,21231.0,23059.708423191554,
+2011-09-28,gross,Whole-series Prophet,25530.0,18907.97346375083,
+2011-09-29,gross,Whole-series Prophet,27456.0,23846.575827215,
+2011-09-30,gross,Whole-series Prophet,22553.0,15095.48776465117,
+2011-10-01,gross,Whole-series Prophet,0.0,0.0,
+2011-10-02,gross,Whole-series Prophet,8332.0,8694.63376164871,
+2011-10-03,gross,Whole-series Prophet,25942.0,16977.956537609087,
+2011-10-04,gross,Whole-series Prophet,25284.0,23272.193008018094,
+2011-10-05,gross,Whole-series Prophet,46222.0,19081.97267839734,
+2011-10-06,gross,Whole-series Prophet,35367.0,24065.734049064013,
+2011-10-07,gross,Whole-series Prophet,30914.0,15234.038577440197,
+2011-10-08,gross,Whole-series Prophet,0.0,0.0,
+2011-10-09,gross,Whole-series Prophet,7285.0,8774.226936914652,
+2011-10-10,gross,Whole-series Prophet,26121.0,17133.174641950147,
+2011-10-11,gross,Whole-series Prophet,28477.0,23484.677592839435,
+2011-10-12,gross,Whole-series Prophet,17639.0,19255.971893029644,
+2011-10-13,gross,Whole-series Prophet,18681.0,24284.892270930784,
+2011-10-14,gross,Whole-series Prophet,18134.0,15372.589390278068,
+2011-10-15,gross,Whole-series Prophet,0.0,0.0,
+2011-10-16,gross,Whole-series Prophet,8649.0,8853.820112208308,
+2011-10-17,gross,Whole-series Prophet,31319.0,17288.392746291313,
+2011-10-18,gross,Whole-series Prophet,29285.0,23697.162177668743,
+2011-10-19,gross,Whole-series Prophet,19178.0,19429.971107670022,
+2011-10-20,gross,Whole-series Prophet,40855.0,24504.050492781782,
+2011-10-21,gross,Whole-series Prophet,24779.0,15511.140203084628,
+2011-10-22,gross,Whole-series Prophet,0.0,0.0,
+2011-10-23,gross,Whole-series Prophet,6953.0,8933.413287494188,
+2011-10-24,gross,Whole-series Prophet,25922.0,17443.610850632544,
+2011-10-25,gross,Whole-series Prophet,26818.0,23909.64676249255,
+2011-10-26,gross,Whole-series Prophet,20617.0,19603.97032231665,
+2011-10-27,gross,Whole-series Prophet,32761.0,24723.20871463072,
+2011-10-28,gross,Whole-series Prophet,23998.0,15649.691015891056,
+2011-10-29,gross,Whole-series Prophet,0.0,0.0,
+2011-10-30,gross,Whole-series Prophet,19943.0,9013.006462759695,
+2011-10-31,gross,Whole-series Prophet,21554.0,17598.828954956803,
+2011-11-01,gross,Whole-series Prophet,16546.0,24122.13134731379,
+2011-11-02,gross,Whole-series Prophet,28488.0,19777.969536963377,
+2011-11-03,gross,Whole-series Prophet,34314.0,24942.366936497892,
+2011-11-04,gross,Whole-series Prophet,35144.0,15788.241828679033,
+2011-11-05,gross,Whole-series Prophet,0.0,0.0,
+2011-11-06,gross,Whole-series Prophet,23089.0,9092.599638053673,
+2011-11-07,gross,Whole-series Prophet,31299.0,17754.047059298147,
+2011-11-08,gross,Whole-series Prophet,26366.0,24334.6159321432,
+2011-11-09,gross,Whole-series Prophet,38139.0,19951.96875159538,
+2011-11-10,gross,Whole-series Prophet,38079.0,25161.525158348864,
+2011-11-11,gross,Whole-series Prophet,28967.0,15926.792641568698,
+2011-11-12,gross,Whole-series Prophet,0.0,0.0,
+2011-11-13,gross,Whole-series Prophet,20686.0,9172.192813347867,
+2011-11-14,gross,Whole-series Prophet,47236.0,17909.265163639553,
+2011-11-15,gross,Whole-series Prophet,30318.0,24547.100516969826,
+2011-11-16,gross,Whole-series Prophet,32955.0,20125.96796623575,
+2011-11-17,gross,Whole-series Prophet,31596.0,25380.683380197726,
+2011-11-18,gross,Whole-series Prophet,23921.0,16065.343454375297,
+2011-11-19,gross,Whole-series Prophet,0.0,0.0,
+2011-11-20,gross,Whole-series Prophet,19107.0,9251.785988634001,
+2011-11-21,gross,Whole-series Prophet,25705.0,18064.483267963536,
+2011-11-22,gross,Whole-series Prophet,35367.0,24759.585101790984,
+2011-11-23,gross,Whole-series Prophet,39295.0,20299.967180882584,
+2011-11-24,gross,Whole-series Prophet,26396.0,25599.841602046497,
+2011-11-25,gross,Whole-series Prophet,18923.0,16203.894267162957,
+2011-11-26,gross,Whole-series Prophet,0.0,0.0,
+2011-11-27,gross,Whole-series Prophet,10942.0,9331.379163899037,
+2011-11-28,gross,Whole-series Prophet,29334.0,18219.70137228738,
+2011-11-29,gross,Whole-series Prophet,30809.0,24972.06968661207,
+2011-11-30,gross,Whole-series Prophet,28356.0,20473.96639551431,
+2011-12-01,gross,Whole-series Prophet,27004.0,25818.999823914142,
+2011-12-02,gross,Whole-series Prophet,28690.0,16342.445080002573,
+2011-12-03,gross,Whole-series Prophet,0.0,0.0,
+2011-12-04,gross,Whole-series Prophet,12296.0,9410.972339193555,
+2011-12-05,gross,Whole-series Prophet,44497.0,18374.919476628816,
+2011-12-06,gross,Whole-series Prophet,30377.0,25184.554271441626,
+2011-12-07,gross,Whole-series Prophet,41789.0,20647.965610154628,
+2011-12-08,gross,Whole-series Prophet,35010.0,26038.15804574801,
+2011-12-09,gross,Whole-series Prophet,93949.0,16480.995892808893,
+2011-08-19,gross,Whole-series Seasonal Naive,10664.0,11978.0,
+2011-08-20,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-08-21,gross,Whole-series Seasonal Naive,8081.0,3172.0,
+2011-08-22,gross,Whole-series Seasonal Naive,15542.0,10173.0,
+2011-08-23,gross,Whole-series Seasonal Naive,15172.0,11184.0,
+2011-08-24,gross,Whole-series Seasonal Naive,29360.0,25649.0,
+2011-08-25,gross,Whole-series Seasonal Naive,13316.0,34028.0,
+2011-08-26,gross,Whole-series Seasonal Naive,17125.0,11978.0,
+2011-08-27,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-08-28,gross,Whole-series Seasonal Naive,6701.0,3172.0,
+2011-08-29,gross,Whole-series Seasonal Naive,0.0,10173.0,
+2011-08-30,gross,Whole-series Seasonal Naive,10236.0,11184.0,
+2011-08-31,gross,Whole-series Seasonal Naive,12449.0,25649.0,
+2011-09-01,gross,Whole-series Seasonal Naive,27850.0,34028.0,
+2011-09-02,gross,Whole-series Seasonal Naive,18433.0,11978.0,
+2011-09-03,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-04,gross,Whole-series Seasonal Naive,10920.0,3172.0,
+2011-09-05,gross,Whole-series Seasonal Naive,22742.0,10173.0,
+2011-09-06,gross,Whole-series Seasonal Naive,15070.0,11184.0,
+2011-09-07,gross,Whole-series Seasonal Naive,16390.0,25649.0,
+2011-09-08,gross,Whole-series Seasonal Naive,17404.0,34028.0,
+2011-09-09,gross,Whole-series Seasonal Naive,17358.0,11978.0,
+2011-09-10,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-11,gross,Whole-series Seasonal Naive,20906.0,3172.0,
+2011-09-12,gross,Whole-series Seasonal Naive,16824.0,10173.0,
+2011-09-13,gross,Whole-series Seasonal Naive,36519.0,11184.0,
+2011-09-14,gross,Whole-series Seasonal Naive,14186.0,25649.0,
+2011-09-15,gross,Whole-series Seasonal Naive,29281.0,34028.0,
+2011-09-16,gross,Whole-series Seasonal Naive,15051.0,11978.0,
+2011-09-17,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-18,gross,Whole-series Seasonal Naive,8937.0,3172.0,
+2011-09-19,gross,Whole-series Seasonal Naive,29248.0,10173.0,
+2011-09-20,gross,Whole-series Seasonal Naive,43683.0,11184.0,
+2011-09-21,gross,Whole-series Seasonal Naive,22312.0,25649.0,
+2011-09-22,gross,Whole-series Seasonal Naive,33144.0,34028.0,
+2011-09-23,gross,Whole-series Seasonal Naive,21872.0,11978.0,
+2011-09-24,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-25,gross,Whole-series Seasonal Naive,19424.0,3172.0,
+2011-09-26,gross,Whole-series Seasonal Naive,15249.0,10173.0,
+2011-09-27,gross,Whole-series Seasonal Naive,21231.0,11184.0,
+2011-09-28,gross,Whole-series Seasonal Naive,25530.0,25649.0,
+2011-09-29,gross,Whole-series Seasonal Naive,27456.0,34028.0,
+2011-09-30,gross,Whole-series Seasonal Naive,22553.0,11978.0,
+2011-10-01,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-02,gross,Whole-series Seasonal Naive,8332.0,3172.0,
+2011-10-03,gross,Whole-series Seasonal Naive,25942.0,10173.0,
+2011-10-04,gross,Whole-series Seasonal Naive,25284.0,11184.0,
+2011-10-05,gross,Whole-series Seasonal Naive,46222.0,25649.0,
+2011-10-06,gross,Whole-series Seasonal Naive,35367.0,34028.0,
+2011-10-07,gross,Whole-series Seasonal Naive,30914.0,11978.0,
+2011-10-08,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-09,gross,Whole-series Seasonal Naive,7285.0,3172.0,
+2011-10-10,gross,Whole-series Seasonal Naive,26121.0,10173.0,
+2011-10-11,gross,Whole-series Seasonal Naive,28477.0,11184.0,
+2011-10-12,gross,Whole-series Seasonal Naive,17639.0,25649.0,
+2011-10-13,gross,Whole-series Seasonal Naive,18681.0,34028.0,
+2011-10-14,gross,Whole-series Seasonal Naive,18134.0,11978.0,
+2011-10-15,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-16,gross,Whole-series Seasonal Naive,8649.0,3172.0,
+2011-10-17,gross,Whole-series Seasonal Naive,31319.0,10173.0,
+2011-10-18,gross,Whole-series Seasonal Naive,29285.0,11184.0,
+2011-10-19,gross,Whole-series Seasonal Naive,19178.0,25649.0,
+2011-10-20,gross,Whole-series Seasonal Naive,40855.0,34028.0,
+2011-10-21,gross,Whole-series Seasonal Naive,24779.0,11978.0,
+2011-10-22,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-23,gross,Whole-series Seasonal Naive,6953.0,3172.0,
+2011-10-24,gross,Whole-series Seasonal Naive,25922.0,10173.0,
+2011-10-25,gross,Whole-series Seasonal Naive,26818.0,11184.0,
+2011-10-26,gross,Whole-series Seasonal Naive,20617.0,25649.0,
+2011-10-27,gross,Whole-series Seasonal Naive,32761.0,34028.0,
+2011-10-28,gross,Whole-series Seasonal Naive,23998.0,11978.0,
+2011-10-29,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-30,gross,Whole-series Seasonal Naive,19943.0,3172.0,
+2011-10-31,gross,Whole-series Seasonal Naive,21554.0,10173.0,
+2011-11-01,gross,Whole-series Seasonal Naive,16546.0,11184.0,
+2011-11-02,gross,Whole-series Seasonal Naive,28488.0,25649.0,
+2011-11-03,gross,Whole-series Seasonal Naive,34314.0,34028.0,
+2011-11-04,gross,Whole-series Seasonal Naive,35144.0,11978.0,
+2011-11-05,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-06,gross,Whole-series Seasonal Naive,23089.0,3172.0,
+2011-11-07,gross,Whole-series Seasonal Naive,31299.0,10173.0,
+2011-11-08,gross,Whole-series Seasonal Naive,26366.0,11184.0,
+2011-11-09,gross,Whole-series Seasonal Naive,38139.0,25649.0,
+2011-11-10,gross,Whole-series Seasonal Naive,38079.0,34028.0,
+2011-11-11,gross,Whole-series Seasonal Naive,28967.0,11978.0,
+2011-11-12,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-13,gross,Whole-series Seasonal Naive,20686.0,3172.0,
+2011-11-14,gross,Whole-series Seasonal Naive,47236.0,10173.0,
+2011-11-15,gross,Whole-series Seasonal Naive,30318.0,11184.0,
+2011-11-16,gross,Whole-series Seasonal Naive,32955.0,25649.0,
+2011-11-17,gross,Whole-series Seasonal Naive,31596.0,34028.0,
+2011-11-18,gross,Whole-series Seasonal Naive,23921.0,11978.0,
+2011-11-19,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-20,gross,Whole-series Seasonal Naive,19107.0,3172.0,
+2011-11-21,gross,Whole-series Seasonal Naive,25705.0,10173.0,
+2011-11-22,gross,Whole-series Seasonal Naive,35367.0,11184.0,
+2011-11-23,gross,Whole-series Seasonal Naive,39295.0,25649.0,
+2011-11-24,gross,Whole-series Seasonal Naive,26396.0,34028.0,
+2011-11-25,gross,Whole-series Seasonal Naive,18923.0,11978.0,
+2011-11-26,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-27,gross,Whole-series Seasonal Naive,10942.0,3172.0,
+2011-11-28,gross,Whole-series Seasonal Naive,29334.0,10173.0,
+2011-11-29,gross,Whole-series Seasonal Naive,30809.0,11184.0,
+2011-11-30,gross,Whole-series Seasonal Naive,28356.0,25649.0,
+2011-12-01,gross,Whole-series Seasonal Naive,27004.0,34028.0,
+2011-12-02,gross,Whole-series Seasonal Naive,28690.0,11978.0,
+2011-12-03,gross,Whole-series Seasonal Naive,0.0,0.0,
+2011-12-04,gross,Whole-series Seasonal Naive,12296.0,3172.0,
+2011-12-05,gross,Whole-series Seasonal Naive,44497.0,10173.0,
+2011-12-06,gross,Whole-series Seasonal Naive,30377.0,11184.0,
+2011-12-07,gross,Whole-series Seasonal Naive,41789.0,25649.0,
+2011-12-08,gross,Whole-series Seasonal Naive,35010.0,34028.0,
+2011-12-09,gross,Whole-series Seasonal Naive,93949.0,11978.0,
+2011-08-19,gross,Pooled SKU Extra Trees + tail SARIMA,10664.0,13177.41330927053,50.0
+2011-08-20,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-08-21,gross,Pooled SKU Extra Trees + tail SARIMA,8081.0,8682.670222154158,50.0
+2011-08-22,gross,Pooled SKU Extra Trees + tail SARIMA,15542.0,13885.424004189093,50.0
+2011-08-23,gross,Pooled SKU Extra Trees + tail SARIMA,15172.0,17435.86165335085,50.0
+2011-08-24,gross,Pooled SKU Extra Trees + tail SARIMA,29360.0,20054.162692057707,50.0
+2011-08-25,gross,Pooled SKU Extra Trees + tail SARIMA,13316.0,31684.892346905304,50.0
+2011-08-26,gross,Pooled SKU Extra Trees + tail SARIMA,17125.0,13208.412296086262,50.0
+2011-08-27,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-08-28,gross,Pooled SKU Extra Trees + tail SARIMA,6701.0,9384.734236726328,50.0
+2011-08-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,14800.712149828803,50.0
+2011-08-30,gross,Pooled SKU Extra Trees + tail SARIMA,10236.0,18320.78089853116,50.0
+2011-08-31,gross,Pooled SKU Extra Trees + tail SARIMA,12449.0,19847.88752088628,50.0
+2011-09-01,gross,Pooled SKU Extra Trees + tail SARIMA,27850.0,30667.116333184524,50.0
+2011-09-02,gross,Pooled SKU Extra Trees + tail SARIMA,18433.0,13497.44123798876,50.0
+2011-09-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-04,gross,Pooled SKU Extra Trees + tail SARIMA,10920.0,9647.602205297253,50.0
+2011-09-05,gross,Pooled SKU Extra Trees + tail SARIMA,22742.0,14933.255935038931,50.0
+2011-09-06,gross,Pooled SKU Extra Trees + tail SARIMA,15070.0,18404.712068759036,50.0
+2011-09-07,gross,Pooled SKU Extra Trees + tail SARIMA,16390.0,19907.827829972193,50.0
+2011-09-08,gross,Pooled SKU Extra Trees + tail SARIMA,17404.0,31086.528735483273,50.0
+2011-09-09,gross,Pooled SKU Extra Trees + tail SARIMA,17358.0,13654.565494861065,50.0
+2011-09-10,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-11,gross,Pooled SKU Extra Trees + tail SARIMA,20906.0,9856.380548600651,50.0
+2011-09-12,gross,Pooled SKU Extra Trees + tail SARIMA,16824.0,14998.66027371243,50.0
+2011-09-13,gross,Pooled SKU Extra Trees + tail SARIMA,36519.0,18686.482395834697,50.0
+2011-09-14,gross,Pooled SKU Extra Trees + tail SARIMA,14186.0,20135.312301322007,50.0
+2011-09-15,gross,Pooled SKU Extra Trees + tail SARIMA,29281.0,31591.311091624862,50.0
+2011-09-16,gross,Pooled SKU Extra Trees + tail SARIMA,15051.0,13772.779650767643,50.0
+2011-09-17,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-18,gross,Pooled SKU Extra Trees + tail SARIMA,8937.0,10005.477526557006,50.0
+2011-09-19,gross,Pooled SKU Extra Trees + tail SARIMA,29248.0,15169.011838598897,50.0
+2011-09-20,gross,Pooled SKU Extra Trees + tail SARIMA,43683.0,18905.4045605854,50.0
+2011-09-21,gross,Pooled SKU Extra Trees + tail SARIMA,22312.0,20584.484255009284,50.0
+2011-09-22,gross,Pooled SKU Extra Trees + tail SARIMA,33144.0,31605.61963889878,50.0
+2011-09-23,gross,Pooled SKU Extra Trees + tail SARIMA,21872.0,14018.613853272103,50.0
+2011-09-24,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-25,gross,Pooled SKU Extra Trees + tail SARIMA,19424.0,10251.557215215547,50.0
+2011-09-26,gross,Pooled SKU Extra Trees + tail SARIMA,15249.0,15437.454563002086,50.0
+2011-09-27,gross,Pooled SKU Extra Trees + tail SARIMA,21231.0,19126.70194048804,50.0
+2011-09-28,gross,Pooled SKU Extra Trees + tail SARIMA,25530.0,20800.756836005374,50.0
+2011-09-29,gross,Pooled SKU Extra Trees + tail SARIMA,27456.0,31841.89086091139,50.0
+2011-09-30,gross,Pooled SKU Extra Trees + tail SARIMA,22553.0,14219.730110916447,50.0
+2011-10-01,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-02,gross,Pooled SKU Extra Trees + tail SARIMA,8332.0,10485.33514494645,50.0
+2011-10-03,gross,Pooled SKU Extra Trees + tail SARIMA,25942.0,15517.476279352606,50.0
+2011-10-04,gross,Pooled SKU Extra Trees + tail SARIMA,25284.0,19171.97662601712,50.0
+2011-10-05,gross,Pooled SKU Extra Trees + tail SARIMA,46222.0,20707.543288723933,50.0
+2011-10-06,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,30878.817576532558,50.0
+2011-10-07,gross,Pooled SKU Extra Trees + tail SARIMA,30914.0,14187.255191556156,50.0
+2011-10-08,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-09,gross,Pooled SKU Extra Trees + tail SARIMA,7285.0,10710.616638662616,50.0
+2011-10-10,gross,Pooled SKU Extra Trees + tail SARIMA,26121.0,15763.327097313888,50.0
+2011-10-11,gross,Pooled SKU Extra Trees + tail SARIMA,28477.0,19388.883844874836,50.0
+2011-10-12,gross,Pooled SKU Extra Trees + tail SARIMA,17639.0,20973.536157046037,50.0
+2011-10-13,gross,Pooled SKU Extra Trees + tail SARIMA,18681.0,31010.237612996716,50.0
+2011-10-14,gross,Pooled SKU Extra Trees + tail SARIMA,18134.0,14415.792644794468,50.0
+2011-10-15,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-16,gross,Pooled SKU Extra Trees + tail SARIMA,8649.0,10951.158255785766,50.0
+2011-10-17,gross,Pooled SKU Extra Trees + tail SARIMA,31319.0,15964.450755376167,50.0
+2011-10-18,gross,Pooled SKU Extra Trees + tail SARIMA,29285.0,19594.514327557292,50.0
+2011-10-19,gross,Pooled SKU Extra Trees + tail SARIMA,19178.0,21170.655579451413,50.0
+2011-10-20,gross,Pooled SKU Extra Trees + tail SARIMA,40855.0,31204.093180152413,50.0
+2011-10-21,gross,Pooled SKU Extra Trees + tail SARIMA,24779.0,14631.343694541512,50.0
+2011-10-22,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-23,gross,Pooled SKU Extra Trees + tail SARIMA,6953.0,11185.134509553325,50.0
+2011-10-24,gross,Pooled SKU Extra Trees + tail SARIMA,25922.0,16223.035001350703,50.0
+2011-10-25,gross,Pooled SKU Extra Trees + tail SARIMA,26818.0,19821.407140830655,50.0
+2011-10-26,gross,Pooled SKU Extra Trees + tail SARIMA,20617.0,21335.970371184467,50.0
+2011-10-27,gross,Pooled SKU Extra Trees + tail SARIMA,32761.0,31356.36899898578,50.0
+2011-10-28,gross,Pooled SKU Extra Trees + tail SARIMA,23998.0,14859.318100611012,50.0
+2011-10-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-30,gross,Pooled SKU Extra Trees + tail SARIMA,19943.0,11422.469487301358,50.0
+2011-10-31,gross,Pooled SKU Extra Trees + tail SARIMA,21554.0,16466.85178537776,50.0
+2011-11-01,gross,Pooled SKU Extra Trees + tail SARIMA,16546.0,19939.72395095622,50.0
+2011-11-02,gross,Pooled SKU Extra Trees + tail SARIMA,28488.0,21163.133131834795,50.0
+2011-11-03,gross,Pooled SKU Extra Trees + tail SARIMA,34314.0,30432.85059505292,50.0
+2011-11-04,gross,Pooled SKU Extra Trees + tail SARIMA,35144.0,14792.55249570699,50.0
+2011-11-05,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-06,gross,Pooled SKU Extra Trees + tail SARIMA,23089.0,11705.213556935396,50.0
+2011-11-07,gross,Pooled SKU Extra Trees + tail SARIMA,31299.0,16435.473131543527,50.0
+2011-11-08,gross,Pooled SKU Extra Trees + tail SARIMA,26366.0,20101.82595659657,50.0
+2011-11-09,gross,Pooled SKU Extra Trees + tail SARIMA,38139.0,21303.963626537035,50.0
+2011-11-10,gross,Pooled SKU Extra Trees + tail SARIMA,38079.0,30468.258534662302,50.0
+2011-11-11,gross,Pooled SKU Extra Trees + tail SARIMA,28967.0,15006.679606586631,50.0
+2011-11-12,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-13,gross,Pooled SKU Extra Trees + tail SARIMA,20686.0,11948.62379935491,50.0
+2011-11-14,gross,Pooled SKU Extra Trees + tail SARIMA,47236.0,16606.48114636793,50.0
+2011-11-15,gross,Pooled SKU Extra Trees + tail SARIMA,30318.0,20260.624510839192,50.0
+2011-11-16,gross,Pooled SKU Extra Trees + tail SARIMA,32955.0,21452.819646109238,50.0
+2011-11-17,gross,Pooled SKU Extra Trees + tail SARIMA,31596.0,30659.378993906503,50.0
+2011-11-18,gross,Pooled SKU Extra Trees + tail SARIMA,23921.0,15214.041781800253,50.0
+2011-11-19,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-20,gross,Pooled SKU Extra Trees + tail SARIMA,19107.0,12178.858066190418,50.0
+2011-11-21,gross,Pooled SKU Extra Trees + tail SARIMA,25705.0,16803.921039378612,50.0
+2011-11-22,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,20426.17667523037,50.0
+2011-11-23,gross,Pooled SKU Extra Trees + tail SARIMA,39295.0,21613.912635073866,50.0
+2011-11-24,gross,Pooled SKU Extra Trees + tail SARIMA,26396.0,30826.794699113027,50.0
+2011-11-25,gross,Pooled SKU Extra Trees + tail SARIMA,18923.0,15429.258677312106,50.0
+2011-11-26,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-27,gross,Pooled SKU Extra Trees + tail SARIMA,10942.0,12411.665109498963,50.0
+2011-11-28,gross,Pooled SKU Extra Trees + tail SARIMA,29334.0,17049.02315054957,50.0
+2011-11-29,gross,Pooled SKU Extra Trees + tail SARIMA,30809.0,20606.063756528663,50.0
+2011-11-30,gross,Pooled SKU Extra Trees + tail SARIMA,28356.0,21771.598879882127,50.0
+2011-12-01,gross,Pooled SKU Extra Trees + tail SARIMA,27004.0,30191.78697718004,50.0
+2011-12-02,gross,Pooled SKU Extra Trees + tail SARIMA,28690.0,15356.593674435308,50.0
+2011-12-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-12-04,gross,Pooled SKU Extra Trees + tail SARIMA,12296.0,12670.675548185558,50.0
+2011-12-05,gross,Pooled SKU Extra Trees + tail SARIMA,44497.0,17031.410652603023,50.0
+2011-12-06,gross,Pooled SKU Extra Trees + tail SARIMA,30377.0,20594.10621383058,50.0
+2011-12-07,gross,Pooled SKU Extra Trees + tail SARIMA,41789.0,21565.759491891455,50.0
+2011-12-08,gross,Pooled SKU Extra Trees + tail SARIMA,35010.0,30224.896257726065,50.0
+2011-12-09,gross,Pooled SKU Extra Trees + tail SARIMA,93949.0,15507.791741904839,50.0
+2011-08-19,gross,Pooled SKU Extra Trees + tail SARIMA,10664.0,13204.971056263646,100.0
+2011-08-20,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-08-21,gross,Pooled SKU Extra Trees + tail SARIMA,8081.0,8517.410879511157,100.0
+2011-08-22,gross,Pooled SKU Extra Trees + tail SARIMA,15542.0,13958.345994471687,100.0
+2011-08-23,gross,Pooled SKU Extra Trees + tail SARIMA,15172.0,18030.13136656012,100.0
+2011-08-24,gross,Pooled SKU Extra Trees + tail SARIMA,29360.0,20590.61461125553,100.0
+2011-08-25,gross,Pooled SKU Extra Trees + tail SARIMA,13316.0,32332.769215591958,100.0
+2011-08-26,gross,Pooled SKU Extra Trees + tail SARIMA,17125.0,13578.873958323762,100.0
+2011-08-27,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-08-28,gross,Pooled SKU Extra Trees + tail SARIMA,6701.0,9406.352035423843,100.0
+2011-08-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,14936.192091448935,100.0
+2011-08-30,gross,Pooled SKU Extra Trees + tail SARIMA,10236.0,18696.26441893291,100.0
+2011-08-31,gross,Pooled SKU Extra Trees + tail SARIMA,12449.0,20149.736783080836,100.0
+2011-09-01,gross,Pooled SKU Extra Trees + tail SARIMA,27850.0,31487.39148647691,100.0
+2011-09-02,gross,Pooled SKU Extra Trees + tail SARIMA,18433.0,13854.755236453857,100.0
+2011-09-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-04,gross,Pooled SKU Extra Trees + tail SARIMA,10920.0,9641.473550431052,100.0
+2011-09-05,gross,Pooled SKU Extra Trees + tail SARIMA,22742.0,15052.49459009714,100.0
+2011-09-06,gross,Pooled SKU Extra Trees + tail SARIMA,15070.0,18922.401579433674,100.0
+2011-09-07,gross,Pooled SKU Extra Trees + tail SARIMA,16390.0,20543.7467151814,100.0
+2011-09-08,gross,Pooled SKU Extra Trees + tail SARIMA,17404.0,32148.936567240748,100.0
+2011-09-09,gross,Pooled SKU Extra Trees + tail SARIMA,17358.0,14047.759940558266,100.0
+2011-09-10,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-11,gross,Pooled SKU Extra Trees + tail SARIMA,20906.0,9913.163725444958,100.0
+2011-09-12,gross,Pooled SKU Extra Trees + tail SARIMA,16824.0,15133.699548354189,100.0
+2011-09-13,gross,Pooled SKU Extra Trees + tail SARIMA,36519.0,19192.842549440644,100.0
+2011-09-14,gross,Pooled SKU Extra Trees + tail SARIMA,14186.0,20721.28056542746,100.0
+2011-09-15,gross,Pooled SKU Extra Trees + tail SARIMA,29281.0,32722.334800975303,100.0
+2011-09-16,gross,Pooled SKU Extra Trees + tail SARIMA,15051.0,14181.514064770477,100.0
+2011-09-17,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-18,gross,Pooled SKU Extra Trees + tail SARIMA,8937.0,10027.021426708663,100.0
+2011-09-19,gross,Pooled SKU Extra Trees + tail SARIMA,29248.0,15495.290602003968,100.0
+2011-09-20,gross,Pooled SKU Extra Trees + tail SARIMA,43683.0,19639.772553298822,100.0
+2011-09-21,gross,Pooled SKU Extra Trees + tail SARIMA,22312.0,21223.992956336413,100.0
+2011-09-22,gross,Pooled SKU Extra Trees + tail SARIMA,33144.0,32643.41617635243,100.0
+2011-09-23,gross,Pooled SKU Extra Trees + tail SARIMA,21872.0,14406.267236848591,100.0
+2011-09-24,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-25,gross,Pooled SKU Extra Trees + tail SARIMA,19424.0,10235.784959968452,100.0
+2011-09-26,gross,Pooled SKU Extra Trees + tail SARIMA,15249.0,15777.288853774313,100.0
+2011-09-27,gross,Pooled SKU Extra Trees + tail SARIMA,21231.0,19869.475907972545,100.0
+2011-09-28,gross,Pooled SKU Extra Trees + tail SARIMA,25530.0,21399.150200087308,100.0
+2011-09-29,gross,Pooled SKU Extra Trees + tail SARIMA,27456.0,32992.18729904104,100.0
+2011-09-30,gross,Pooled SKU Extra Trees + tail SARIMA,22553.0,14598.656753418709,100.0
+2011-10-01,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-02,gross,Pooled SKU Extra Trees + tail SARIMA,8332.0,10463.018105006438,100.0
+2011-10-03,gross,Pooled SKU Extra Trees + tail SARIMA,25942.0,15866.235330135903,100.0
+2011-10-04,gross,Pooled SKU Extra Trees + tail SARIMA,25284.0,19834.05616095966,100.0
+2011-10-05,gross,Pooled SKU Extra Trees + tail SARIMA,46222.0,21249.61600159939,100.0
+2011-10-06,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,32284.59520344931,100.0
+2011-10-07,gross,Pooled SKU Extra Trees + tail SARIMA,30914.0,14605.597107507137,100.0
+2011-10-08,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-09,gross,Pooled SKU Extra Trees + tail SARIMA,7285.0,10698.517530029516,100.0
+2011-10-10,gross,Pooled SKU Extra Trees + tail SARIMA,26121.0,16061.528859266167,100.0
+2011-10-11,gross,Pooled SKU Extra Trees + tail SARIMA,28477.0,20023.769850672765,100.0
+2011-10-12,gross,Pooled SKU Extra Trees + tail SARIMA,17639.0,21578.022555272117,100.0
+2011-10-13,gross,Pooled SKU Extra Trees + tail SARIMA,18681.0,32738.830809894014,100.0
+2011-10-14,gross,Pooled SKU Extra Trees + tail SARIMA,18134.0,14887.090701237732,100.0
+2011-10-15,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-16,gross,Pooled SKU Extra Trees + tail SARIMA,8649.0,10932.36067356382,100.0
+2011-10-17,gross,Pooled SKU Extra Trees + tail SARIMA,31319.0,16287.736195190348,100.0
+2011-10-18,gross,Pooled SKU Extra Trees + tail SARIMA,29285.0,20306.438502868747,100.0
+2011-10-19,gross,Pooled SKU Extra Trees + tail SARIMA,19178.0,21792.088268004238,100.0
+2011-10-20,gross,Pooled SKU Extra Trees + tail SARIMA,40855.0,33028.214831955,100.0
+2011-10-21,gross,Pooled SKU Extra Trees + tail SARIMA,24779.0,15122.774377664891,100.0
+2011-10-22,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-23,gross,Pooled SKU Extra Trees + tail SARIMA,6953.0,11168.94785355126,100.0
+2011-10-24,gross,Pooled SKU Extra Trees + tail SARIMA,25922.0,16553.099274745095,100.0
+2011-10-25,gross,Pooled SKU Extra Trees + tail SARIMA,26818.0,20581.192025469274,100.0
+2011-10-26,gross,Pooled SKU Extra Trees + tail SARIMA,20617.0,22029.91787293298,100.0
+2011-10-27,gross,Pooled SKU Extra Trees + tail SARIMA,32761.0,33252.321356467764,100.0
+2011-10-28,gross,Pooled SKU Extra Trees + tail SARIMA,23998.0,15366.621301289968,100.0
+2011-10-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-30,gross,Pooled SKU Extra Trees + tail SARIMA,19943.0,11400.27738427284,100.0
+2011-10-31,gross,Pooled SKU Extra Trees + tail SARIMA,21554.0,16801.325839194855,100.0
+2011-11-01,gross,Pooled SKU Extra Trees + tail SARIMA,16546.0,20479.1221545055,100.0
+2011-11-02,gross,Pooled SKU Extra Trees + tail SARIMA,28488.0,21873.773898180716,100.0
+2011-11-03,gross,Pooled SKU Extra Trees + tail SARIMA,34314.0,32276.36586734526,100.0
+2011-11-04,gross,Pooled SKU Extra Trees + tail SARIMA,35144.0,15251.777468748074,100.0
+2011-11-05,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-06,gross,Pooled SKU Extra Trees + tail SARIMA,23089.0,11646.150518570581,100.0
+2011-11-07,gross,Pooled SKU Extra Trees + tail SARIMA,31299.0,16792.961961885307,100.0
+2011-11-08,gross,Pooled SKU Extra Trees + tail SARIMA,26366.0,20645.91799943718,100.0
+2011-11-09,gross,Pooled SKU Extra Trees + tail SARIMA,38139.0,22108.966314966034,100.0
+2011-11-10,gross,Pooled SKU Extra Trees + tail SARIMA,38079.0,32364.76190764833,100.0
+2011-11-11,gross,Pooled SKU Extra Trees + tail SARIMA,28967.0,15499.516292700053,100.0
+2011-11-12,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-13,gross,Pooled SKU Extra Trees + tail SARIMA,20686.0,11877.553546040039,100.0
+2011-11-14,gross,Pooled SKU Extra Trees + tail SARIMA,47236.0,17012.96057581767,100.0
+2011-11-15,gross,Pooled SKU Extra Trees + tail SARIMA,30318.0,20846.600938577885,100.0
+2011-11-16,gross,Pooled SKU Extra Trees + tail SARIMA,32955.0,22278.621753039024,100.0
+2011-11-17,gross,Pooled SKU Extra Trees + tail SARIMA,31596.0,32579.78844545343,100.0
+2011-11-18,gross,Pooled SKU Extra Trees + tail SARIMA,23921.0,15739.85438114232,100.0
+2011-11-19,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-20,gross,Pooled SKU Extra Trees + tail SARIMA,19107.0,12106.302326158731,100.0
+2011-11-21,gross,Pooled SKU Extra Trees + tail SARIMA,25705.0,17254.185882822207,100.0
+2011-11-22,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,21104.208211404944,100.0
+2011-11-23,gross,Pooled SKU Extra Trees + tail SARIMA,39295.0,22475.65546462059,100.0
+2011-11-24,gross,Pooled SKU Extra Trees + tail SARIMA,26396.0,32734.07722163291,100.0
+2011-11-25,gross,Pooled SKU Extra Trees + tail SARIMA,18923.0,16000.792026557385,100.0
+2011-11-26,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-27,gross,Pooled SKU Extra Trees + tail SARIMA,10942.0,12345.837162521506,100.0
+2011-11-28,gross,Pooled SKU Extra Trees + tail SARIMA,29334.0,17508.162270429588,100.0
+2011-11-29,gross,Pooled SKU Extra Trees + tail SARIMA,30809.0,21385.689346982086,100.0
+2011-11-30,gross,Pooled SKU Extra Trees + tail SARIMA,28356.0,22686.030656959483,100.0
+2011-12-01,gross,Pooled SKU Extra Trees + tail SARIMA,27004.0,31929.344434237257,100.0
+2011-12-02,gross,Pooled SKU Extra Trees + tail SARIMA,28690.0,15924.529571589268,100.0
+2011-12-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-12-04,gross,Pooled SKU Extra Trees + tail SARIMA,12296.0,12581.995234835475,100.0
+2011-12-05,gross,Pooled SKU Extra Trees + tail SARIMA,44497.0,17466.227131051688,100.0
+2011-12-06,gross,Pooled SKU Extra Trees + tail SARIMA,30377.0,21291.05008574963,100.0
+2011-12-07,gross,Pooled SKU Extra Trees + tail SARIMA,41789.0,22389.97524604058,100.0
+2011-12-08,gross,Pooled SKU Extra Trees + tail SARIMA,35010.0,31866.524899477867,100.0
+2011-12-09,gross,Pooled SKU Extra Trees + tail SARIMA,93949.0,16136.908258876807,100.0
+2011-08-19,gross,Pooled SKU Extra Trees + tail SARIMA,10664.0,13741.629128230674,200.0
+2011-08-20,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-08-21,gross,Pooled SKU Extra Trees + tail SARIMA,8081.0,8681.692595243992,200.0
+2011-08-22,gross,Pooled SKU Extra Trees + tail SARIMA,15542.0,14613.187027208416,200.0
+2011-08-23,gross,Pooled SKU Extra Trees + tail SARIMA,15172.0,18589.546443939384,200.0
+2011-08-24,gross,Pooled SKU Extra Trees + tail SARIMA,29360.0,21188.764338863642,200.0
+2011-08-25,gross,Pooled SKU Extra Trees + tail SARIMA,13316.0,33362.40695331669,200.0
+2011-08-26,gross,Pooled SKU Extra Trees + tail SARIMA,17125.0,14557.904570627026,200.0
+2011-08-27,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-08-28,gross,Pooled SKU Extra Trees + tail SARIMA,6701.0,9829.317537978397,200.0
+2011-08-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,15935.687706278319,200.0
+2011-08-30,gross,Pooled SKU Extra Trees + tail SARIMA,10236.0,19640.199106111664,200.0
+2011-08-31,gross,Pooled SKU Extra Trees + tail SARIMA,12449.0,21475.076040818232,200.0
+2011-09-01,gross,Pooled SKU Extra Trees + tail SARIMA,27850.0,33430.04501193509,200.0
+2011-09-02,gross,Pooled SKU Extra Trees + tail SARIMA,18433.0,14817.471066369948,200.0
+2011-09-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-04,gross,Pooled SKU Extra Trees + tail SARIMA,10920.0,10131.875751318275,200.0
+2011-09-05,gross,Pooled SKU Extra Trees + tail SARIMA,22742.0,16126.09469761096,200.0
+2011-09-06,gross,Pooled SKU Extra Trees + tail SARIMA,15070.0,19822.170950729073,200.0
+2011-09-07,gross,Pooled SKU Extra Trees + tail SARIMA,16390.0,21768.611929202918,200.0
+2011-09-08,gross,Pooled SKU Extra Trees + tail SARIMA,17404.0,34916.35683171222,200.0
+2011-09-09,gross,Pooled SKU Extra Trees + tail SARIMA,17358.0,15002.330079247187,200.0
+2011-09-10,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-11,gross,Pooled SKU Extra Trees + tail SARIMA,20906.0,10496.77768780347,200.0
+2011-09-12,gross,Pooled SKU Extra Trees + tail SARIMA,16824.0,16193.696042078062,200.0
+2011-09-13,gross,Pooled SKU Extra Trees + tail SARIMA,36519.0,20146.78920907957,200.0
+2011-09-14,gross,Pooled SKU Extra Trees + tail SARIMA,14186.0,22002.448652920662,200.0
+2011-09-15,gross,Pooled SKU Extra Trees + tail SARIMA,29281.0,35966.459386593764,200.0
+2011-09-16,gross,Pooled SKU Extra Trees + tail SARIMA,15051.0,15537.817936393581,200.0
+2011-09-17,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-18,gross,Pooled SKU Extra Trees + tail SARIMA,8937.0,10710.52716999127,200.0
+2011-09-19,gross,Pooled SKU Extra Trees + tail SARIMA,29248.0,16822.705781602053,200.0
+2011-09-20,gross,Pooled SKU Extra Trees + tail SARIMA,43683.0,20815.83891652648,200.0
+2011-09-21,gross,Pooled SKU Extra Trees + tail SARIMA,22312.0,22752.354268171544,200.0
+2011-09-22,gross,Pooled SKU Extra Trees + tail SARIMA,33144.0,35614.40043975998,200.0
+2011-09-23,gross,Pooled SKU Extra Trees + tail SARIMA,21872.0,15996.348050588673,200.0
+2011-09-24,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-25,gross,Pooled SKU Extra Trees + tail SARIMA,19424.0,11011.67670610009,200.0
+2011-09-26,gross,Pooled SKU Extra Trees + tail SARIMA,15249.0,17248.08449869632,200.0
+2011-09-27,gross,Pooled SKU Extra Trees + tail SARIMA,21231.0,21208.82986203716,200.0
+2011-09-28,gross,Pooled SKU Extra Trees + tail SARIMA,25530.0,23091.6134463442,200.0
+2011-09-29,gross,Pooled SKU Extra Trees + tail SARIMA,27456.0,36223.03407213278,200.0
+2011-09-30,gross,Pooled SKU Extra Trees + tail SARIMA,22553.0,16309.673704570483,200.0
+2011-10-01,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-02,gross,Pooled SKU Extra Trees + tail SARIMA,8332.0,11320.127235419825,200.0
+2011-10-03,gross,Pooled SKU Extra Trees + tail SARIMA,25942.0,17519.48472913534,200.0
+2011-10-04,gross,Pooled SKU Extra Trees + tail SARIMA,25284.0,21410.549772547514,200.0
+2011-10-05,gross,Pooled SKU Extra Trees + tail SARIMA,46222.0,23237.827199638705,200.0
+2011-10-06,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,35823.510919011474,200.0
+2011-10-07,gross,Pooled SKU Extra Trees + tail SARIMA,30914.0,16493.511103699035,200.0
+2011-10-08,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-09,gross,Pooled SKU Extra Trees + tail SARIMA,7285.0,11687.228745571465,200.0
+2011-10-10,gross,Pooled SKU Extra Trees + tail SARIMA,26121.0,17835.729335108674,200.0
+2011-10-11,gross,Pooled SKU Extra Trees + tail SARIMA,28477.0,21768.74403459284,200.0
+2011-10-12,gross,Pooled SKU Extra Trees + tail SARIMA,17639.0,23576.666866739957,200.0
+2011-10-13,gross,Pooled SKU Extra Trees + tail SARIMA,18681.0,36282.59514655809,200.0
+2011-10-14,gross,Pooled SKU Extra Trees + tail SARIMA,18134.0,16808.70586090497,200.0
+2011-10-15,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-16,gross,Pooled SKU Extra Trees + tail SARIMA,8649.0,12042.480142077455,200.0
+2011-10-17,gross,Pooled SKU Extra Trees + tail SARIMA,31319.0,18179.895111207166,200.0
+2011-10-18,gross,Pooled SKU Extra Trees + tail SARIMA,29285.0,22084.249919212518,200.0
+2011-10-19,gross,Pooled SKU Extra Trees + tail SARIMA,19178.0,23832.77101809589,200.0
+2011-10-20,gross,Pooled SKU Extra Trees + tail SARIMA,40855.0,36598.206843614316,200.0
+2011-10-21,gross,Pooled SKU Extra Trees + tail SARIMA,24779.0,17108.062207570856,200.0
+2011-10-22,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-23,gross,Pooled SKU Extra Trees + tail SARIMA,6953.0,12371.359714659078,200.0
+2011-10-24,gross,Pooled SKU Extra Trees + tail SARIMA,25922.0,18520.662831635727,200.0
+2011-10-25,gross,Pooled SKU Extra Trees + tail SARIMA,26818.0,22454.54177675196,200.0
+2011-10-26,gross,Pooled SKU Extra Trees + tail SARIMA,20617.0,24191.551055843185,200.0
+2011-10-27,gross,Pooled SKU Extra Trees + tail SARIMA,32761.0,36919.47720432891,200.0
+2011-10-28,gross,Pooled SKU Extra Trees + tail SARIMA,23998.0,17434.35582659527,200.0
+2011-10-29,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-30,gross,Pooled SKU Extra Trees + tail SARIMA,19943.0,12705.760618156093,200.0
+2011-10-31,gross,Pooled SKU Extra Trees + tail SARIMA,21554.0,18881.85219913996,200.0
+2011-11-01,gross,Pooled SKU Extra Trees + tail SARIMA,16546.0,22660.63865522355,200.0
+2011-11-02,gross,Pooled SKU Extra Trees + tail SARIMA,28488.0,24279.511399552684,200.0
+2011-11-03,gross,Pooled SKU Extra Trees + tail SARIMA,34314.0,36468.64450555413,200.0
+2011-11-04,gross,Pooled SKU Extra Trees + tail SARIMA,35144.0,17642.99480564775,200.0
+2011-11-05,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-06,gross,Pooled SKU Extra Trees + tail SARIMA,23089.0,13034.486671162138,200.0
+2011-11-07,gross,Pooled SKU Extra Trees + tail SARIMA,31299.0,19080.28007691994,200.0
+2011-11-08,gross,Pooled SKU Extra Trees + tail SARIMA,26366.0,22980.123489396687,200.0
+2011-11-09,gross,Pooled SKU Extra Trees + tail SARIMA,38139.0,24636.802005129783,200.0
+2011-11-10,gross,Pooled SKU Extra Trees + tail SARIMA,38079.0,36762.30774499642,200.0
+2011-11-11,gross,Pooled SKU Extra Trees + tail SARIMA,28967.0,17981.072908728936,200.0
+2011-11-12,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-13,gross,Pooled SKU Extra Trees + tail SARIMA,20686.0,13391.931398118326,200.0
+2011-11-14,gross,Pooled SKU Extra Trees + tail SARIMA,47236.0,19403.337736860056,200.0
+2011-11-15,gross,Pooled SKU Extra Trees + tail SARIMA,30318.0,23333.060490664728,200.0
+2011-11-16,gross,Pooled SKU Extra Trees + tail SARIMA,32955.0,24983.692947036998,200.0
+2011-11-17,gross,Pooled SKU Extra Trees + tail SARIMA,31596.0,36984.39069571276,200.0
+2011-11-18,gross,Pooled SKU Extra Trees + tail SARIMA,23921.0,18304.437884810024,200.0
+2011-11-19,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-20,gross,Pooled SKU Extra Trees + tail SARIMA,19107.0,13735.336475181448,200.0
+2011-11-21,gross,Pooled SKU Extra Trees + tail SARIMA,25705.0,19739.55308850601,200.0
+2011-11-22,gross,Pooled SKU Extra Trees + tail SARIMA,35367.0,23660.144119690634,200.0
+2011-11-23,gross,Pooled SKU Extra Trees + tail SARIMA,39295.0,25324.636315877397,200.0
+2011-11-24,gross,Pooled SKU Extra Trees + tail SARIMA,26396.0,37300.56855040007,200.0
+2011-11-25,gross,Pooled SKU Extra Trees + tail SARIMA,18923.0,18627.015041245806,200.0
+2011-11-26,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-27,gross,Pooled SKU Extra Trees + tail SARIMA,10942.0,14074.553740867927,200.0
+2011-11-28,gross,Pooled SKU Extra Trees + tail SARIMA,29334.0,20081.050470333612,200.0
+2011-11-29,gross,Pooled SKU Extra Trees + tail SARIMA,30809.0,24004.50217890952,200.0
+2011-11-30,gross,Pooled SKU Extra Trees + tail SARIMA,28356.0,25668.323431515648,200.0
+2011-12-01,gross,Pooled SKU Extra Trees + tail SARIMA,27004.0,36551.3087894719,200.0
+2011-12-02,gross,Pooled SKU Extra Trees + tail SARIMA,28690.0,18815.852797495496,200.0
+2011-12-03,gross,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-12-04,gross,Pooled SKU Extra Trees + tail SARIMA,12296.0,14413.098363596084,200.0
+2011-12-05,gross,Pooled SKU Extra Trees + tail SARIMA,44497.0,20277.167358046878,200.0
+2011-12-06,gross,Pooled SKU Extra Trees + tail SARIMA,30377.0,23998.06128309454,200.0
+2011-12-07,gross,Pooled SKU Extra Trees + tail SARIMA,41789.0,25696.138113288056,200.0
+2011-12-08,gross,Pooled SKU Extra Trees + tail SARIMA,35010.0,36732.0502841089,200.0
+2011-12-09,gross,Pooled SKU Extra Trees + tail SARIMA,93949.0,19102.21227619946,200.0
+2011-08-19,cancellation_adjusted,Whole-series SARIMA,10664.0,13708.63624407557,
+2011-08-20,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-08-21,cancellation_adjusted,Whole-series SARIMA,8081.0,9445.823458617659,
+2011-08-22,cancellation_adjusted,Whole-series SARIMA,15542.0,13745.424371808374,
+2011-08-23,cancellation_adjusted,Whole-series SARIMA,15172.0,17082.670276218196,
+2011-08-24,cancellation_adjusted,Whole-series SARIMA,29358.0,20398.095766097522,
+2011-08-25,cancellation_adjusted,Whole-series SARIMA,13316.0,30378.432864214064,
+2011-08-26,cancellation_adjusted,Whole-series SARIMA,17125.0,13247.997476217213,
+2011-08-27,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-08-28,cancellation_adjusted,Whole-series SARIMA,6701.0,10349.412078376567,
+2011-08-29,cancellation_adjusted,Whole-series SARIMA,0.0,14382.027891882466,
+2011-08-30,cancellation_adjusted,Whole-series SARIMA,10236.0,18006.89986956217,
+2011-08-31,cancellation_adjusted,Whole-series SARIMA,12449.0,20015.62263638205,
+2011-09-01,cancellation_adjusted,Whole-series SARIMA,27850.0,30190.951084465465,
+2011-09-02,cancellation_adjusted,Whole-series SARIMA,18433.0,13430.050068446228,
+2011-09-03,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-09-04,cancellation_adjusted,Whole-series SARIMA,10920.0,10691.944097181244,
+2011-09-05,cancellation_adjusted,Whole-series SARIMA,22742.0,14693.181828664132,
+2011-09-06,cancellation_adjusted,Whole-series SARIMA,14966.0,18351.866942067816,
+2011-09-07,cancellation_adjusted,Whole-series SARIMA,16390.0,20206.98369239062,
+2011-09-08,cancellation_adjusted,Whole-series SARIMA,17332.0,30405.234064439042,
+2011-09-09,cancellation_adjusted,Whole-series SARIMA,17355.0,13687.772884404196,
+2011-09-10,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-09-11,cancellation_adjusted,Whole-series SARIMA,20887.0,10968.531731487848,
+2011-09-12,cancellation_adjusted,Whole-series SARIMA,16824.0,14966.080882931463,
+2011-09-13,cancellation_adjusted,Whole-series SARIMA,36519.0,18628.74082487301,
+2011-09-14,cancellation_adjusted,Whole-series SARIMA,14186.0,20465.800760180147,
+2011-09-15,cancellation_adjusted,Whole-series SARIMA,29280.0,30666.745668255986,
+2011-09-16,cancellation_adjusted,Whole-series SARIMA,15035.0,13954.39096194186,
+2011-09-17,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-09-18,cancellation_adjusted,Whole-series SARIMA,8937.0,11237.36742096953,
+2011-09-19,cancellation_adjusted,Whole-series SARIMA,29248.0,15234.482969555653,
+2011-09-20,cancellation_adjusted,Whole-series SARIMA,43683.0,18897.610163663157,
+2011-09-21,cancellation_adjusted,Whole-series SARIMA,22312.0,20732.547470070618,
+2011-09-22,cancellation_adjusted,Whole-series SARIMA,33139.0,30933.80912836171,
+2011-09-23,cancellation_adjusted,Whole-series SARIMA,21872.0,14222.054702256784,
+2011-09-24,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-09-25,cancellation_adjusted,Whole-series SARIMA,19424.0,11505.291847745304,
+2011-09-26,cancellation_adjusted,Whole-series SARIMA,15249.0,15502.356425107791,
+2011-09-27,cancellation_adjusted,Whole-series SARIMA,21231.0,19165.538546008866,
+2011-09-28,cancellation_adjusted,Whole-series SARIMA,25494.0,21000.2263314769,
+2011-09-29,cancellation_adjusted,Whole-series SARIMA,27420.0,31201.525224638062,
+2011-09-30,cancellation_adjusted,Whole-series SARIMA,22553.0,14489.841363143714,
+2011-10-01,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-10-02,cancellation_adjusted,Whole-series SARIMA,8332.0,11773.109153051813,
+2011-10-03,cancellation_adjusted,Whole-series SARIMA,25739.0,15770.16773860499,
+2011-10-04,cancellation_adjusted,Whole-series SARIMA,25251.0,19433.356316303638,
+2011-10-05,cancellation_adjusted,Whole-series SARIMA,46222.0,21268.014769890244,
+2011-10-06,cancellation_adjusted,Whole-series SARIMA,33765.0,31469.31804011409,
+2011-10-07,cancellation_adjusted,Whole-series SARIMA,30914.0,14757.642473686265,
+2011-10-08,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-10-09,cancellation_adjusted,Whole-series SARIMA,7285.0,12040.913865931241,
+2011-10-10,cancellation_adjusted,Whole-series SARIMA,26121.0,16037.971747130543,
+2011-10-11,cancellation_adjusted,Whole-series SARIMA,27313.0,19701.16108384373,
+2011-10-12,cancellation_adjusted,Whole-series SARIMA,17519.0,21535.81608938597,
+2011-10-13,cancellation_adjusted,Whole-series SARIMA,18681.0,31737.119874145726,
+2011-10-14,cancellation_adjusted,Whole-series SARIMA,18134.0,15025.445282826076,
+2011-10-15,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-10-16,cancellation_adjusted,Whole-series SARIMA,8289.0,12308.717098535782,
+2011-10-17,cancellation_adjusted,Whole-series SARIMA,31302.0,16305.774896936324,
+2011-10-18,cancellation_adjusted,Whole-series SARIMA,28845.0,19968.964322873784,
+2011-10-19,cancellation_adjusted,Whole-series SARIMA,19142.0,21803.618923088805,
+2011-10-20,cancellation_adjusted,Whole-series SARIMA,40843.0,32004.922768333694,
+2011-10-21,cancellation_adjusted,Whole-series SARIMA,24779.0,15293.248291640724,
+2011-10-22,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-10-23,cancellation_adjusted,Whole-series SARIMA,6952.0,12576.520157129891,
+2011-10-24,cancellation_adjusted,Whole-series SARIMA,22162.0,16573.57794579721,
+2011-10-25,cancellation_adjusted,Whole-series SARIMA,26818.0,20236.767382223232,
+2011-10-26,cancellation_adjusted,Whole-series SARIMA,20617.0,22071.42193479091,
+2011-10-27,cancellation_adjusted,Whole-series SARIMA,32761.0,32272.725787145995,
+2011-10-28,cancellation_adjusted,Whole-series SARIMA,23998.0,15561.05132392771,
+2011-10-29,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-10-30,cancellation_adjusted,Whole-series SARIMA,19943.0,12844.323195268591,
+2011-10-31,cancellation_adjusted,Whole-series SARIMA,21554.0,16841.380982791743,
+2011-11-01,cancellation_adjusted,Whole-series SARIMA,16546.0,20504.570420450724,
+2011-11-02,cancellation_adjusted,Whole-series SARIMA,28428.0,22339.22496741732,
+2011-11-03,cancellation_adjusted,Whole-series SARIMA,34314.0,32540.528820608226,
+2011-11-04,cancellation_adjusted,Whole-series SARIMA,35144.0,15828.854358973927,
+2011-11-05,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-11-06,cancellation_adjusted,Whole-series SARIMA,23089.0,13112.12623100269,
+2011-11-07,cancellation_adjusted,Whole-series SARIMA,31299.0,17109.184018391345,
+2011-11-08,cancellation_adjusted,Whole-series SARIMA,26366.0,20772.373456195266,
+2011-11-09,cancellation_adjusted,Whole-series SARIMA,36739.0,22607.028002503444,
+2011-11-10,cancellation_adjusted,Whole-series SARIMA,38076.0,32808.3318557926,
+2011-11-11,cancellation_adjusted,Whole-series SARIMA,28955.0,16096.657394344504,
+2011-11-12,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-11-13,cancellation_adjusted,Whole-series SARIMA,20252.0,13379.929266454135,
+2011-11-14,cancellation_adjusted,Whole-series SARIMA,47236.0,17376.987053826975,
+2011-11-15,cancellation_adjusted,Whole-series SARIMA,30314.0,21040.176491647933,
+2011-11-16,cancellation_adjusted,Whole-series SARIMA,32954.0,22874.831037878714,
+2011-11-17,cancellation_adjusted,Whole-series SARIMA,31575.0,33076.13489117942,
+2011-11-18,cancellation_adjusted,Whole-series SARIMA,23921.0,16364.46042975321,
+2011-11-19,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-11-20,cancellation_adjusted,Whole-series SARIMA,19089.0,13647.732301872345,
+2011-11-21,cancellation_adjusted,Whole-series SARIMA,25705.0,17644.790089243324,
+2011-11-22,cancellation_adjusted,Whole-series SARIMA,35367.0,21307.97952706629,
+2011-11-23,cancellation_adjusted,Whole-series SARIMA,39135.0,23142.634073287973,
+2011-11-24,cancellation_adjusted,Whole-series SARIMA,25448.0,33343.937926590035,
+2011-11-25,cancellation_adjusted,Whole-series SARIMA,18923.0,16632.263465166412,
+2011-11-26,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-11-27,cancellation_adjusted,Whole-series SARIMA,10942.0,13915.53533728666,
+2011-11-28,cancellation_adjusted,Whole-series SARIMA,28932.0,17912.593124657422,
+2011-11-29,cancellation_adjusted,Whole-series SARIMA,30789.0,21575.78256248062,
+2011-11-30,cancellation_adjusted,Whole-series SARIMA,28356.0,23410.437108701233,
+2011-12-01,cancellation_adjusted,Whole-series SARIMA,26974.0,33611.74096200346,
+2011-12-02,cancellation_adjusted,Whole-series SARIMA,28616.0,16900.06650058013,
+2011-12-03,cancellation_adjusted,Whole-series SARIMA,0.0,0.0,
+2011-12-04,cancellation_adjusted,Whole-series SARIMA,12296.0,14183.33837270051,
+2011-12-05,cancellation_adjusted,Whole-series SARIMA,44457.0,18180.396160071246,
+2011-12-06,cancellation_adjusted,Whole-series SARIMA,30377.0,21843.58559789447,
+2011-12-07,cancellation_adjusted,Whole-series SARIMA,41787.0,23678.240144114956,
+2011-12-08,cancellation_adjusted,Whole-series SARIMA,34885.0,33879.543997417204,
+2011-12-09,cancellation_adjusted,Whole-series SARIMA,12954.0,17167.86953599391,
+2011-08-19,cancellation_adjusted,Whole-series Prophet,10664.0,14664.956745678659,
+2011-08-20,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-08-21,cancellation_adjusted,Whole-series Prophet,8081.0,8550.062699192484,
+2011-08-22,cancellation_adjusted,Whole-series Prophet,15542.0,16284.362370397623,
+2011-08-23,cancellation_adjusted,Whole-series Prophet,15172.0,20291.009079957304,
+2011-08-24,cancellation_adjusted,Whole-series Prophet,29358.0,18756.84019614881,
+2011-08-25,cancellation_adjusted,Whole-series Prophet,13316.0,23720.15289519211,
+2011-08-26,cancellation_adjusted,Whole-series Prophet,17125.0,14815.348166390879,
+2011-08-27,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-08-28,cancellation_adjusted,Whole-series Prophet,6701.0,8637.488764613438,
+2011-08-29,cancellation_adjusted,Whole-series Prophet,0.0,16450.630289939127,
+2011-08-30,cancellation_adjusted,Whole-series Prophet,10236.0,20497.884238705214,
+2011-08-31,cancellation_adjusted,Whole-series Prophet,12449.0,18947.79574965541,
+2011-09-01,cancellation_adjusted,Whole-series Prophet,27850.0,23961.28716345273,
+2011-09-02,cancellation_adjusted,Whole-series Prophet,18433.0,14965.739587071306,
+2011-09-03,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-09-04,cancellation_adjusted,Whole-series Prophet,10920.0,8724.914830034604,
+2011-09-05,cancellation_adjusted,Whole-series Prophet,22742.0,16616.898209478863,
+2011-09-06,cancellation_adjusted,Whole-series Prophet,14966.0,20704.759397449943,
+2011-09-07,cancellation_adjusted,Whole-series Prophet,16390.0,19138.751303164052,
+2011-09-08,cancellation_adjusted,Whole-series Prophet,17332.0,24202.421431722538,
+2011-09-09,cancellation_adjusted,Whole-series Prophet,17355.0,15116.131007751554,
+2011-09-10,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-09-11,cancellation_adjusted,Whole-series Prophet,20887.0,8812.340895401821,
+2011-09-12,cancellation_adjusted,Whole-series Prophet,16824.0,16783.16612900774,
+2011-09-13,cancellation_adjusted,Whole-series Prophet,36519.0,20911.634556190184,
+2011-09-14,cancellation_adjusted,Whole-series Prophet,14186.0,19329.706856682653,
+2011-09-15,cancellation_adjusted,Whole-series Prophet,29280.0,24443.555700006455,
+2011-09-16,cancellation_adjusted,Whole-series Prophet,15035.0,15266.522428418275,
+2011-09-17,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-09-18,cancellation_adjusted,Whole-series Prophet,8937.0,8899.766960822884,
+2011-09-19,cancellation_adjusted,Whole-series Prophet,29248.0,16949.434048549403,
+2011-09-20,cancellation_adjusted,Whole-series Prophet,43683.0,21118.50971493035,
+2011-09-21,cancellation_adjusted,Whole-series Prophet,22312.0,19520.66241018906,
+2011-09-22,cancellation_adjusted,Whole-series Prophet,33139.0,24684.68996827857,
+2011-09-23,cancellation_adjusted,Whole-series Prophet,21872.0,15416.913849131286,
+2011-09-24,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-09-25,cancellation_adjusted,Whole-series Prophet,19424.0,8987.193026244162,
+2011-09-26,cancellation_adjusted,Whole-series Prophet,15249.0,17115.701968089234,
+2011-09-27,cancellation_adjusted,Whole-series Prophet,21231.0,21325.384873678417,
+2011-09-28,cancellation_adjusted,Whole-series Prophet,25494.0,19711.61796369978,
+2011-09-29,cancellation_adjusted,Whole-series Prophet,27420.0,24925.824236548302,
+2011-09-30,cancellation_adjusted,Whole-series Prophet,22553.0,15567.3052698112,
+2011-10-01,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-10-02,cancellation_adjusted,Whole-series Prophet,8332.0,9074.619091661138,
+2011-10-03,cancellation_adjusted,Whole-series Prophet,25739.0,17281.969887617885,
+2011-10-04,cancellation_adjusted,Whole-series Prophet,25251.0,21532.26003242318,
+2011-10-05,cancellation_adjusted,Whole-series Prophet,46222.0,19902.57351721856,
+2011-10-06,cancellation_adjusted,Whole-series Prophet,33765.0,25166.95850481795,
+2011-10-07,cancellation_adjusted,Whole-series Prophet,30914.0,15717.69669047719,
+2011-10-08,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-10-09,cancellation_adjusted,Whole-series Prophet,7285.0,9162.045157054645,
+2011-10-10,cancellation_adjusted,Whole-series Prophet,26121.0,17448.237807159705,
+2011-10-11,cancellation_adjusted,Whole-series Prophet,27313.0,21739.135191163263,
+2011-10-12,cancellation_adjusted,Whole-series Prophet,17519.0,20093.529070724788,
+2011-10-13,cancellation_adjusted,Whole-series Prophet,18681.0,25408.092773102264,
+2011-10-14,cancellation_adjusted,Whole-series Prophet,18134.0,15868.08811119084,
+2011-10-15,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-10-16,cancellation_adjusted,Whole-series Prophet,8289.0,9249.471222476253,
+2011-10-17,cancellation_adjusted,Whole-series Prophet,31302.0,17614.505726701624,
+2011-10-18,cancellation_adjusted,Whole-series Prophet,28845.0,21946.010349911485,
+2011-10-19,cancellation_adjusted,Whole-series Prophet,19142.0,20284.484624233177,
+2011-10-20,cancellation_adjusted,Whole-series Prophet,40843.0,25649.22704137432,
+2011-10-21,cancellation_adjusted,Whole-series Prophet,24779.0,16018.479531870422,
+2011-10-22,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-10-23,cancellation_adjusted,Whole-series Prophet,6952.0,9336.897287893431,
+2011-10-24,cancellation_adjusted,Whole-series Prophet,22162.0,17780.77364624164,
+2011-10-25,cancellation_adjusted,Whole-series Prophet,26818.0,22152.885508652813,
+2011-10-26,cancellation_adjusted,Whole-series Prophet,20617.0,20475.44017775212,
+2011-10-27,cancellation_adjusted,Whole-series Prophet,32761.0,25890.361309643893,
+2011-10-28,cancellation_adjusted,Whole-series Prophet,23998.0,16168.870952549825,
+2011-10-29,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-10-30,cancellation_adjusted,Whole-series Prophet,19943.0,9424.323353286461,
+2011-10-31,cancellation_adjusted,Whole-series Prophet,21554.0,17947.041565770043,
+2011-11-01,cancellation_adjusted,Whole-series Prophet,16546.0,22359.760667392788,
+2011-11-02,cancellation_adjusted,Whole-series Prophet,28428.0,20666.39573127119,
+2011-11-03,cancellation_adjusted,Whole-series Prophet,34314.0,26131.49557792855,
+2011-11-04,cancellation_adjusted,Whole-series Prophet,35144.0,16319.26237321478,
+2011-11-05,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-11-06,cancellation_adjusted,Whole-series Prophet,23089.0,9511.749418708407,
+2011-11-07,cancellation_adjusted,Whole-series Prophet,31299.0,18113.30948531212,
+2011-11-08,cancellation_adjusted,Whole-series Prophet,26366.0,22566.635826141122,
+2011-11-09,cancellation_adjusted,Whole-series Prophet,36739.0,20857.35128477722,
+2011-11-10,cancellation_adjusted,Whole-series Prophet,38076.0,26372.629846200594,
+2011-11-11,cancellation_adjusted,Whole-series Prophet,28955.0,16469.653793979138,
+2011-11-12,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-11-13,cancellation_adjusted,Whole-series Prophet,20252.0,9599.175484130561,
+2011-11-14,cancellation_adjusted,Whole-series Prophet,47236.0,18279.57740485223,
+2011-11-15,cancellation_adjusted,Whole-series Prophet,30314.0,22773.51098488596,
+2011-11-16,cancellation_adjusted,Whole-series Prophet,32954.0,21048.3068382855,
+2011-11-17,cancellation_adjusted,Whole-series Prophet,31575.0,26613.764114470094,
+2011-11-18,cancellation_adjusted,Whole-series Prophet,23921.0,16620.045214658665,
+2011-11-19,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-11-20,cancellation_adjusted,Whole-series Prophet,19089.0,9686.601549548113,
+2011-11-21,cancellation_adjusted,Whole-series Prophet,25705.0,18445.845324380407,
+2011-11-22,cancellation_adjusted,Whole-series Prophet,35367.0,22980.386143625852,
+2011-11-23,cancellation_adjusted,Whole-series Prophet,39135.0,21239.262391804736,
+2011-11-24,cancellation_adjusted,Whole-series Prophet,25448.0,26854.8983827395,
+2011-11-25,cancellation_adjusted,Whole-series Prophet,18923.0,16770.43663532335,
+2011-11-26,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-11-27,cancellation_adjusted,Whole-series Prophet,10942.0,9774.02761494062,
+2011-11-28,cancellation_adjusted,Whole-series Prophet,28932.0,18612.11324391053,
+2011-11-29,cancellation_adjusted,Whole-series Prophet,30789.0,23187.261302365678,
+2011-11-30,cancellation_adjusted,Whole-series Prophet,28356.0,21430.217945310567,
+2011-12-01,cancellation_adjusted,Whole-series Prophet,26974.0,27096.032651024558,
+2011-12-02,cancellation_adjusted,Whole-series Prophet,28616.0,16920.82805603888,
+2011-12-03,cancellation_adjusted,Whole-series Prophet,0.0,0.0,
+2011-12-04,cancellation_adjusted,Whole-series Prophet,12296.0,9861.453680363107,
+2011-12-05,cancellation_adjusted,Whole-series Prophet,44457.0,18778.38116345064,
+2011-12-06,cancellation_adjusted,Whole-series Prophet,30377.0,23394.136461114173,
+2011-12-07,cancellation_adjusted,Whole-series Prophet,41787.0,21621.17349881871,
+2011-12-08,cancellation_adjusted,Whole-series Prophet,34885.0,27337.166919283263,
+2011-12-09,cancellation_adjusted,Whole-series Prophet,12954.0,17071.219476718066,
+2011-08-19,cancellation_adjusted,Whole-series Seasonal Naive,10664.0,11978.0,
+2011-08-20,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-08-21,cancellation_adjusted,Whole-series Seasonal Naive,8081.0,3171.0,
+2011-08-22,cancellation_adjusted,Whole-series Seasonal Naive,15542.0,10173.0,
+2011-08-23,cancellation_adjusted,Whole-series Seasonal Naive,15172.0,11184.0,
+2011-08-24,cancellation_adjusted,Whole-series Seasonal Naive,29358.0,25649.0,
+2011-08-25,cancellation_adjusted,Whole-series Seasonal Naive,13316.0,33980.0,
+2011-08-26,cancellation_adjusted,Whole-series Seasonal Naive,17125.0,11978.0,
+2011-08-27,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-08-28,cancellation_adjusted,Whole-series Seasonal Naive,6701.0,3171.0,
+2011-08-29,cancellation_adjusted,Whole-series Seasonal Naive,0.0,10173.0,
+2011-08-30,cancellation_adjusted,Whole-series Seasonal Naive,10236.0,11184.0,
+2011-08-31,cancellation_adjusted,Whole-series Seasonal Naive,12449.0,25649.0,
+2011-09-01,cancellation_adjusted,Whole-series Seasonal Naive,27850.0,33980.0,
+2011-09-02,cancellation_adjusted,Whole-series Seasonal Naive,18433.0,11978.0,
+2011-09-03,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-04,cancellation_adjusted,Whole-series Seasonal Naive,10920.0,3171.0,
+2011-09-05,cancellation_adjusted,Whole-series Seasonal Naive,22742.0,10173.0,
+2011-09-06,cancellation_adjusted,Whole-series Seasonal Naive,14966.0,11184.0,
+2011-09-07,cancellation_adjusted,Whole-series Seasonal Naive,16390.0,25649.0,
+2011-09-08,cancellation_adjusted,Whole-series Seasonal Naive,17332.0,33980.0,
+2011-09-09,cancellation_adjusted,Whole-series Seasonal Naive,17355.0,11978.0,
+2011-09-10,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-11,cancellation_adjusted,Whole-series Seasonal Naive,20887.0,3171.0,
+2011-09-12,cancellation_adjusted,Whole-series Seasonal Naive,16824.0,10173.0,
+2011-09-13,cancellation_adjusted,Whole-series Seasonal Naive,36519.0,11184.0,
+2011-09-14,cancellation_adjusted,Whole-series Seasonal Naive,14186.0,25649.0,
+2011-09-15,cancellation_adjusted,Whole-series Seasonal Naive,29280.0,33980.0,
+2011-09-16,cancellation_adjusted,Whole-series Seasonal Naive,15035.0,11978.0,
+2011-09-17,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-18,cancellation_adjusted,Whole-series Seasonal Naive,8937.0,3171.0,
+2011-09-19,cancellation_adjusted,Whole-series Seasonal Naive,29248.0,10173.0,
+2011-09-20,cancellation_adjusted,Whole-series Seasonal Naive,43683.0,11184.0,
+2011-09-21,cancellation_adjusted,Whole-series Seasonal Naive,22312.0,25649.0,
+2011-09-22,cancellation_adjusted,Whole-series Seasonal Naive,33139.0,33980.0,
+2011-09-23,cancellation_adjusted,Whole-series Seasonal Naive,21872.0,11978.0,
+2011-09-24,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-09-25,cancellation_adjusted,Whole-series Seasonal Naive,19424.0,3171.0,
+2011-09-26,cancellation_adjusted,Whole-series Seasonal Naive,15249.0,10173.0,
+2011-09-27,cancellation_adjusted,Whole-series Seasonal Naive,21231.0,11184.0,
+2011-09-28,cancellation_adjusted,Whole-series Seasonal Naive,25494.0,25649.0,
+2011-09-29,cancellation_adjusted,Whole-series Seasonal Naive,27420.0,33980.0,
+2011-09-30,cancellation_adjusted,Whole-series Seasonal Naive,22553.0,11978.0,
+2011-10-01,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-02,cancellation_adjusted,Whole-series Seasonal Naive,8332.0,3171.0,
+2011-10-03,cancellation_adjusted,Whole-series Seasonal Naive,25739.0,10173.0,
+2011-10-04,cancellation_adjusted,Whole-series Seasonal Naive,25251.0,11184.0,
+2011-10-05,cancellation_adjusted,Whole-series Seasonal Naive,46222.0,25649.0,
+2011-10-06,cancellation_adjusted,Whole-series Seasonal Naive,33765.0,33980.0,
+2011-10-07,cancellation_adjusted,Whole-series Seasonal Naive,30914.0,11978.0,
+2011-10-08,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-09,cancellation_adjusted,Whole-series Seasonal Naive,7285.0,3171.0,
+2011-10-10,cancellation_adjusted,Whole-series Seasonal Naive,26121.0,10173.0,
+2011-10-11,cancellation_adjusted,Whole-series Seasonal Naive,27313.0,11184.0,
+2011-10-12,cancellation_adjusted,Whole-series Seasonal Naive,17519.0,25649.0,
+2011-10-13,cancellation_adjusted,Whole-series Seasonal Naive,18681.0,33980.0,
+2011-10-14,cancellation_adjusted,Whole-series Seasonal Naive,18134.0,11978.0,
+2011-10-15,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-16,cancellation_adjusted,Whole-series Seasonal Naive,8289.0,3171.0,
+2011-10-17,cancellation_adjusted,Whole-series Seasonal Naive,31302.0,10173.0,
+2011-10-18,cancellation_adjusted,Whole-series Seasonal Naive,28845.0,11184.0,
+2011-10-19,cancellation_adjusted,Whole-series Seasonal Naive,19142.0,25649.0,
+2011-10-20,cancellation_adjusted,Whole-series Seasonal Naive,40843.0,33980.0,
+2011-10-21,cancellation_adjusted,Whole-series Seasonal Naive,24779.0,11978.0,
+2011-10-22,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-23,cancellation_adjusted,Whole-series Seasonal Naive,6952.0,3171.0,
+2011-10-24,cancellation_adjusted,Whole-series Seasonal Naive,22162.0,10173.0,
+2011-10-25,cancellation_adjusted,Whole-series Seasonal Naive,26818.0,11184.0,
+2011-10-26,cancellation_adjusted,Whole-series Seasonal Naive,20617.0,25649.0,
+2011-10-27,cancellation_adjusted,Whole-series Seasonal Naive,32761.0,33980.0,
+2011-10-28,cancellation_adjusted,Whole-series Seasonal Naive,23998.0,11978.0,
+2011-10-29,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-10-30,cancellation_adjusted,Whole-series Seasonal Naive,19943.0,3171.0,
+2011-10-31,cancellation_adjusted,Whole-series Seasonal Naive,21554.0,10173.0,
+2011-11-01,cancellation_adjusted,Whole-series Seasonal Naive,16546.0,11184.0,
+2011-11-02,cancellation_adjusted,Whole-series Seasonal Naive,28428.0,25649.0,
+2011-11-03,cancellation_adjusted,Whole-series Seasonal Naive,34314.0,33980.0,
+2011-11-04,cancellation_adjusted,Whole-series Seasonal Naive,35144.0,11978.0,
+2011-11-05,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-06,cancellation_adjusted,Whole-series Seasonal Naive,23089.0,3171.0,
+2011-11-07,cancellation_adjusted,Whole-series Seasonal Naive,31299.0,10173.0,
+2011-11-08,cancellation_adjusted,Whole-series Seasonal Naive,26366.0,11184.0,
+2011-11-09,cancellation_adjusted,Whole-series Seasonal Naive,36739.0,25649.0,
+2011-11-10,cancellation_adjusted,Whole-series Seasonal Naive,38076.0,33980.0,
+2011-11-11,cancellation_adjusted,Whole-series Seasonal Naive,28955.0,11978.0,
+2011-11-12,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-13,cancellation_adjusted,Whole-series Seasonal Naive,20252.0,3171.0,
+2011-11-14,cancellation_adjusted,Whole-series Seasonal Naive,47236.0,10173.0,
+2011-11-15,cancellation_adjusted,Whole-series Seasonal Naive,30314.0,11184.0,
+2011-11-16,cancellation_adjusted,Whole-series Seasonal Naive,32954.0,25649.0,
+2011-11-17,cancellation_adjusted,Whole-series Seasonal Naive,31575.0,33980.0,
+2011-11-18,cancellation_adjusted,Whole-series Seasonal Naive,23921.0,11978.0,
+2011-11-19,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-20,cancellation_adjusted,Whole-series Seasonal Naive,19089.0,3171.0,
+2011-11-21,cancellation_adjusted,Whole-series Seasonal Naive,25705.0,10173.0,
+2011-11-22,cancellation_adjusted,Whole-series Seasonal Naive,35367.0,11184.0,
+2011-11-23,cancellation_adjusted,Whole-series Seasonal Naive,39135.0,25649.0,
+2011-11-24,cancellation_adjusted,Whole-series Seasonal Naive,25448.0,33980.0,
+2011-11-25,cancellation_adjusted,Whole-series Seasonal Naive,18923.0,11978.0,
+2011-11-26,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-11-27,cancellation_adjusted,Whole-series Seasonal Naive,10942.0,3171.0,
+2011-11-28,cancellation_adjusted,Whole-series Seasonal Naive,28932.0,10173.0,
+2011-11-29,cancellation_adjusted,Whole-series Seasonal Naive,30789.0,11184.0,
+2011-11-30,cancellation_adjusted,Whole-series Seasonal Naive,28356.0,25649.0,
+2011-12-01,cancellation_adjusted,Whole-series Seasonal Naive,26974.0,33980.0,
+2011-12-02,cancellation_adjusted,Whole-series Seasonal Naive,28616.0,11978.0,
+2011-12-03,cancellation_adjusted,Whole-series Seasonal Naive,0.0,0.0,
+2011-12-04,cancellation_adjusted,Whole-series Seasonal Naive,12296.0,3171.0,
+2011-12-05,cancellation_adjusted,Whole-series Seasonal Naive,44457.0,10173.0,
+2011-12-06,cancellation_adjusted,Whole-series Seasonal Naive,30377.0,11184.0,
+2011-12-07,cancellation_adjusted,Whole-series Seasonal Naive,41787.0,25649.0,
+2011-12-08,cancellation_adjusted,Whole-series Seasonal Naive,34885.0,33980.0,
+2011-12-09,cancellation_adjusted,Whole-series Seasonal Naive,12954.0,11978.0,
+2011-08-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10664.0,13315.386130053152,50.0
+2011-08-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-08-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8081.0,8822.714098745171,50.0
+2011-08-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15542.0,14033.242751003881,50.0
+2011-08-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15172.0,17519.40774632603,50.0
+2011-08-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29358.0,20047.093609197185,50.0
+2011-08-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,13316.0,31487.587020290444,50.0
+2011-08-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17125.0,13251.554434181126,50.0
+2011-08-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-08-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6701.0,9456.17449470346,50.0
+2011-08-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,14911.234220291602,50.0
+2011-08-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10236.0,18472.227329134323,50.0
+2011-08-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12449.0,19882.16522080876,50.0
+2011-09-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27850.0,30492.324918612117,50.0
+2011-09-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18433.0,13627.67146625802,50.0
+2011-09-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10920.0,9788.598845730048,50.0
+2011-09-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22742.0,15194.332424191867,50.0
+2011-09-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14966.0,18628.62066807117,50.0
+2011-09-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16390.0,20131.75242778949,50.0
+2011-09-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17332.0,30796.95673392952,50.0
+2011-09-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17355.0,13717.625536043943,50.0
+2011-09-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20887.0,10018.338260554867,50.0
+2011-09-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16824.0,15271.955289403786,50.0
+2011-09-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36519.0,18947.195956583313,50.0
+2011-09-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14186.0,20397.731589296545,50.0
+2011-09-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29280.0,31260.902992463543,50.0
+2011-09-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15035.0,13901.687846091714,50.0
+2011-09-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8937.0,10182.126252510314,50.0
+2011-09-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29248.0,15583.826059076537,50.0
+2011-09-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,43683.0,19246.498685324663,50.0
+2011-09-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22312.0,20867.122804301664,50.0
+2011-09-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33139.0,31127.088665330313,50.0
+2011-09-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21872.0,14153.043292790935,50.0
+2011-09-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-09-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19424.0,10439.333021842218,50.0
+2011-09-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15249.0,15832.731028726206,50.0
+2011-09-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21231.0,19492.391593875072,50.0
+2011-09-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25494.0,21126.58459843413,50.0
+2011-09-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27420.0,31325.95045628192,50.0
+2011-09-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22553.0,14398.522548678931,50.0
+2011-10-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8332.0,10695.42670983239,50.0
+2011-10-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25739.0,15937.589338578278,50.0
+2011-10-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25251.0,19550.346568543264,50.0
+2011-10-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,46222.0,21054.604466781162,50.0
+2011-10-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33765.0,30948.686980072962,50.0
+2011-10-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30914.0,14440.845641079051,50.0
+2011-10-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,7285.0,10943.87166294779,50.0
+2011-10-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26121.0,16198.486594804126,50.0
+2011-10-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27313.0,19757.88569579067,50.0
+2011-10-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17519.0,21340.235353092117,50.0
+2011-10-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18681.0,31232.591920166495,50.0
+2011-10-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18134.0,14708.793431869592,50.0
+2011-10-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8289.0,11195.640092755624,50.0
+2011-10-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31302.0,16454.044552580657,50.0
+2011-10-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28845.0,19984.383357320723,50.0
+2011-10-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19142.0,21588.21178078999,50.0
+2011-10-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,40843.0,31503.581536292262,50.0
+2011-10-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,24779.0,14958.852104651462,50.0
+2011-10-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6952.0,11446.241931908926,50.0
+2011-10-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22162.0,16739.46458574247,50.0
+2011-10-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26818.0,20205.11751221632,50.0
+2011-10-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20617.0,21827.343506132962,50.0
+2011-10-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32761.0,31694.302587809263,50.0
+2011-10-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23998.0,15232.88503579162,50.0
+2011-10-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-10-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19943.0,11693.832987777158,50.0
+2011-10-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21554.0,17010.78752669441,50.0
+2011-11-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16546.0,20299.08410200072,50.0
+2011-11-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28428.0,21761.407985272126,50.0
+2011-11-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34314.0,31125.270375777236,50.0
+2011-11-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35144.0,15275.405126134516,50.0
+2011-11-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23089.0,11983.36140164664,50.0
+2011-11-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31299.0,17112.078176415027,50.0
+2011-11-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26366.0,20509.30688183603,50.0
+2011-11-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36739.0,22009.452777347153,50.0
+2011-11-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,38076.0,31262.836037779183,50.0
+2011-11-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28955.0,15493.425050015496,50.0
+2011-11-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20252.0,12248.84107777358,50.0
+2011-11-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,47236.0,17320.855040429597,50.0
+2011-11-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30314.0,20762.800423376826,50.0
+2011-11-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32954.0,22177.347955371544,50.0
+2011-11-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31575.0,31432.259208792177,50.0
+2011-11-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23921.0,15729.95021937522,50.0
+2011-11-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19089.0,12507.619485422094,50.0
+2011-11-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25705.0,17534.641371592686,50.0
+2011-11-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35367.0,21012.972115109907,50.0
+2011-11-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,39135.0,22415.1558906111,50.0
+2011-11-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25448.0,31647.01476243131,50.0
+2011-11-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18923.0,15990.95705775599,50.0
+2011-11-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-11-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10942.0,12758.60701602139,50.0
+2011-11-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28932.0,17764.52228602898,50.0
+2011-11-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30789.0,21243.396978621975,50.0
+2011-11-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28356.0,22574.676944056526,50.0
+2011-12-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26974.0,30963.20412784527,50.0
+2011-12-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28616.0,16030.315309867761,50.0
+2011-12-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,50.0
+2011-12-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12296.0,13028.619139400991,50.0
+2011-12-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,44457.0,17829.515026426347,50.0
+2011-12-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30377.0,21215.24387696033,50.0
+2011-12-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,41787.0,22479.688688782895,50.0
+2011-12-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34885.0,31013.619811158336,50.0
+2011-12-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12954.0,16233.316314835525,50.0
+2011-08-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10664.0,13411.638003384687,100.0
+2011-08-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-08-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8081.0,8741.1349300599,100.0
+2011-08-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15542.0,14124.600978934559,100.0
+2011-08-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15172.0,18164.771978322075,100.0
+2011-08-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29358.0,20608.703813025117,100.0
+2011-08-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,13316.0,32211.40953498605,100.0
+2011-08-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17125.0,13792.756680792456,100.0
+2011-08-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-08-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6701.0,9601.347943228226,100.0
+2011-08-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,15154.410609612327,100.0
+2011-08-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10236.0,18663.8641275992,100.0
+2011-08-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12449.0,20376.330508587132,100.0
+2011-09-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27850.0,31305.61132814691,100.0
+2011-09-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18433.0,14091.945564076661,100.0
+2011-09-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10920.0,9856.126632166503,100.0
+2011-09-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22742.0,15296.211762631694,100.0
+2011-09-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14966.0,18906.069029272057,100.0
+2011-09-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16390.0,20768.543104858905,100.0
+2011-09-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17332.0,31995.568138128576,100.0
+2011-09-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17355.0,14213.963692951731,100.0
+2011-09-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20887.0,10102.190902045626,100.0
+2011-09-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16824.0,15321.107672577687,100.0
+2011-09-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36519.0,19168.928798177258,100.0
+2011-09-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14186.0,20914.532548044717,100.0
+2011-09-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29280.0,32412.93066424434,100.0
+2011-09-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15035.0,14421.474405084804,100.0
+2011-09-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8937.0,10277.863645465788,100.0
+2011-09-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29248.0,15744.298087940357,100.0
+2011-09-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,43683.0,19656.69426103422,100.0
+2011-09-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22312.0,21474.09729389508,100.0
+2011-09-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33139.0,32569.69081109309,100.0
+2011-09-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21872.0,14639.018286085075,100.0
+2011-09-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-09-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19424.0,10531.863555467224,100.0
+2011-09-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15249.0,15964.335785242027,100.0
+2011-09-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21231.0,19911.28744601893,100.0
+2011-09-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25494.0,21660.80055291239,100.0
+2011-09-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27420.0,33012.61460688524,100.0
+2011-09-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22553.0,14890.189825567606,100.0
+2011-10-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8332.0,10801.75632721758,100.0
+2011-10-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25739.0,16111.648031589813,100.0
+2011-10-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25251.0,19898.943786045624,100.0
+2011-10-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,46222.0,21576.07201318686,100.0
+2011-10-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33765.0,32255.376479437255,100.0
+2011-10-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30914.0,14898.757289022235,100.0
+2011-10-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,7285.0,11069.001933737338,100.0
+2011-10-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26121.0,16342.032618202444,100.0
+2011-10-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27313.0,20157.212662007405,100.0
+2011-10-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17519.0,21992.809278416582,100.0
+2011-10-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18681.0,32830.39474630621,100.0
+2011-10-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18134.0,15166.104801499621,100.0
+2011-10-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8289.0,11323.54237215393,100.0
+2011-10-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31302.0,16606.065782111822,100.0
+2011-10-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28845.0,20421.711446216646,100.0
+2011-10-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19142.0,22198.798987123235,100.0
+2011-10-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,40843.0,33087.14724722491,100.0
+2011-10-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,24779.0,15444.654193269069,100.0
+2011-10-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6952.0,11581.677452834709,100.0
+2011-10-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22162.0,16893.69314000198,100.0
+2011-10-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26818.0,20724.2553276444,100.0
+2011-10-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20617.0,22469.171311869406,100.0
+2011-10-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32761.0,33260.825133271595,100.0
+2011-10-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23998.0,15709.2899044017,100.0
+2011-10-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-10-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19943.0,11838.473353662524,100.0
+2011-10-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21554.0,17175.321288918094,100.0
+2011-11-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16546.0,20797.072437295843,100.0
+2011-11-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28428.0,22457.754508714024,100.0
+2011-11-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34314.0,32689.473256779973,100.0
+2011-11-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35144.0,15760.342348676506,100.0
+2011-11-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23089.0,12112.270520157232,100.0
+2011-11-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31299.0,17306.46021036887,100.0
+2011-11-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26366.0,21037.298344188646,100.0
+2011-11-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36739.0,22785.423033386483,100.0
+2011-11-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,38076.0,32844.790135657175,100.0
+2011-11-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28955.0,16044.021332681834,100.0
+2011-11-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20252.0,12367.628723773236,100.0
+2011-11-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,47236.0,17518.153327728716,100.0
+2011-11-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30314.0,21222.681120273613,100.0
+2011-11-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32954.0,22979.737144765335,100.0
+2011-11-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31575.0,33039.83392517261,100.0
+2011-11-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23921.0,16319.448509305887,100.0
+2011-11-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19089.0,12624.79502704339,100.0
+2011-11-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25705.0,17776.540610546766,100.0
+2011-11-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35367.0,21511.29002655798,100.0
+2011-11-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,39135.0,23190.554955420324,100.0
+2011-11-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25448.0,33234.56507110319,100.0
+2011-11-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18923.0,16583.44865219791,100.0
+2011-11-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-11-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10942.0,12882.960303748187,100.0
+2011-11-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28932.0,18054.11339616724,100.0
+2011-11-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30789.0,21748.826001153822,100.0
+2011-11-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28356.0,23435.822977705822,100.0
+2011-12-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26974.0,32537.60790040841,100.0
+2011-12-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28616.0,16594.22171968494,100.0
+2011-12-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,100.0
+2011-12-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12296.0,13159.445595499148,100.0
+2011-12-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,44457.0,18175.277374285622,100.0
+2011-12-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30377.0,21795.694117039086,100.0
+2011-12-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,41787.0,23223.01023569462,100.0
+2011-12-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34885.0,32603.387870517392,100.0
+2011-12-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12954.0,16817.622238119176,100.0
+2011-08-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10664.0,13713.779006829101,200.0
+2011-08-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-08-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8081.0,8723.02600526852,200.0
+2011-08-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15542.0,14852.16367764948,200.0
+2011-08-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15172.0,18812.56964758908,200.0
+2011-08-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29358.0,20989.350560506195,200.0
+2011-08-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,13316.0,32885.65651697172,200.0
+2011-08-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17125.0,14515.328292589289,200.0
+2011-08-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-08-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6701.0,9943.47917945802,200.0
+2011-08-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,16031.06831286486,200.0
+2011-08-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10236.0,19816.925051478247,200.0
+2011-08-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12449.0,21287.52573724674,200.0
+2011-09-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27850.0,32909.485861123336,200.0
+2011-09-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18433.0,14886.603074023778,200.0
+2011-09-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10920.0,10230.907142826823,200.0
+2011-09-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22742.0,16158.994799833807,200.0
+2011-09-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14966.0,19875.410478537782,200.0
+2011-09-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16390.0,21594.26929049498,200.0
+2011-09-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17332.0,34535.34131916604,200.0
+2011-09-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17355.0,15073.219467877527,200.0
+2011-09-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20887.0,10547.757209375202,200.0
+2011-09-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16824.0,16273.280333196482,200.0
+2011-09-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36519.0,20261.61369730524,200.0
+2011-09-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,14186.0,21823.116080577587,200.0
+2011-09-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29280.0,35388.66968639065,200.0
+2011-09-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15035.0,15571.45797998229,200.0
+2011-09-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8937.0,10774.289197760325,200.0
+2011-09-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,29248.0,16731.88795941557,200.0
+2011-09-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,43683.0,20994.1504048907,200.0
+2011-09-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22312.0,22430.9169491089,200.0
+2011-09-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33139.0,35265.346569116926,200.0
+2011-09-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21872.0,16032.302066683556,200.0
+2011-09-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-09-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19424.0,11109.039880887414,200.0
+2011-09-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,15249.0,17166.02264362257,200.0
+2011-09-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21231.0,21307.557867796655,200.0
+2011-09-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25494.0,22824.798325322823,200.0
+2011-09-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27420.0,35768.070758946626,200.0
+2011-09-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22553.0,16295.10287224928,200.0
+2011-10-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8332.0,11429.384198708436,200.0
+2011-10-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25739.0,17285.15820315706,200.0
+2011-10-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25251.0,21307.212996264527,200.0
+2011-10-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,46222.0,22599.833354941642,200.0
+2011-10-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,33765.0,35385.35946340103,200.0
+2011-10-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30914.0,16313.056799329284,200.0
+2011-10-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,7285.0,11780.898733740632,200.0
+2011-10-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26121.0,17575.92172637768,200.0
+2011-10-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,27313.0,21687.003876930066,200.0
+2011-10-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,17519.0,22995.493476239808,200.0
+2011-10-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18681.0,35832.07362853855,200.0
+2011-10-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18134.0,16587.65037546034,200.0
+2011-10-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,8289.0,12146.15749370009,200.0
+2011-10-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31302.0,17858.891168994716,200.0
+2011-10-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28845.0,21955.469812758616,200.0
+2011-10-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19142.0,23293.103471920374,200.0
+2011-10-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,40843.0,36241.33221666458,200.0
+2011-10-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,24779.0,16907.964538800876,200.0
+2011-10-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,6952.0,12460.512266365167,200.0
+2011-10-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,22162.0,18229.706935790855,200.0
+2011-10-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26818.0,22276.81055611142,200.0
+2011-10-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20617.0,23669.59225941264,200.0
+2011-10-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32761.0,36560.75092626072,200.0
+2011-10-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23998.0,17230.89844192991,200.0
+2011-10-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-10-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19943.0,12795.549983758245,200.0
+2011-10-31,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,21554.0,18622.65804562389,200.0
+2011-11-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,16546.0,22353.569241628975,200.0
+2011-11-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28428.0,23699.059992339968,200.0
+2011-11-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34314.0,35864.0387427113,200.0
+2011-11-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35144.0,17364.24056546377,200.0
+2011-11-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23089.0,13109.949280998797,200.0
+2011-11-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31299.0,18840.91852177614,200.0
+2011-11-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26366.0,22720.298631258192,200.0
+2011-11-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,36739.0,24205.67633792504,200.0
+2011-11-10,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,38076.0,36274.320337106976,200.0
+2011-11-11,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28955.0,17676.00013103439,200.0
+2011-11-12,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-13,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,20252.0,13422.223801764994,200.0
+2011-11-14,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,47236.0,19137.400672614735,200.0
+2011-11-15,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30314.0,23024.192627899858,200.0
+2011-11-16,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,32954.0,24438.972785329104,200.0
+2011-11-17,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,31575.0,36528.78290592269,200.0
+2011-11-18,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,23921.0,17973.825196915106,200.0
+2011-11-19,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-20,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,19089.0,13743.50035958057,200.0
+2011-11-21,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25705.0,19468.817483319817,200.0
+2011-11-22,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,35367.0,23321.65566180896,200.0
+2011-11-23,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,39135.0,24791.03382408704,200.0
+2011-11-24,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,25448.0,36828.45098006222,200.0
+2011-11-25,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,18923.0,18307.15756199501,200.0
+2011-11-26,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-11-27,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,10942.0,14071.373706649805,200.0
+2011-11-28,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28932.0,19785.422776911942,200.0
+2011-11-29,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30789.0,23646.612388538226,200.0
+2011-11-30,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28356.0,25119.80900737623,200.0
+2011-12-01,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,26974.0,35850.72413775827,200.0
+2011-12-02,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,28616.0,18423.49790025822,200.0
+2011-12-03,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,0.0,0.0,200.0
+2011-12-04,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12296.0,14423.188215999175,200.0
+2011-12-05,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,44457.0,19962.620672020697,200.0
+2011-12-06,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,30377.0,23819.045030568097,200.0
+2011-12-07,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,41787.0,25329.466564593284,200.0
+2011-12-08,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,34885.0,36238.93269766128,200.0
+2011-12-09,cancellation_adjusted,Pooled SKU Extra Trees + tail SARIMA,12954.0,18719.94255076469,200.0

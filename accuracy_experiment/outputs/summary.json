@@ -1,0 +1,113 @@
+{
+  "experiment": "Isolated accuracy experiment",
+  "seed": 42,
+  "data_file": "Online Retail.xlsx",
+  "train_size": 0.7,
+  "n_train": 261,
+  "n_test": 113,
+  "train_start": "2010-12-01",
+  "train_end": "2011-08-18",
+  "test_start": "2011-08-19",
+  "test_end": "2011-12-09",
+  "training_99th_percentile_cap": 38355.59999999997,
+  "closed_rule": "Saturday or UK holiday/closure list",
+  "benchmark": [
+    {
+      "Model": "SARIMA",
+      "RMSE": 8602.1,
+      "MAE": 6433.54,
+      "R2": 0.4787,
+      "WAPE": 0.315595,
+      "Accuracy_WAPE": 0.684405,
+      "MAPE_open_days": 0.318456,
+      "Accuracy_MAPE_open_days": 0.681544,
+      "Open_days": 96,
+      "Closed_days": 17,
+      "Open_MAPE": 0.318456,
+      "Open_Accuracy_MAPE": 0.681544
+    },
+    {
+      "Model": "Prophet",
+      "RMSE": 8756.61,
+      "MAE": 6554.3,
+      "R2": 0.4598,
+      "WAPE": 0.321519,
+      "Accuracy_WAPE": 0.678481,
+      "MAPE_open_days": 0.301786,
+      "Accuracy_MAPE_open_days": 0.698214,
+      "Open_days": 96,
+      "Closed_days": 17,
+      "Open_MAPE": 0.301786,
+      "Open_Accuracy_MAPE": 0.698214
+    },
+    {
+      "Model": "Constrained Ensemble",
+      "RMSE": 9206.83,
+      "MAE": 6810.78,
+      "R2": 0.4028,
+      "WAPE": 0.3341,
+      "Accuracy_WAPE": 0.6659,
+      "MAPE_open_days": 0.318465,
+      "Accuracy_MAPE_open_days": 0.681535,
+      "Open_days": 96,
+      "Closed_days": 17,
+      "Open_MAPE": 0.318465,
+      "Open_Accuracy_MAPE": 0.681535
+    },
+    {
+      "Model": "Extra Trees",
+      "RMSE": 10806.55,
+      "MAE": 7953.22,
+      "R2": 0.1772,
+      "WAPE": 0.390142,
+      "Accuracy_WAPE": 0.609858,
+      "MAPE_open_days": 0.366252,
+      "Accuracy_MAPE_open_days": 0.633748,
+      "Open_days": 96,
+      "Closed_days": 17,
+      "Open_MAPE": 0.366252,
+      "Open_Accuracy_MAPE": 0.633748
+    },
+    {
+      "Model": "Naive",
+      "RMSE": 12403.79,
+      "MAE": 9414.19,
+      "R2": -0.084,
+      "WAPE": 0.461809,
+      "Accuracy_WAPE": 0.538191,
+      "MAPE_open_days": 0.756881,
+      "Accuracy_MAPE_open_days": 0.243119,
+      "Open_days": 96,
+      "Closed_days": 17,
+      "Open_MAPE": 0.756881,
+      "Open_Accuracy_MAPE": 0.243119
+    }
+  ],
+  "weekly": [
+    {
+      "Model": "SARIMA",
+      "Weekly_WAPE": 0.219831,
+      "Weekly_Accuracy": 0.780169
+    },
+    {
+      "Model": "Prophet",
+      "Weekly_WAPE": 0.266844,
+      "Weekly_Accuracy": 0.733156
+    },
+    {
+      "Model": "Constrained Ensemble",
+      "Weekly_WAPE": 0.268954,
+      "Weekly_Accuracy": 0.731046
+    },
+    {
+      "Model": "Extra Trees",
+      "Weekly_WAPE": 0.320187,
+      "Weekly_Accuracy": 0.679813
+    },
+    {
+      "Model": "Naive",
+      "Weekly_WAPE": 0.427061,
+      "Weekly_Accuracy": 0.572939
+    }
+  ]
+}

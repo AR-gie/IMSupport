@@ -1,0 +1,78 @@
+{
+  "experiment": "7-day expanding walk-forward",
+  "horizon_days": 7,
+  "origins": [
+    "2011-08-19",
+    "2011-08-26",
+    "2011-09-02",
+    "2011-09-09",
+    "2011-09-16",
+    "2011-09-23",
+    "2011-09-30",
+    "2011-10-07",
+    "2011-10-14",
+    "2011-10-21",
+    "2011-10-28",
+    "2011-11-04",
+    "2011-11-11",
+    "2011-11-18",
+    "2011-11-25",
+    "2011-12-02",
+    "2011-12-09"
+  ],
+  "sarima_order": "(1,1,1)(1,1,1,7)",
+  "prophet_changepoint_prior_scale": 0.03,
+  "prophet_UK_holidays": true,
+  "benchmark": [
+    {
+      "Model": "Extra Trees",
+      "RMSE": 6877.74,
+      "MAE": 4986.01,
+      "R2": 0.6817,
+      "WAPE": 0.242567,
+      "Accuracy_WAPE": 0.757433,
+      "Open_MAPE": 0.268526,
+      "Open_Accuracy_MAPE": 0.731474
+    },
+    {
+      "Model": "SARIMA",
+      "RMSE": 6933.91,
+      "MAE": 5070.42,
+      "R2": 0.6765,
+      "WAPE": 0.246673,
+      "Accuracy_WAPE": 0.753327,
+      "Open_MAPE": 0.287578,
+      "Open_Accuracy_MAPE": 0.712422
+    },
+    {
+      "Model": "Direct Extra Trees",
+      "RMSE": 7052.98,
+      "MAE": 5124.05,
+      "R2": 0.6653,
+      "WAPE": 0.249283,
+      "Accuracy_WAPE": 0.750717,
+      "Open_MAPE": 0.270774,
+      "Open_Accuracy_MAPE": 0.729226
+    },
+    {
+      "Model": "Prophet",
+      "RMSE": 7529.13,
+      "MAE": 5485.56,
+      "R2": 0.6186,
+      "WAPE": 0.266869,
+      "Accuracy_WAPE": 0.733131,
+      "Open_MAPE": 0.264123,
+      "Open_Accuracy_MAPE": 0.735877
+    },
+    {
+      "Model": "Naive",
+      "RMSE": 11050.52,
+      "MAE": 8302.09,
+      "R2": 0.1784,
+      "WAPE": 0.403892,
+      "Accuracy_WAPE": 0.596108,
+      "Open_MAPE": 0.592125,
+      "Open_Accuracy_MAPE": 0.407875
+    }
+  ]
+}

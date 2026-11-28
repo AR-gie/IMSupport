@@ -1,0 +1,10 @@
+{
+  "description": "A functional code prototype of page 2 that lets users explore its layout and interact with its key interface elements.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

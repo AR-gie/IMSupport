@@ -1,0 +1,6 @@
+Model,Weekly_WAPE,Weekly_Accuracy
+SARIMA,0.219831,0.780169
+Prophet,0.266844,0.733156
+Constrained Ensemble,0.268954,0.731046
+Extra Trees,0.320187,0.679813
+Naive,0.427061,0.572939
