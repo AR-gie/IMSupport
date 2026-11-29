@@ -1,7 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 import pandas as pd
@@ -83,6 +83,34 @@ class HorizonForecastingTests(unittest.TestCase):
 
         self.assertEqual(list(result), list(pd.date_range("2024-03-01", periods=3, freq="MS")))
 
+    def test_quarterly_and_yearly_series_are_aggregated_and_filled(self):
+        raw = pd.DataFrame({
+            "date": ["2023-01-05", "2023-05-05", "2024-02-05"],
+            "units_sold": [3, 5, 7],
+        })
+
+        quarterly = prepare_series(raw, "quarterly")
+        yearly = prepare_series(raw, "yearly")
+
+        np.testing.assert_array_equal(quarterly.to_numpy(), [3.0, 5.0, 0.0, 0.0, 7.0])
+        np.testing.assert_array_equal(yearly.to_numpy(), [8.0, 7.0])
+
+    def test_quarterly_and_yearly_forecast_indexes(self):
+        quarterly = pd.Series(
+            [1.0, 2.0],
+            index=pd.date_range("2024-01-01", periods=2, freq="QS"),
+        )
+        yearly = pd.Series(
+            [1.0, 2.0],
+            index=pd.date_range("2023-01-01", periods=2, freq="YS"),
+        )
+
+        quarterly_result = next_index(quarterly, 3, "quarterly")
+        yearly_result = next_index(yearly, 3, "yearly")
+
+        self.assertEqual(list(quarterly_result), list(pd.date_range("2024-07-01", periods=3, freq="QS")))
+        self.assertEqual(list(yearly_result), list(pd.date_range("2025-01-01", periods=3, freq="YS")))
+
     def test_forecasters_return_requested_horizon(self):
         train = pd.Series(
             np.arange(1.0, 15.0),
@@ -123,6 +151,31 @@ class HorizonForecastingTests(unittest.TestCase):
         self.assertEqual(first_failures, [])
         self.assertEqual(second_failures, [])
         np.testing.assert_allclose(first.to_numpy(), second.to_numpy(), rtol=0.0, atol=1e-8)
+
+    def test_prophet_retries_with_lbfgs_after_runtime_error(self):
+        train = pd.Series(
+            np.arange(1.0, 31.0),
+            index=pd.date_range("2024-01-01", periods=30, freq="D"),
+        )
+
+        with patch("forecasting.Prophet") as prophet_class:
+            first_model = prophet_class.return_value
+            first_model.fit.side_effect = RuntimeError("intermittent optimizer failure")
+            retry_model = Mock()
+            prophet_class.side_effect = [first_model, retry_model]
+            retry_model.predict.return_value = pd.DataFrame({"yhat": [10.0, 11.0, 12.0]})
+
+            predictions, failures = forecast_all(
+                train,
+                steps=3,
+                frequency="daily",
+                model_names=("Prophet",),
+            )
+
+        self.assertEqual(failures, [])
+        np.testing.assert_array_equal(predictions["Prophet"].to_numpy(), [10.0, 11.0, 12.0])
+        self.assertEqual(first_model.fit.call_args.kwargs["algorithm"], "LBFGS")
+        self.assertEqual(retry_model.fit.call_args.kwargs["algorithm"], "LBFGS")
 
     def test_croston_sba_handles_intermittent_daily_values(self):
         train = pd.Series(
@@ -240,6 +293,43 @@ class HorizonForecastingTests(unittest.TestCase):
 
         self.assertFalse(selection["available"])
 
+    def test_chart_selects_shared_origin_with_lowest_mean_model_wape(self):
+        import app as app_module
+
+        rows = []
+        for origin, actuals in (
+            ("2024-01-01", [10.0, 20.0]),
+            ("2024-02-01", [20.0, 30.0]),
+        ):
+            for lead, actual in enumerate(actuals, start=1):
+                rows.extend([
+                    {
+                        "Model": "A",
+                        "Origin date": pd.Timestamp(origin),
+                        "Target date": pd.Timestamp(origin) + pd.Timedelta(days=lead),
+                        "Lead": lead,
+                        "Actual": actual,
+                        "Forecast": actual if origin == "2024-01-01" else actual + 10,
+                    },
+                    {
+                        "Model": "B",
+                        "Origin date": pd.Timestamp(origin),
+                        "Target date": pd.Timestamp(origin) + pd.Timedelta(days=lead),
+                        "Lead": lead,
+                        "Actual": actual,
+                        "Forecast": actual if origin == "2024-02-01" else actual + 10,
+                    },
+                ])
+        forecasts = pd.DataFrame(rows)
+
+        best = app_module._best_origin_forecasts(forecasts)
+        actual_by_lead = app_module._average_actual_by_lead(forecasts)
+
+        self.assertEqual(best["Origin date"].nunique(), 1)
+        self.assertEqual(best["Origin date"].iloc[0], pd.Timestamp("2024-02-01"))
+        self.assertEqual(best["Model"].nunique(), 2)
+        self.assertEqual(actual_by_lead["Actual"].tolist(), [15.0, 25.0])
+
     def test_flask_run_page_renders_auto_selection_results(self):
         import app as app_module
 
@@ -326,7 +416,7 @@ class HorizonForecastingTests(unittest.TestCase):
         response = client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Run available models", response.data)
-        self.assertIn(b"Weekly (1-4 weeks)", response.data)
+        self.assertIn(b"Weekly (1-12 weeks)", response.data)
 
 
 if __name__ == "__main__":

@@ -109,7 +109,7 @@
 <body>
 <main>
   <h1>Retail Forecast Horizon Lab</h1>
-  <p class="subtitle">Compare copied forecasting models over rolling 1-30 day, 1-4 week, or 1-4 month horizons. This app is isolated from the original notebooks and model files.</p>
+  <p class="subtitle">Compare copied forecasting models over daily, weekly, monthly, quarterly, or yearly horizons. This app is isolated from the original notebooks and model files.</p>
 
   <div class="notice">
     <strong>Daily data assumption:</strong> calendar dates with no sales records are treated as zero sales, as selected for this test system. This is an assumption for backtesting, not proof that the original file recorded every zero-sales day.
@@ -126,9 +126,11 @@
         <div>
           <label for="frequency">Forecast frequency</label>
           <select id="frequency" name="frequency">
-            <option value="daily" {% if frequency == "daily" %}selected{% endif %}>Daily (1-30 days)</option>
-            <option value="weekly" {% if frequency == "weekly" %}selected{% endif %}>Weekly (1-4 weeks)</option>
-            <option value="monthly" {% if frequency == "monthly" %}selected{% endif %}>Monthly (1-4 months)</option>
+            <option value="daily" {% if frequency == "daily" %}selected{% endif %}>Daily (1-60 days)</option>
+            <option value="weekly" {% if frequency == "weekly" %}selected{% endif %}>Weekly (1-12 weeks)</option>
+            <option value="monthly" {% if frequency == "monthly" %}selected{% endif %}>Monthly (1-24 months)</option>
+            <option value="quarterly" {% if frequency == "quarterly" %}selected{% endif %}>Quarterly (1-8 quarters)</option>
+            <option value="yearly" {% if frequency == "yearly" %}selected{% endif %}>Yearly (1-10 years)</option>
           </select>
         </div>
         <div>
@@ -141,12 +143,12 @@
         <div>
           <label for="horizon">Chosen horizon</label>
           <input id="horizon" name="horizon" type="number" min="1"
-                 max="{% if frequency == 'daily' %}30{% else %}4{% endif %}"
+                 max="{% if frequency == 'daily' %}60{% elif frequency == 'weekly' %}12{% elif frequency == 'monthly' %}24{% elif frequency == 'quarterly' %}8{% else %}10{% endif %}"
                  value="{{ horizon or 7 }}" required>
         </div>
         <div>
           <label for="max_origins">Rolling test origins</label>
-          <input id="max_origins" name="max_origins" type="number" min="1" max="20"
+          <input id="max_origins" name="max_origins" type="number" min="1" max="60"
                  value="{{ max_origins or 5 }}" required>
         </div>
         <div>
@@ -224,7 +226,8 @@
     <p class="footnote">WAPE-based accuracy = 1 - WAPE; MAPE-based accuracy = 1 - MAPE. MAPE excludes zero-actual periods; WAPE remains volume-weighted. Negative accuracy complements are possible when error exceeds 100%.</p>
 
     <h3>Forecasts and error by lead</h3>
-    <img class="chart" src="data:image/png;base64,{{ chart }}" alt="Most recent forecasts and WAPE across forecast leads">
+    <img class="chart" src="data:image/png;base64,{{ chart }}" alt="Actual sales compared with model forecasts over the selected horizon, plus WAPE and actual sales by forecast lead">
+    <p class="footnote">The upper chart is zoomed to the selected forecast horizon and compares model predictions with actual sales from those dates in the dataset. The lower chart overlays mean actual sales per lead across origins on a right-hand axis.</p>
 
     <details>
       <summary>Show model metrics for each forecast lead</summary>
@@ -281,7 +284,7 @@
 
   <section class="panel">
     <h2>Models included</h2>
-    <p>Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with a 7-day, 52-week, or 12-month seasonal period, Prophet, and a lag-feature Random Forest. Daily and weekly results also include Croston SBA for intermittent demand. Daily results additionally include Weekly Profile, which forecasts weekly totals then allocates them to future days using historical weekday weights. Implementations are copied into this folder and do not import or modify the original forecasting project.</p>
+    <p>Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with frequency-specific seasonality, Prophet, and a lag-feature Random Forest. Croston SBA is included for all frequencies. Daily results additionally include Weekly Profile, which forecasts weekly totals then allocates them to future days using historical weekday weights. Implementations are local to this folder and do not modify the original forecasting project.</p>
     <p class="footnote">This is an experimental comparison tool, not a production demand-planning system. Daily zero-filling may be inappropriate if the CSV omits unrecorded transactions or stock-outs; review the data assumptions before using results operationally.</p>
   </section>
 </main>
@@ -289,9 +292,23 @@
   const frequencyControl = document.getElementById("frequency");
   const horizonControl = document.getElementById("horizon");
   frequencyControl.addEventListener("change", () => {
-    const daily = frequencyControl.value === "daily";
-    horizonControl.max = daily ? "30" : "4";
-    horizonControl.value = daily ? "7" : "3";
+    const maximumByFrequency = {
+      daily: 60,
+      weekly: 12,
+      monthly: 24,
+      quarterly: 8,
+      yearly: 10,
+    };
+    const defaultsByFrequency = {
+      daily: 7,
+      weekly: 4,
+      monthly: 3,
+      quarterly: 2,
+      yearly: 2,
+    };
+    const selected = frequencyControl.value;
+    horizonControl.max = maximumByFrequency[selected];
+    horizonControl.value = defaultsByFrequency[selected];
   });
 </script>
 </body>

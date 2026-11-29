@@ -11,6 +11,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from flask import Flask, abort, render_template, request, send_file
 
@@ -121,27 +122,99 @@ def _format_selection_summary(summary: dict[str, object] | None) -> dict[str, st
     }
 
 
-def _chart_data(latest: pd.DataFrame, by_lead: pd.DataFrame) -> str:
+def _best_origin_forecasts(forecasts: pd.DataFrame) -> pd.DataFrame:
+    columns = ["Model", "Origin date", "Target date", "Lead", "Actual", "Forecast"]
+    if forecasts.empty:
+        return pd.DataFrame(columns=columns)
+
+    scores = (
+        forecasts.assign(
+            AbsoluteError=(forecasts["Actual"] - forecasts["Forecast"]).abs(),
+            AbsoluteActual=forecasts["Actual"].abs(),
+        )
+        .groupby(["Model", "Origin date"], sort=False)
+        .agg(
+            AbsoluteError=("AbsoluteError", "sum"),
+            AbsoluteActual=("AbsoluteActual", "sum"),
+        )
+        .reset_index()
+    )
+    scores["WAPE"] = scores["AbsoluteError"] / scores["AbsoluteActual"].replace(0, np.nan)
+    origin_scores = scores.groupby("Origin date")["WAPE"].mean().dropna()
+    if origin_scores.empty:
+        return pd.DataFrame(columns=columns)
+
+    best_origin = origin_scores.sort_values(kind="stable").index[0]
+    selected = forecasts.loc[forecasts["Origin date"] == best_origin]
+    return selected.loc[:, columns].sort_values(["Model", "Lead"])
+
+
+def _average_actual_by_lead(forecasts: pd.DataFrame) -> pd.DataFrame:
+    if forecasts.empty:
+        return pd.DataFrame(columns=["Lead", "Actual"])
+    return (
+        forecasts.drop_duplicates(["Origin date", "Lead"])
+        .groupby("Lead", as_index=False)["Actual"]
+        .mean()
+    )
+
+
+def _chart_data(
+    forecasts: pd.DataFrame,
+    by_lead: pd.DataFrame,
+    actual_series: pd.Series,
+) -> str:
     buffer = io.BytesIO()
     fig, axes = plt.subplots(2, 1, figsize=(11, 8), constrained_layout=True)
 
-    if not latest.empty:
-        dates = pd.to_datetime(latest["Date"])
+    best_forecasts = _best_origin_forecasts(forecasts)
+    if not best_forecasts.empty:
+        origin = pd.Timestamp(best_forecasts["Origin date"].iloc[0]).date()
+        actual_rows = best_forecasts.drop_duplicates("Target date").sort_values("Lead")
+        forecast_dates = pd.to_datetime(actual_rows["Target date"])
+        actual = actual_series.reindex(forecast_dates).to_numpy(dtype=float)
         axes[0].plot(
-            dates,
-            latest["Actual"],
+            forecast_dates,
+            actual,
             marker="o",
             color="black",
-            linewidth=2,
-            label="Actual",
+            linewidth=3,
+            zorder=5,
+            label="Actual sales (dataset)",
         )
-        for column in latest.columns:
-            if column not in {"Date", "Actual"}:
-                axes[0].plot(dates, latest[column], marker=".", label=column)
-        axes[0].set_title("Most recent rolling-origin forecast")
+        model_styles = {
+            "Naive": {"color": "#0072B2", "marker": "o", "linestyle": "-"},
+            "Seasonal Naive": {"color": "#E69F00", "marker": "s", "linestyle": "--"},
+            "ARIMA": {
+                "color": "#D55E00",
+                "marker": "^",
+                "linestyle": "-",
+                "linewidth": 3,
+                "markersize": 7,
+                "zorder": 4,
+            },
+            "SARIMA": {"color": "#009E73", "marker": "D", "linestyle": "-."},
+            "Prophet": {"color": "#CC79A7", "marker": "v", "linestyle": ":"},
+            "Random Forest": {"color": "#56B4E9", "marker": "P", "linestyle": "--"},
+            "Croston SBA": {"color": "#8C564B", "marker": "X", "linestyle": "-."},
+            "Weekly Profile": {"color": "#7F7F7F", "marker": "*", "linestyle": ":"},
+        }
+        model_groups = list(best_forecasts.groupby("Model", sort=False))
+        model_groups.sort(key=lambda item: item[0] == "ARIMA")
+        for model, group in model_groups:
+            axes[0].plot(
+                pd.to_datetime(group["Target date"]),
+                group["Forecast"],
+                label=model,
+                **model_styles.get(model, {}),
+            )
+        axes[0].set_title(f"Actual vs forecasts for selected horizon (origin: {origin})")
+        axes[0].set_xlabel("Forecast date")
         axes[0].set_ylabel("Units sold")
         axes[0].legend(ncol=3, fontsize=8)
         axes[0].tick_params(axis="x", rotation=25)
+        axes[0].grid(alpha=0.25)
+        axes[0].margins(x=0.05)
 
     if not by_lead.empty:
         for model, group in by_lead.groupby("Model", sort=False):
@@ -151,10 +224,29 @@ def _chart_data(latest: pd.DataFrame, by_lead: pd.DataFrame) -> str:
                 marker="o",
                 label=model,
             )
+        actual_by_lead = _average_actual_by_lead(forecasts)
+        if not actual_by_lead.empty:
+            actual_axis = axes[1].twinx()
+            actual_axis.plot(
+                actual_by_lead["Lead"],
+                actual_by_lead["Actual"],
+                color="black",
+                linewidth=2.5,
+                marker="s",
+                label="Actual sales (mean across origins)",
+            )
+            actual_axis.set_ylabel("Actual units (mean across origins)")
+            handles, labels = axes[1].get_legend_handles_labels()
+            actual_handles, actual_labels = actual_axis.get_legend_handles_labels()
+            axes[1].legend(
+                handles + actual_handles,
+                labels + actual_labels,
+                ncol=3,
+                fontsize=8,
+            )
         axes[1].set_title("WAPE by forecast lead across rolling origins")
         axes[1].set_xlabel("Steps ahead")
         axes[1].set_ylabel("WAPE (%)")
-        axes[1].legend(ncol=3, fontsize=8)
         axes[1].grid(alpha=0.25)
 
     fig.savefig(buffer, format="png", dpi=140)
@@ -181,8 +273,12 @@ def _count_filled_periods(raw: pd.DataFrame, frequency: str, series: pd.Series) 
         week_starts = valid["date"].dt.to_period("W-SUN").dt.start_time
         inside_range = (week_starts >= series.index[0]) & (week_starts <= series.index[-1])
         observed = week_starts.loc[inside_range].nunique()
-    else:
+    elif frequency == "monthly":
         observed = valid["date"].dt.to_period("M").nunique()
+    elif frequency == "quarterly":
+        observed = valid["date"].dt.to_period("Q").nunique()
+    else:
+        observed = valid["date"].dt.to_period("Y").nunique()
     return max(0, len(series) - int(observed))
 
 
@@ -206,10 +302,10 @@ def index():
 def run():
     frequency = request.form.get("frequency", "daily")
     mode = request.form.get("mode", "single")
-    if frequency not in {"daily", "weekly", "monthly"}:
+    if frequency not in {"daily", "weekly", "monthly", "quarterly", "yearly"}:
         return render_template(
             "index.html",
-            error="Choose daily, weekly, or monthly frequency.",
+            error="Choose daily, weekly, monthly, quarterly, or yearly frequency.",
             frequency="daily",
             mode=mode,
             horizon="7",
@@ -220,15 +316,33 @@ def run():
 
     try:
         max_origins = int(request.form.get("max_origins", "5"))
-        if not 1 <= max_origins <= 20:
-            raise ValueError("Rolling origins must be between 1 and 20.")
+        if not 1 <= max_origins <= 60:
+            raise ValueError("Rolling origins must be between 1 and 60.")
         if mode == "sweep":
-            horizon = 30 if frequency == "daily" else 4
+            horizon = {
+                "daily": 60,
+                "weekly": 12,
+                "monthly": 24,
+                "quarterly": 8,
+                "yearly": 10,
+            }[frequency]
         else:
             horizon = int(request.form.get("horizon", "7"))
-            maximum = 30 if frequency == "daily" else 4
+            maximum = {
+                "daily": 60,
+                "weekly": 12,
+                "monthly": 24,
+                "quarterly": 8,
+                "yearly": 10,
+            }[frequency]
             if not 1 <= horizon <= maximum:
-                unit = {"daily": "days", "weekly": "weeks", "monthly": "months"}[frequency]
+                unit = {
+                    "daily": "days",
+                    "weekly": "weeks",
+                    "monthly": "months",
+                    "quarterly": "quarters",
+                    "yearly": "years",
+                }[frequency]
                 raise ValueError(f"{frequency.title()} horizon must be from 1 to {maximum} {unit}.")
 
         raw, source_name = _read_input(request.files.get("data_file"))
@@ -265,17 +379,27 @@ def run():
     if frequency == "daily":
         missing_filled = _count_filled_periods(raw, frequency, series)
         horizon_description = (
-            f"{horizon} day(s)" if mode == "single" else "all leads from 1 to 30 days"
+            f"{horizon} day(s)" if mode == "single" else "all leads from 1 to 60 days"
         )
     elif frequency == "weekly":
         missing_filled = _count_filled_periods(raw, frequency, series)
         horizon_description = (
-            f"{horizon} week(s)" if mode == "single" else "all leads from 1 to 4 weeks"
+            f"{horizon} week(s)" if mode == "single" else "all leads from 1 to 12 weeks"
+        )
+    elif frequency == "monthly":
+        missing_filled = _count_filled_periods(raw, frequency, series)
+        horizon_description = (
+            f"{horizon} month(s)" if mode == "single" else "all leads from 1 to 24 months"
+        )
+    elif frequency == "quarterly":
+        missing_filled = _count_filled_periods(raw, frequency, series)
+        horizon_description = (
+            f"{horizon} quarter(s)" if mode == "single" else "all leads from 1 to 8 quarters"
         )
     else:
         missing_filled = _count_filled_periods(raw, frequency, series)
         horizon_description = (
-            f"{horizon} month(s)" if mode == "single" else "all leads from 1 to 4 months"
+            f"{horizon} year(s)" if mode == "single" else "all leads from 1 to 10 years"
         )
 
     return render_template(
@@ -298,7 +422,7 @@ def run():
         n_periods=n_periods,
         missing_filled=missing_filled,
         horizon_description=horizon_description,
-        chart=_chart_data(latest, by_lead),
+        chart=_chart_data(forecasts, by_lead, series),
         run_id=run_id,
         quarter_note=(frequency == "monthly" and horizon >= 3),
     )

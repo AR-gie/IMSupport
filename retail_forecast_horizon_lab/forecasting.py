@@ -23,22 +23,26 @@ MODEL_NAMES = (
 DAILY_SEASONAL_PERIOD = 7
 WEEKLY_SEASONAL_PERIOD = 52
 MONTHLY_SEASONAL_PERIOD = 12
+QUARTERLY_SEASONAL_PERIOD = 4
+YEARLY_SEASONAL_PERIOD = 1
 DAILY_MIN_TRAIN = 56
 WEEKLY_MIN_TRAIN = 52
 MONTHLY_MIN_TRAIN = 16
+QUARTERLY_MIN_TRAIN = 8
+YEARLY_MIN_TRAIN = 4
 RANDOM_SEED = 42
 
 ModelRunner = Callable[[pd.Series, pd.DatetimeIndex, str], np.ndarray]
 
 
 def prepare_series(raw: pd.DataFrame, frequency: str) -> pd.Series:
-    """Clean source rows and form a daily, weekly, or monthly zero-filled series."""
+    """Clean source rows and form a zero-filled series at the requested frequency."""
     required = {"date", "units_sold"}
     missing = required.difference(raw.columns)
     if missing:
         raise ValueError(f"CSV is missing required columns: {sorted(missing)}")
-    if frequency not in {"daily", "weekly", "monthly"}:
-        raise ValueError("Frequency must be 'daily', 'weekly', or 'monthly'.")
+    if frequency not in {"daily", "weekly", "monthly", "quarterly", "yearly"}:
+        raise ValueError("Unsupported forecast frequency.")
 
     clean = raw.copy()
     clean["date"] = pd.to_datetime(clean["date"], errors="coerce")
@@ -68,10 +72,22 @@ def prepare_series(raw: pd.DataFrame, frequency: str) -> pd.Series:
             full_index = full_index[:-1]
         if full_index.empty:
             raise ValueError("At least one complete Monday-to-Sunday week is required.")
-    else:
+    elif frequency == "monthly":
         clean["period"] = clean["date"].dt.to_period("M")
         observed = clean.groupby("period")["units_sold"].sum().sort_index()
         full_periods = pd.period_range(observed.index.min(), observed.index.max(), freq="M")
+        full_index = full_periods.to_timestamp(how="start")
+        observed.index = observed.index.to_timestamp(how="start")
+    elif frequency == "quarterly":
+        clean["period"] = clean["date"].dt.to_period("Q")
+        observed = clean.groupby("period")["units_sold"].sum().sort_index()
+        full_periods = pd.period_range(observed.index.min(), observed.index.max(), freq="Q")
+        full_index = full_periods.to_timestamp(how="start")
+        observed.index = observed.index.to_timestamp(how="start")
+    else:
+        clean["period"] = clean["date"].dt.to_period("Y")
+        observed = clean.groupby("period")["units_sold"].sum().sort_index()
+        full_periods = pd.period_range(observed.index.min(), observed.index.max(), freq="Y")
         full_index = full_periods.to_timestamp(how="start")
         observed.index = observed.index.to_timestamp(how="start")
 
@@ -94,7 +110,13 @@ def next_index(train: pd.Series, steps: int, frequency: str) -> pd.DatetimeIndex
     if frequency == "monthly":
         start = train.index[-1] + pd.offsets.MonthBegin(1)
         return pd.date_range(start, periods=steps, freq="MS")
-    raise ValueError("Frequency must be 'daily', 'weekly', or 'monthly'.")
+    if frequency == "quarterly":
+        start = train.index[-1] + pd.offsets.QuarterBegin(startingMonth=1)
+        return pd.date_range(start, periods=steps, freq="QS")
+    if frequency == "yearly":
+        start = train.index[-1] + pd.offsets.YearBegin(1)
+        return pd.date_range(start, periods=steps, freq="YS")
+    raise ValueError("Unsupported forecast frequency.")
 
 
 def _naive(train: pd.Series, index: pd.DatetimeIndex, frequency: str) -> np.ndarray:
@@ -111,6 +133,8 @@ def _seasonal_naive(
         "daily": DAILY_SEASONAL_PERIOD,
         "weekly": WEEKLY_SEASONAL_PERIOD,
         "monthly": MONTHLY_SEASONAL_PERIOD,
+        "quarterly": QUARTERLY_SEASONAL_PERIOD,
+        "yearly": YEARLY_SEASONAL_PERIOD,
     }[frequency]
     history = train.astype(float).tolist()
     predictions = []
@@ -131,6 +155,8 @@ def _sarima(train: pd.Series, index: pd.DatetimeIndex, frequency: str) -> np.nda
         "daily": DAILY_SEASONAL_PERIOD,
         "weekly": WEEKLY_SEASONAL_PERIOD,
         "monthly": MONTHLY_SEASONAL_PERIOD,
+        "quarterly": QUARTERLY_SEASONAL_PERIOD,
+        "yearly": YEARLY_SEASONAL_PERIOD,
     }[frequency]
     model = SARIMAX(
         train.astype(float),
@@ -148,14 +174,40 @@ def _sarima(train: pd.Series, index: pd.DatetimeIndex, frequency: str) -> np.nda
 
 def _prophet(train: pd.Series, index: pd.DatetimeIndex, frequency: str) -> np.ndarray:
     frame = pd.DataFrame({"ds": train.index, "y": train.values})
-    model = Prophet(
-        weekly_seasonality=frequency == "daily",
-        daily_seasonality=False,
-        yearly_seasonality=False,
-        seasonality_mode="additive",
-        changepoint_prior_scale=0.05,
-    )
-    model.fit(frame, seed=RANDOM_SEED, algorithm="LBFGS")
+    prophet_options = {
+        "weekly_seasonality": frequency == "daily",
+        "daily_seasonality": False,
+        "yearly_seasonality": False,
+        "seasonality_mode": "additive",
+        "changepoint_prior_scale": 0.05,
+    }
+    try:
+        model = Prophet(**prophet_options)
+        model.fit(
+            frame,
+            seed=RANDOM_SEED,
+            algorithm="LBFGS",
+            iter=1000,
+        )
+    except RuntimeError as first_error:
+        retry_options = {
+            **prophet_options,
+            "changepoint_prior_scale": 0.01,
+        }
+        retry = Prophet(**retry_options)
+        try:
+            retry.fit(
+                frame,
+                seed=RANDOM_SEED + 1,
+                algorithm="LBFGS",
+                iter=1000,
+            )
+            model = retry
+        except RuntimeError as retry_error:
+            raise RuntimeError(
+                "Prophet LBFGS optimization failed twice "
+                f"(first: {first_error}; retry: {retry_error})"
+            ) from retry_error
     future = pd.DataFrame({"ds": index})
     return np.asarray(model.predict(future)["yhat"], dtype=float)
 
@@ -303,8 +355,8 @@ MODEL_RUNNERS: dict[str, ModelRunner] = {
 
 
 def model_names_for_frequency(frequency: str) -> tuple[str, ...]:
-    if frequency not in {"daily", "weekly", "monthly"}:
-        raise ValueError("Frequency must be 'daily', 'weekly', or 'monthly'.")
+    if frequency not in {"daily", "weekly", "monthly", "quarterly", "yearly"}:
+        raise ValueError("Unsupported forecast frequency.")
     names = MODEL_NAMES + ("Croston SBA",)
     if frequency == "daily":
         names += ("Weekly Profile",)
@@ -354,7 +406,11 @@ def minimum_training_size(frequency: str) -> int:
         return WEEKLY_MIN_TRAIN
     if frequency == "monthly":
         return MONTHLY_MIN_TRAIN
-    raise ValueError("Frequency must be 'daily', 'weekly', or 'monthly'.")
+    if frequency == "quarterly":
+        return QUARTERLY_MIN_TRAIN
+    if frequency == "yearly":
+        return YEARLY_MIN_TRAIN
+    raise ValueError("Unsupported forecast frequency.")
 
 
 def rolling_origin_positions(
