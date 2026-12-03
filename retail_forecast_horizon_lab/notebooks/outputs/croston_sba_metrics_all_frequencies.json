@@ -1,0 +1,55 @@
+{
+  "model": "Croston SBA",
+  "train_share": 0.7,
+  "frequencies": [
+    {
+      "Frequency": "daily",
+      "MAE": 107.88641341581899,
+      "RMSE": 140.59309826911507,
+      "R2": -0.0011977858356717608,
+      "WAPE": 0.7894391572743613,
+      "WAPE-based accuracy": 0.21056084272563869,
+      "MAPE": 2.2300303627338454,
+      "MAPE-based accuracy": -1.2300303627338454,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Frequency": "weekly",
+      "MAE": 301.10330285008047,
+      "RMSE": 371.241865166208,
+      "R2": -0.01627268387694336,
+      "WAPE": 0.3160279790206018,
+      "WAPE-based accuracy": 0.6839720209793982,
+      "MAPE": 0.3819222058171542,
+      "MAPE-based accuracy": 0.6180777941828458,
+      "test periods": 31,
+      "MAPE periods": 31
+    },
+    {
+      "Frequency": "monthly",
+      "MAE": 410.1257447333237,
+      "RMSE": 477.6548743875772,
+      "R2": -0.1354982798372788,
+      "WAPE": 0.09735344958360304,
+      "WAPE-based accuracy": 0.902646550416397,
+      "MAPE": 0.09946053353947924,
+      "MAPE-based accuracy": 0.9005394664605207,
+      "test periods": 8,
+      "MAPE periods": 8
+    },
+    {
+      "Frequency": "quarterly",
+      "MAE": 551.4871856500013,
+      "RMSE": 551.4871856500013,
+      "R2": null,
+      "WAPE": 0.04371331528614468,
+      "WAPE-based accuracy": 0.9562866847138554,
+      "MAPE": 0.04371331528614468,
+      "MAPE-based accuracy": 0.9562866847138554,
+      "test periods": 1,
+      "MAPE periods": 1
+    }
+  ],
+  "status": []
+}

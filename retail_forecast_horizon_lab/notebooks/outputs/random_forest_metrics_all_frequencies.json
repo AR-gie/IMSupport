@@ -1,0 +1,55 @@
+{
+  "model": "Random Forest",
+  "train_share": 0.7,
+  "frequencies": [
+    {
+      "Frequency": "daily",
+      "MAE": 116.0986372781962,
+      "RMSE": 145.8698831591914,
+      "R2": -0.07776269563339833,
+      "WAPE": 0.849530607902869,
+      "WAPE-based accuracy": 0.15046939209713095,
+      "MAPE": 3.252277849032994,
+      "MAPE-based accuracy": -2.252277849032994,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Frequency": "weekly",
+      "MAE": 306.6968986175115,
+      "RMSE": 389.87443929795785,
+      "R2": -0.1208458467593978,
+      "WAPE": 0.3218988304828974,
+      "WAPE-based accuracy": 0.6781011695171026,
+      "MAPE": 0.40130734684479535,
+      "MAPE-based accuracy": 0.5986926531552046,
+      "test periods": 31,
+      "MAPE periods": 31
+    },
+    {
+      "Frequency": "monthly",
+      "MAE": 406.6679511904764,
+      "RMSE": 593.2273140622964,
+      "R2": -0.7514604336902684,
+      "WAPE": 0.09653265709820816,
+      "WAPE-based accuracy": 0.9034673429017919,
+      "MAPE": 0.1031872780542631,
+      "MAPE-based accuracy": 0.8968127219457369,
+      "test periods": 8,
+      "MAPE periods": 8
+    },
+    {
+      "Frequency": "quarterly",
+      "MAE": 342.76900000000023,
+      "RMSE": 342.76900000000023,
+      "R2": null,
+      "WAPE": 0.02716938807863033,
+      "WAPE-based accuracy": 0.9728306119213697,
+      "MAPE": 0.02716938807863033,
+      "MAPE-based accuracy": 0.9728306119213697,
+      "test periods": 1,
+      "MAPE periods": 1
+    }
+  ],
+  "status": []
+}

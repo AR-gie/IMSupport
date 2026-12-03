@@ -1,0 +1,15 @@
+{
+  "model": "Weekly Profile",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 107.51807682401672,
+  "RMSE": 139.09708995071117,
+  "R2": -0.013148714780346404,
+  "WAPE": 0.7924098544324301,
+  "WAPE-based accuracy": 0.20759014556756994,
+  "MAPE": 2.2421578077033617,
+  "MAPE-based accuracy": -1.2421578077033617,
+  "test periods": 219,
+  "MAPE periods": 164
+}

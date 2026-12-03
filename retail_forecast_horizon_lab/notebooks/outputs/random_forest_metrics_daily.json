@@ -1,0 +1,15 @@
+{
+  "model": "Random Forest",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 110.80744985009918,
+  "RMSE": 140.57778711821283,
+  "R2": -0.0348335841794305,
+  "WAPE": 0.8166525834484846,
+  "WAPE-based accuracy": 0.18334741655151543,
+  "MAPE": 2.7950207789027415,
+  "MAPE-based accuracy": -1.7950207789027415,
+  "test periods": 219,
+  "MAPE periods": 164
+}

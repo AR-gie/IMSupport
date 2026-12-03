@@ -1,0 +1,15 @@
+{
+  "model": "ARIMA",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 106.67646577710876,
+  "RMSE": 138.24429103880783,
+  "R2": -0.000763646058737466,
+  "WAPE": 0.786207168271473,
+  "WAPE-based accuracy": 0.21379283172852703,
+  "MAPE": 2.1967455107902976,
+  "MAPE-based accuracy": -1.1967455107902976,
+  "test periods": 219,
+  "MAPE periods": 164
+}

@@ -1,0 +1,15 @@
+{
+  "model": "SARIMA",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 108.90882247095331,
+  "RMSE": 139.70299684636956,
+  "R2": -0.02199449020079558,
+  "WAPE": 0.8026596709116195,
+  "WAPE-based accuracy": 0.1973403290883805,
+  "MAPE": 2.3238726759408723,
+  "MAPE-based accuracy": -1.3238726759408723,
+  "test periods": 219,
+  "MAPE periods": 164
+}

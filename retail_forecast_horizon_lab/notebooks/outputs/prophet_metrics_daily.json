@@ -1,0 +1,15 @@
+{
+  "model": "Prophet",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 107.52569973420268,
+  "RMSE": 139.16053397067796,
+  "R2": -0.014073146576681461,
+  "WAPE": 0.792466035395941,
+  "WAPE-based accuracy": 0.20753396460405904,
+  "MAPE": 2.239100357740614,
+  "MAPE-based accuracy": -1.2391003577406141,
+  "test periods": 219,
+  "MAPE periods": 164
+}

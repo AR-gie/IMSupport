@@ -1,0 +1,105 @@
+{
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "test_periods": 219,
+  "results": [
+    {
+      "Model": "ARIMA",
+      "MAE": 106.67646577710876,
+      "RMSE": 138.24429103880783,
+      "R2": -0.000763646058737466,
+      "WAPE": 0.786207168271473,
+      "WAPE-based accuracy": 0.21379283172852703,
+      "MAPE": 2.1967455107902976,
+      "MAPE-based accuracy": -1.1967455107902976,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Croston SBA",
+      "MAE": 106.90716496948862,
+      "RMSE": 138.31411525441627,
+      "R2": -0.0017748297089279497,
+      "WAPE": 0.7879074248129904,
+      "WAPE-based accuracy": 0.21209257518700964,
+      "MAPE": 2.227920744767186,
+      "MAPE-based accuracy": -1.2279207447671858,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Weekly Profile",
+      "MAE": 107.51807682401672,
+      "RMSE": 139.09708995071117,
+      "R2": -0.013148714780346404,
+      "WAPE": 0.7924098544324301,
+      "WAPE-based accuracy": 0.20759014556756994,
+      "MAPE": 2.2421578077033617,
+      "MAPE-based accuracy": -1.2421578077033617,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Prophet",
+      "MAE": 107.52569973420268,
+      "RMSE": 139.16053397067796,
+      "R2": -0.014073146576681461,
+      "WAPE": 0.792466035395941,
+      "WAPE-based accuracy": 0.20753396460405904,
+      "MAPE": 2.239100357740614,
+      "MAPE-based accuracy": -1.2391003577406141,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "SARIMA",
+      "MAE": 108.90882247095331,
+      "RMSE": 139.70299684636956,
+      "R2": -0.02199449020079558,
+      "WAPE": 0.8026596709116195,
+      "WAPE-based accuracy": 0.1973403290883805,
+      "MAPE": 2.3238726759408723,
+      "MAPE-based accuracy": -1.3238726759408723,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Random Forest",
+      "MAE": 110.80744985009918,
+      "RMSE": 140.57778711821283,
+      "R2": -0.0348335841794305,
+      "WAPE": 0.8166525834484846,
+      "WAPE-based accuracy": 0.18334741655151543,
+      "MAPE": 2.7950207789027415,
+      "MAPE-based accuracy": -1.7950207789027415,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Naive",
+      "MAE": 135.68493150684932,
+      "RMSE": 193.66801844874394,
+      "R2": -0.964051753555933,
+      "WAPE": 1.0,
+      "WAPE-based accuracy": 0.0,
+      "MAPE": 1.0,
+      "MAPE-based accuracy": 0.0,
+      "test periods": 219,
+      "MAPE periods": 164
+    },
+    {
+      "Model": "Seasonal Naive",
+      "MAE": 139.52511415525115,
+      "RMSE": 181.25687516483492,
+      "R2": -0.7203867400187864,
+      "WAPE": 1.0283022042739358,
+      "WAPE-based accuracy": -0.028302204273935816,
+      "MAPE": 2.9638550072718206,
+      "MAPE-based accuracy": -1.9638550072718206,
+      "test periods": 219,
+      "MAPE periods": 164
+    }
+  ],
+  "failures": []
+}

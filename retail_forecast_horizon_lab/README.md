@@ -4,10 +4,9 @@ An isolated Flask app for comparing the copied retail forecasting models at dail
 
 ## Run locally on Windows
 
-From PowerShell:
+From PowerShell, with the current directory set to this project folder:
 
 ```powershell
-cd C:\Users\cuadr\jupyter\notebooks\retail_forecast_horizon_lab
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -16,6 +15,51 @@ python app.py
 
 Open `http://127.0.0.1:5000`. The app binds to localhost only.
 Use Python 3.10 or newer.
+
+The app resolves its data and templates relative to `app.py`.
+
+To run a notebook, open `notebooks/` in VS Code, select the project's `.venv`
+Python kernel, and run cells from top to bottom. Notebook setup searches the
+project and its immediate parent workspace for the bundled data file.
+
+## Standalone notebooks
+
+The `notebooks` folder contains a [data exploration notebook](notebooks/data_exploration.ipynb),
+a [model comparison notebook](notebooks/model_comparison.ipynb), and one self-contained
+notebook per model:
+
+- [Naive](notebooks/01_naive.ipynb)
+- [Seasonal Naive](notebooks/02_seasonal_naive.ipynb)
+- [ARIMA](notebooks/03_arima.ipynb)
+- [SARIMA](notebooks/04_sarima.ipynb)
+- [Prophet](notebooks/05_prophet.ipynb)
+- [Random Forest](notebooks/06_random_forest.ipynb)
+- [Croston SBA](notebooks/07_croston_sba.ipynb)
+- [Weekly Profile](notebooks/08_weekly_profile.ipynb)
+
+Each model notebook and the model comparison notebook automatically evaluates daily,
+weekly, monthly, and quarterly data. Daily, weekly, and monthly use separate
+chronological 70% train / 30% test splits; quarterly uses the final quarter as its
+single test point and trains on the preceding seven quarters. In the individual
+model notebooks, Section 8 separates
+each frequency into its own labeled subsection and output cell; Section 10 renders
+holdout, history, and residual graphs as separate figures. Every test-period prediction
+and its metrics are shown; test actuals are used only after forecasting. Weekly Profile
+is daily-only and is marked not applicable for the other frequencies. Data exploration
+does not forecast. Prediction tables, metrics, and individual frequency graph files are
+written to `notebooks/outputs/`. This workflow is separate from the Flask app, whose
+rolling-origin backtest is unchanged.
+Quarterly training still falls below the eight-period reference minimum, and a
+single test point cannot provide a stable performance estimate.
+
+Line-by-line explanations, model descriptions, and a glossary/FAQ are in
+[`explainations/`](explainations/README.md).
+
+## Project documents
+
+- [Results report](documentation/results_report.docx) - all frequency metrics and individually labeled graphs.
+- [Process and model documentation](documentation/model_process_documentation.docx) - data preparation, model specifications, evaluation, and limitations.
+- [Thesis draft](documentation/thesis_draft.docx) - editable academic draft with author and institution placeholders.
 
 ## What can be tested
 
@@ -33,12 +77,12 @@ Use Python 3.10 or newer.
 
 For this project, dates with no records are treated as zero sales, as requested. This is explicit in the UI because the source data does not prove that every missing date was a true zero-sales day. Invalid dates and missing `units_sold` rows are excluded; negative units are excluded; exact duplicate source rows are removed.
 
-The copied source has 1,000 rows, 546 recorded dates, and a 727-day calendar span. The app therefore fills absent calendar dates with zero in daily mode. Monthly mode sums records by month and fills any absent month with zero.
+The copied source has 1,000 rows. After excluding one row with a missing or invalid `units_sold`, 999 rows across 545 recorded dates remain, spanning a 727-day daily calendar. The app therefore fills absent calendar dates with zero in daily mode. Monthly mode sums records by month and fills any absent month with zero.
 Weekly mode aggregates complete Monday-to-Sunday weeks, fills missing full weeks with zero, and excludes incomplete first or last weeks so partial weeks do not distort the test.
 
 ## Models and test design
 
-The copied model set is Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with a 7-day, 52-week, or 12-month seasonal period, Prophet, and a lag-feature Random Forest. Prophet uses a fixed random seed and LBFGS optimization so rolling folds are reproducible and avoid the intermittent Newton-optimizer failures observed in weekly testing. The new alternatives are:
+The copied model set is Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with 7-day, 52-week, 12-month, or 4-quarter seasonality where applicable, Prophet, and a lag-feature Random Forest. Prophet uses a fixed random seed and LBFGS optimization so rolling folds are reproducible and avoid the intermittent Newton-optimizer failures observed in weekly testing. The new alternatives are:
 
 - **Croston SBA:** an intermittent-demand baseline that smooths positive demand size and the interval between non-zero periods. Included for all supported frequencies.
 - **Weekly Profile (daily only):** forecasts each upcoming week's remaining total using the mean of the last four complete training weeks, then allocates it across future days using historical weekday weights.

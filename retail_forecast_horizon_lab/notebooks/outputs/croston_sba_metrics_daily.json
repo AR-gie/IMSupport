@@ -1,0 +1,15 @@
+{
+  "model": "Croston SBA",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 106.90716496948862,
+  "RMSE": 138.31411525441627,
+  "R2": -0.0017748297089279497,
+  "WAPE": 0.7879074248129904,
+  "WAPE-based accuracy": 0.21209257518700964,
+  "MAPE": 2.227920744767186,
+  "MAPE-based accuracy": -1.2279207447671858,
+  "test periods": 219,
+  "MAPE periods": 164
+}

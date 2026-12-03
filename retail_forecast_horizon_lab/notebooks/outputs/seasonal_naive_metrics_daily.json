@@ -1,0 +1,15 @@
+{
+  "model": "Seasonal Naive",
+  "frequency": "daily",
+  "train_share": 0.7,
+  "train_periods": 508,
+  "MAE": 139.52511415525115,
+  "RMSE": 181.25687516483492,
+  "R2": -0.7203867400187864,
+  "WAPE": 1.0283022042739358,
+  "WAPE-based accuracy": -0.028302204273935816,
+  "MAPE": 2.9638550072718206,
+  "MAPE-based accuracy": -1.9638550072718206,
+  "test periods": 219,
+  "MAPE periods": 164
+}

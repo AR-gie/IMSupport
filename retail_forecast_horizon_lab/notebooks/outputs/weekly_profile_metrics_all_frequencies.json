@@ -1,0 +1,35 @@
+{
+  "model": "Weekly Profile",
+  "train_share": 0.7,
+  "frequencies": [
+    {
+      "Frequency": "daily",
+      "MAE": 108.44363854717368,
+      "RMSE": 141.40753727261384,
+      "R2": -0.012831021556133138,
+      "WAPE": 0.793516550564036,
+      "WAPE-based accuracy": 0.20648344943596397,
+      "MAPE": 2.2377579360596127,
+      "MAPE-based accuracy": -1.2377579360596127,
+      "test periods": 219,
+      "MAPE periods": 164
+    }
+  ],
+  "status": [
+    {
+      "Frequency": "weekly",
+      "Status": "Not applicable",
+      "Details": "Weekly Profile allocates daily forecasts by weekday and is daily-only."
+    },
+    {
+      "Frequency": "monthly",
+      "Status": "Not applicable",
+      "Details": "Weekly Profile allocates daily forecasts by weekday and is daily-only."
+    },
+    {
+      "Frequency": "quarterly",
+      "Status": "Not applicable",
+      "Details": "Weekly Profile allocates daily forecasts by weekday and is daily-only."
+    }
+  ]
+}
