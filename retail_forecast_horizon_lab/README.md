@@ -47,10 +47,38 @@ holdout, history, and residual graphs as separate figures. Every test-period pre
 and its metrics are shown; test actuals are used only after forecasting. Weekly Profile
 is daily-only and is marked not applicable for the other frequencies. Data exploration
 does not forecast. Prediction tables, metrics, and individual frequency graph files are
-written to `notebooks/outputs/`. This workflow is separate from the Flask app, whose
-rolling-origin backtest is unchanged.
+written to `notebooks/outputs/`.
+
+The notebooks use one fixed chronological holdout per evaluated frequency. They do
+not use rolling test origins, walk-forward scoring, or refit a model after each test
+observation. Yearly data is prepared for exploration but is not included in the model
+comparisons because the source contains only two yearly periods. This notebook
+workflow is separate from the Flask app, whose interactive backtest uses rolling
+origins.
 Quarterly training still falls below the eight-period reference minimum, and a
 single test point cannot provide a stable performance estimate.
+
+## Packages used by the notebooks and app
+
+The package names below are the requirements-file names. Python's standard-library
+modules (`base64`, `collections`, `io`, `json`, `pathlib`, `secrets`, and `warnings`)
+are included with Python and do not need to be installed separately.
+
+| Package | Role in this project |
+|---|---|
+| `pandas` | Reads CSV files and represents rows as DataFrames and time series as indexed Series; parses dates, groups sales into calendar frequencies, and aligns train/test periods. |
+| `numpy` | Provides numeric arrays and calculations for forecast values, features, error metrics, and reproducible model inputs. |
+| `matplotlib` | Builds the notebook and app charts and saves the frequency-specific PNGs. |
+| `ipykernel` | Connects the project's Python environment to Jupyter notebooks in VS Code/Jupyter. |
+| `statsmodels` | Fits the ARIMA and SARIMA/SARIMAX statistical models using training data. |
+| `prophet` | Fits a date-based trend/seasonality model and predicts the requested dates. |
+| `scikit-learn` | Supplies `RandomForestRegressor`; notebook code imports it from the `sklearn` namespace. |
+| `Flask` | Serves the local browser interface in `app.py`; notebooks do not require Flask to forecast. |
+
+The shared notebook guide explains the import lines and their roles in more detail.
+The naive, seasonal-naive, Croston SBA, and Weekly Profile calculations are implemented
+directly with the shared Python, pandas, and NumPy tools; they do not use a separate
+forecasting package.
 
 Line-by-line explanations, model descriptions, and a glossary/FAQ are in
 [`explainations/`](explainations/README.md).
@@ -60,8 +88,9 @@ Line-by-line explanations, model descriptions, and a glossary/FAQ are in
 - [Results report](documentation/results_report.docx) - all frequency metrics and individually labeled graphs.
 - [Process and model documentation](documentation/model_process_documentation.docx) - data preparation, model specifications, evaluation, and limitations.
 - [Thesis draft](documentation/thesis_draft.docx) - editable academic draft with author and institution placeholders.
+- [Product-level inventory implementation plan](documentation/product_level_inventory_implementation_plan.md) - proposed data requirements, SKU forecasting, replenishment calculations, testing, and decisions needed before implementation.
 
-## What can be tested
+## What the Flask app can test
 
 - Daily horizons: any single lead from 1 to 60 days, or a sweep of leads 1 through 60.
 - Weekly horizons: any single lead from 1 to 12 weeks, or a sweep of leads 1 through 12.
@@ -69,6 +98,7 @@ Line-by-line explanations, model descriptions, and a glossary/FAQ are in
 - Quarterly horizons: any single lead from 1 to 8 quarters, or a sweep of leads 1 through 8.
 - Yearly horizons: any single lead from 1 to 10 years, or a sweep of leads 1 through 10.
 - Rolling-origin backtests: models forecast the selected horizon from multiple historical cutoffs. The forecast path is fixed at each cutoff; actuals inside that horizon are not revealed to the model.
+- A lead sweep forecasts the maximum supported horizon at each selected origin and reports scores for every lead using those same origins. This keeps lead-to-lead comparisons on a common test set; the maximum horizon determines how many origins have enough future actuals.
 - Leakage-safe auto-selection: the first half of the origins are used to learn which model had the lowest WAPE; later origins evaluate that choice. At each origin, the selector only uses prior forecasts whose target actuals are already known. The selected model can change by origin.
 - Results include aggregate MAE, RMSE, WAPE, WAPE-based accuracy, MAPE, MAPE-based accuracy, lead-by-lead scores, the latest test-origin chart, and CSV downloads.
 - CSV upload is optional. Uploaded data needs `date` and `units_sold` columns.
@@ -80,9 +110,9 @@ For this project, dates with no records are treated as zero sales, as requested.
 The copied source has 1,000 rows. After excluding one row with a missing or invalid `units_sold`, 999 rows across 545 recorded dates remain, spanning a 727-day daily calendar. The app therefore fills absent calendar dates with zero in daily mode. Monthly mode sums records by month and fills any absent month with zero.
 Weekly mode aggregates complete Monday-to-Sunday weeks, fills missing full weeks with zero, and excludes incomplete first or last weeks so partial weeks do not distort the test.
 
-## Models and test design
+## Flask app models and test design
 
-The copied model set is Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with 7-day, 52-week, 12-month, or 4-quarter seasonality where applicable, Prophet, and a lag-feature Random Forest. Prophet uses a fixed random seed and LBFGS optimization so rolling folds are reproducible and avoid the intermittent Newton-optimizer failures observed in weekly testing. The new alternatives are:
+The app's copied model set is Naive, Seasonal Naive, ARIMA(1,1,1), SARIMA(1,1,1) with 7-day, 52-week, 12-month, or 4-quarter seasonality where applicable, Prophet, and a lag-feature Random Forest. In the Flask app, Prophet uses a fixed random seed and LBFGS optimization so rolling-origin folds are reproducible and avoid the intermittent Newton-optimizer failures observed in weekly testing. The new alternatives are:
 
 - **Croston SBA:** an intermittent-demand baseline that smooths positive demand size and the interval between non-zero periods. Included for all supported frequencies.
 - **Weekly Profile (daily only):** forecasts each upcoming week's remaining total using the mean of the last four complete training weeks, then allocates it across future days using historical weekday weights.

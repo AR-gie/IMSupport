@@ -14,7 +14,10 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
 
 ### `_forest_features`, lines 2–19
 
-- **Line 1:** Import the scikit-learn forest estimator.
+- **Line 1:** Import `RandomForestRegressor` from scikit-learn's ensemble module.
+  scikit-learn is the installed package name; `sklearn` is its Python import
+  namespace. The estimator trains many decision trees and averages their
+  regression predictions.
 - **Line 2:** Define the feature builder for a history, target date, and frequency.
 - **Line 3:** Convert history values to a numeric array.
 - **Lines 4–11:** Build `lag_1`, `lag_2`, `lag_3`, a three-period mean, and sine/cosine
@@ -35,8 +38,11 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
   features using only earlier values and pair them with the current training
   target. This builds supervised examples without looking forward.
 - **Lines 35–41:** Configure 250 trees, a two-sample minimum leaf, all features,
-  fixed random state 42, and parallel jobs.
-- **Line 42:** Fit the forest to training features and targets.
+  fixed random state 42, and parallel jobs. `random_state` controls the
+  estimator's random choices so runs are repeatable; `n_jobs=-1` asks
+  scikit-learn to use available CPU cores.
+- **Line 42:** Fit the forest to training features and targets. pandas converts
+  the feature dictionaries into the tabular input accepted by scikit-learn.
 - **Lines 44–45:** Start recursive forecasting with the known training history and
   create the prediction list.
 - **Line 46:** Loop over the requested dates.
@@ -45,6 +51,12 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
 - **Lines 49–50:** Store the prediction and append it to history for the next
   forecast step.
 - **Line 51:** Return all predictions as a NumPy array.
+
+The division of package work is: pandas stores dated training values and creates
+the estimator's feature tables; NumPy calculates numeric lag/calendar features
+and standardizes the output array; scikit-learn trains and calls the random
+forest. The model is fitted once per frequency on the training split, not once
+per rolling test origin.
 
 The exact code-cell line count includes blank lines; consult the notebook's cell
 if line numbers shift after edits.

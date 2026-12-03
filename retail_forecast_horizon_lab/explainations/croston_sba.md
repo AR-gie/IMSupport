@@ -32,6 +32,12 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
   `(1 - alpha / 2) * smoothed_size / smoothed_interval`, floored at zero.
 - **Line 21:** Repeat that rate for the full test block.
 
+Croston SBA is implemented in the notebook rather than provided by a third-party
+forecasting package. pandas supplies the training Series; NumPy finds positive
+periods, stores the demand array, and repeats the final rate across the requested
+test dates. This function sees one training block and returns one fixed-rate
+forecast path.
+
 The model only sees training periods. The common workflow guide explains how
 predictions are aligned, evaluated, and saved.
 

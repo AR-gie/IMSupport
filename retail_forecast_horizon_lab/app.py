@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import io
 import secrets
+from collections import OrderedDict
 from pathlib import Path
 
 import matplotlib
@@ -21,7 +22,8 @@ from forecasting import auto_select_prior_only, prepare_series, run_backtest
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = ROOT / "data" / "retail-daily-sales.csv"
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
-RESULT_CACHE: dict[str, dict[str, str]] = {}
+MAX_CACHED_RESULTS = 32
+RESULT_CACHE: OrderedDict[str, dict[str, str]] = OrderedDict()
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES
@@ -31,6 +33,13 @@ def _format_percent(value: object) -> str:
     if pd.isna(value):
         return "n/a"
     return f"{float(value):.2%}"
+
+
+def _cache_result(run_id: str, run_data: dict[str, str]) -> None:
+    RESULT_CACHE[run_id] = run_data
+    RESULT_CACHE.move_to_end(run_id)
+    while len(RESULT_CACHE) > MAX_CACHED_RESULTS:
+        RESULT_CACHE.popitem(last=False)
 
 
 def _format_number(value: object) -> str:
@@ -369,11 +378,11 @@ def run():
     latest = result["latest_forecast"]
     selection = auto_select_prior_only(forecasts, metric="WAPE")
     run_id = secrets.token_urlsafe(12)
-    RESULT_CACHE[run_id] = {
+    _cache_result(run_id, {
         "metrics": summary.to_csv(index=False),
         "lead_metrics": by_lead.to_csv(index=False),
         "forecasts": forecasts.to_csv(index=False),
-    }
+    })
 
     n_periods = len(series)
     if frequency == "daily":
@@ -435,6 +444,7 @@ def download(run_id: str, kind: str):
     run_data = RESULT_CACHE.get(run_id)
     if run_data is None:
         abort(404)
+    RESULT_CACHE.move_to_end(run_id)
     return send_file(
         io.BytesIO(run_data[kind].encode("utf-8")),
         mimetype="text/csv",

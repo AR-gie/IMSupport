@@ -12,15 +12,25 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
 
 ## Model code cell 7 — line-by-line
 
-- **Line 1:** Import the statsmodels `ARIMA` implementation.
+- **Line 1:** Import `ARIMA` from the statsmodels time-series module. statsmodels
+  estimates the autoregressive, differencing, and moving-average terms from the
+  training values; this is the model-fitting library, not the data-cleaning
+  library.
 - **Line 2:** Define `forecast_arima`; receive train values, requested forecast
   dates, and frequency.
 - **Line 3:** Mark frequency unused because this fixed ARIMA specification does
   not use a seasonal period.
-- **Line 4:** Cast training values to float, construct ARIMA(1,1,1), and fit its
-  parameters using training data only.
-- **Line 5:** Forecast the number of dates requested and return the predictions
-  as a NumPy array.
+- **Line 4:** pandas provides the indexed training Series; `astype(float)` makes
+  its target numeric. `ARIMA(..., order=(1, 1, 1))` selects one autoregressive
+  term, one difference, and one moving-average term. `.fit()` estimates those
+  parameters from the training block only.
+- **Line 5:** statsmodels forecasts the requested number of steps. NumPy's
+  `asarray` turns the result into the numeric array format expected by the common
+  evaluator.
+
+The package roles are therefore: pandas for the time-indexed input, statsmodels
+for ARIMA estimation/forecasting, and NumPy for a consistent result shape. The
+shared `forecast_arima` cell does not use a rolling-origin loop.
 
 The shared runner validates length and finite values, clips negative forecasts to
 zero, and scores only after predictions are complete. See

@@ -1,3 +1,4 @@
+import io
 import sys
 import unittest
 from pathlib import Path
@@ -417,6 +418,178 @@ class HorizonForecastingTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Run available models", response.data)
         self.assertIn(b"Weekly (1-12 weeks)", response.data)
+
+    def test_sweep_runs_maximum_horizon_and_reports_every_lead(self):
+        import app as app_module
+
+        raw = pd.DataFrame({
+            "date": pd.date_range("2024-01-01", periods=120, freq="D"),
+            "units_sold": np.arange(1.0, 121.0),
+        })
+        original_cache = app_module.RESULT_CACHE.copy()
+        try:
+            with (
+                patch.object(app_module, "_read_input", return_value=(raw, "sample.csv")),
+                patch.object(
+                    app_module,
+                    "run_backtest",
+                    side_effect=lambda series, horizon, frequency, max_origins: run_backtest(
+                        series,
+                        horizon,
+                        frequency,
+                        max_origins,
+                        model_names=("Naive",),
+                    ),
+                ) as backtest,
+                patch.object(app_module, "_chart_data", return_value=""),
+            ):
+                response = app_module.app.test_client().post(
+                    "/run",
+                    data={
+                        "frequency": "daily",
+                        "mode": "sweep",
+                        "horizon": "1",
+                        "max_origins": "2",
+                    },
+                )
+
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(backtest.call_args.kwargs["horizon"], 60)
+            self.assertIn(b"all leads from 1 to 60 days", response.data)
+            self.assertIn(b"same rolling origins for every lead", response.data)
+            self.assertIn(b">60<", response.data)
+        finally:
+            app_module.RESULT_CACHE.clear()
+            app_module.RESULT_CACHE.update(original_cache)
+
+    def test_sweep_uses_frequency_specific_maximum_horizons(self):
+        import app as app_module
+
+        dates = pd.date_range("2020-01-01", "2025-12-31", freq="D")
+        raw = pd.DataFrame({
+            "date": dates,
+            "units_sold": np.ones(len(dates)),
+        })
+        horizon_limits = {
+            "daily": 60,
+            "weekly": 12,
+            "monthly": 24,
+            "quarterly": 8,
+            "yearly": 10,
+        }
+        summary = pd.DataFrame([{
+            "Model": "Naive",
+            "Forecast points": 1,
+            "Successful origins": 1,
+            "MAE": 1.0,
+            "RMSE": 1.0,
+            "WAPE": 1.0,
+            "WAPE-based accuracy": 0.0,
+            "MAPE": 1.0,
+            "MAPE-based accuracy": 0.0,
+        }])
+        lead_results = pd.DataFrame([{
+            "Model": "Naive",
+            "Lead": 1,
+            "Forecast points": 1,
+            "MAE": 1.0,
+            "WAPE": 1.0,
+            "WAPE-based accuracy": 0.0,
+            "MAPE": 1.0,
+        }])
+        empty_forecasts = pd.DataFrame(columns=[
+            "Model", "Origin date", "Target date", "Lead", "Actual", "Forecast",
+        ])
+        original_cache = app_module.RESULT_CACHE.copy()
+        try:
+            for frequency, maximum in horizon_limits.items():
+                with self.subTest(frequency=frequency):
+                    series = prepare_series(raw, frequency)
+                    result = {
+                        "summary": summary,
+                        "by_lead": lead_results,
+                        "forecasts": empty_forecasts,
+                        "latest_forecast": pd.DataFrame([{
+                            "Date": series.index[-1],
+                            "Actual": float(series.iloc[-1]),
+                        }]),
+                        "failures": [],
+                        "origins": [str(series.index[-1].date())],
+                    }
+                    with (
+                        patch.object(
+                            app_module,
+                            "_read_input",
+                            return_value=(raw, "sample.csv"),
+                        ),
+                        patch.object(
+                            app_module,
+                            "run_backtest",
+                            return_value=result,
+                        ) as backtest,
+                        patch.object(app_module, "_chart_data", return_value=""),
+                    ):
+                        response = app_module.app.test_client().post(
+                            "/run",
+                            data={
+                                "frequency": frequency,
+                                "mode": "sweep",
+                                "horizon": "1",
+                                "max_origins": "2",
+                            },
+                        )
+
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(backtest.call_args.kwargs["horizon"], maximum)
+        finally:
+            app_module.RESULT_CACHE.clear()
+            app_module.RESULT_CACHE.update(original_cache)
+
+    def test_invalid_csv_uploads_return_a_client_error(self):
+        import app as app_module
+
+        for content in (b"not,the,required,columns\n1,2,3,4\n", b"\xff"):
+            with self.subTest(content=content):
+                response = app_module.app.test_client().post(
+                    "/run",
+                    data={
+                        "frequency": "daily",
+                        "mode": "single",
+                        "horizon": "1",
+                        "max_origins": "2",
+                        "data_file": (io.BytesIO(content), "invalid.csv"),
+                    },
+                    content_type="multipart/form-data",
+                )
+
+                self.assertEqual(response.status_code, 400)
+                self.assertIn(b"Could not run the test", response.data)
+
+    def test_download_cache_is_bounded_and_serves_csv(self):
+        import app as app_module
+
+        original_cache = app_module.RESULT_CACHE.copy()
+        try:
+            app_module.RESULT_CACHE.clear()
+            app_module._cache_result("first", {"metrics": "Model,MAE\nNaive,1\n"})
+            response = app_module.app.test_client().get("/download/first/metrics")
+
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.mimetype, "text/csv")
+            self.assertIn(b"Model,MAE", response.data)
+
+            for position in range(app_module.MAX_CACHED_RESULTS):
+                app_module._cache_result(
+                    f"run-{position}",
+                    {"metrics": f"Model,MAE\nNaive,{position}\n"},
+                )
+
+            self.assertEqual(len(app_module.RESULT_CACHE), app_module.MAX_CACHED_RESULTS)
+            self.assertNotIn("first", app_module.RESULT_CACHE)
+            self.assertIn(f"run-{app_module.MAX_CACHED_RESULTS - 1}", app_module.RESULT_CACHE)
+        finally:
+            app_module.RESULT_CACHE.clear()
+            app_module.RESULT_CACHE.update(original_cache)
 
 
 if __name__ == "__main__":

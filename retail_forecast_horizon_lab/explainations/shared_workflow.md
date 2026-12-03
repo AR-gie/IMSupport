@@ -8,10 +8,47 @@ run forecasts.
 
 ## Code cell 1 — imports, configuration, and paths (52 lines)
 
-- **Lines 1–4:** Import JSON serialization, warning display, the `Sequence` typing
-  helper, and `Path` for operating-system-independent paths.
-- **Lines 6–9:** Import Matplotlib, NumPy, pandas, and Jupyter's `Markdown` and
-  `display` helpers. These support plots, arrays, tables, and section headings.
+- **Line 1 — `json`:** Python standard-library support for writing metric and
+  run-summary objects as JSON. It is not a third-party dependency.
+- **Line 2 — `warnings`:** Python standard-library warning controls. The notebook
+  uses it to visibly flag splits whose training history is below the project's
+  reference minimum, rather than silently presenting the result as well-supported.
+- **Line 3 — `Sequence`:** A standard-library typing interface used to describe
+  functions that accept an ordered sequence of feature values.
+- **Line 4 — `Path`:** Python's standard path API. It joins folder/file names
+  without hard-coding Windows or POSIX separators and is used to locate input data
+  and create output folders.
+- **Line 6 — `matplotlib.pyplot as plt`:** Matplotlib's state-based plotting
+  interface. `plt.subplots`, `ax.plot`, labels, legends, and `savefig` build and
+  write the time-series, forecast, and residual figures.
+- **Line 7 — `numpy as np`:** NumPy supplies numeric arrays and vector operations.
+  The notebooks use it to convert model results, calculate errors, build feature
+  values, and return predictions in a consistent numeric shape.
+- **Line 8 — `pandas as pd`:** pandas supplies DataFrames and indexed Series.
+  It reads the CSV, parses timestamps, aggregates sales by period, splits the
+  ordered series, aligns predictions to dates, and prepares tables for display
+  and export.
+- **Line 9 — `IPython.display`:** Jupyter's `Markdown` and `display` functions
+  render section headings, DataFrames, and plots as notebook output. They are
+  presentation helpers; they do not change the model or the split.
+
+These are the shared imports. The model-specific cells add libraries only where
+needed:
+
+### Package map
+
+| Import | What it does here |
+|---|---|
+| `statsmodels.tsa.arima.model.ARIMA` | Fits the non-seasonal ARIMA model to the training Series and produces its multi-step forecast. |
+| `statsmodels.tsa.statespace.sarimax.SARIMAX` | Fits the seasonal ARIMA model through statsmodels' state-space implementation; the notebook sets a seasonal period for each frequency. |
+| `prophet.Prophet` | Fits Prophet's trend and configured seasonal components from `ds` (dates) and `y` (training target), then returns `yhat` predictions. |
+| `sklearn.ensemble.RandomForestRegressor` | Fits an ensemble of decision-tree regressors to lag/calendar features. `sklearn` is the import namespace provided by the `scikit-learn` package. |
+
+Naive, Seasonal Naive, Croston SBA, and Weekly Profile are local Python functions.
+They use pandas/NumPy for data and numeric operations but do not import a separate
+modeling library. Flask is only used by the browser app, and `ipykernel` provides
+the Jupyter runtime; neither is an import in the notebook's forecasting cells.
+
 - **Lines 11–15:** Declare supported frequencies, use daily for the exploratory
   split/chart, select daily, weekly, monthly, and quarterly for model evaluation,
   choose a 70% training share, fix the random seed at 42, and reserve one test
@@ -32,6 +69,14 @@ run forecasts.
 
 The model runner always evaluates daily, weekly, monthly, and quarterly. `FREQUENCY`
 only changes the earlier exploratory split and chart; it does not limit model forecasts.
+The single chronological split is reused by each model for its frequency. No test
+origin is moved forward and no model is refit on newly revealed test actuals.
+
+`RANDOM_SEED = 42` is a shared configuration value, not a setting every model must
+consume. Random Forest uses it as `random_state`; Prophet passes it as the optimizer
+seed and uses 43 only for its explicit retry. The naive methods and the
+statsmodels models use deterministic procedures here, so adding a random-state
+parameter to them would not make their results more reproducible.
 
 ## Code cell 2 — notebook-local functions (121 lines)
 

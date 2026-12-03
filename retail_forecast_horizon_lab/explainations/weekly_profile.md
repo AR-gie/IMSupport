@@ -44,6 +44,12 @@ applicable.
   proportion to its normalized weekday weight.
 - **Line 51:** Return forecasts for the requested test dates.
 
+Weekly Profile is also implemented locally, not imported from a forecasting
+package. pandas groups the training Series into weeks and weekdays; NumPy
+normalizes weekday weights and stores numeric allocations. The future allocation
+uses the forecast dates and training history only. It does not update the profile
+with test actuals as the test period progresses.
+
 The function makes a full forecast for the test block; the future daily actuals
 are not used to re-estimate the week profile.
 

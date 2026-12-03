@@ -113,3 +113,23 @@ status details for any failures or not-applicable models.
 including Random Forest and Prophet's first optimization attempt. Prophet retries
 with seed 43 only if the first LBFGS optimization raises `RuntimeError`.
 
+## Why does every model not have `random_state`?
+
+`random_state` is an estimator option, not a requirement for every forecasting
+method. Random Forest uses it because tree construction involves randomized
+choices. Prophet accepts a seed for its optimizer. The Naive, Seasonal Naive,
+Croston SBA, and Weekly Profile functions use deterministic calculations, and
+the fixed statsmodels ARIMA/SARIMAX fits in these notebooks do not expose a
+`random_state` setting. Setting a seed where a method has no random operation
+would not change its behavior.
+
+## Which package does each model use?
+
+ARIMA and SARIMA use statsmodels; Prophet uses the Prophet package; Random Forest
+uses scikit-learn. The Naive, Seasonal Naive, Croston SBA, and Weekly Profile
+implementations are notebook-local functions built on pandas and NumPy. pandas
+handles tabular/time-series preparation, NumPy handles numeric arrays and
+calculations, and Matplotlib draws plots. See the shared workflow guide's
+[package map](shared_workflow.md#package-map)
+for import-by-import details.
+

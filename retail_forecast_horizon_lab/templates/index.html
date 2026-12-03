@@ -137,7 +137,7 @@
           <label for="mode">Evaluation mode</label>
           <select id="mode" name="mode">
             <option value="single" {% if mode == "single" %}selected{% endif %}>One chosen horizon</option>
-            <option value="sweep" {% if mode == "sweep" %}selected{% endif %}>Sweep every lead in the range</option>
+            <option value="sweep" {% if mode == "sweep" %}selected{% endif %}>Sweep every lead in the range (same origins)</option>
           </select>
         </div>
         <div>
@@ -169,6 +169,9 @@
     <h2>Backtest results</h2>
     <p>Source: <strong>{{ source_name }}</strong>. Frequency: {{ frequency }}. Horizon: {{ horizon_description }}. Series length: {{ n_periods }} periods. Rolling origins used: {{ origins|length }}.</p>
     <p class="muted">Missing calendar periods filled with zero: {{ missing_filled }}. Scores pool all successful origin/lead predictions through the selected horizon; they do not represent a probability of being right.</p>
+    {% if mode == "sweep" %}
+    <p class="footnote">Lead sweep uses the same rolling origins for every lead. The configured maximum horizon determines which origins have enough future actuals.</p>
+    {% endif %}
     {% if quarter_note %}
     <p><strong>Quarter view:</strong> the 3-month lead is included as one quarter; a 4-month horizon also reports the fourth month beyond that quarter.</p>
     {% endif %}

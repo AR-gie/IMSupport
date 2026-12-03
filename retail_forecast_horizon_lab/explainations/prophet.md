@@ -12,7 +12,9 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
 
 ## Model code cell 7 — line-by-line
 
-- **Line 1:** Import Prophet.
+- **Line 1:** Import the `Prophet` model class from the `prophet` package. Prophet
+  supplies the trend and seasonal forecasting model; pandas and NumPy remain
+  responsible for preparing and normalizing the input/output data.
 - **Line 2:** Define the local forecast function.
 - **Line 3:** Convert the training series to Prophet's required `ds` (date) and
   `y` (target) columns. Test values are not included.
@@ -28,6 +30,11 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
   containing both failure messages instead of silently returning a fallback.
 - **Line 38:** Create a prediction frame containing only the requested dates.
 - **Line 39:** Predict `yhat` for those dates and return numeric values.
+
+`Prophet.fit` is given only the training DataFrame (`ds` means datestamp and `y`
+means observed target). The `future` DataFrame contains dates but no actual test
+values. pandas builds both frames; Prophet estimates and predicts; NumPy converts
+the `yhat` Series to a plain numeric array for the shared evaluator.
 
 The common evaluation cell clips negative values, verifies the prediction shape,
 and computes metrics. See [Shared notebook workflow](shared_workflow.md).

@@ -6,6 +6,24 @@ This notebook follows the project's data-exploration workflow for its five
 frequencies and zero-filled target series. The repeated setup and helper lines
 are explained in the [shared workflow guide](shared_workflow.md).
 
+## Packages used in this notebook
+
+- **pandas (`pd`):** reads the CSV into a DataFrame, parses date and sales
+  columns, groups rows into daily/weekly/monthly/quarterly/yearly totals, and
+  creates the indexed Series used for summaries and charts.
+- **NumPy (`np`):** supplies numeric-array operations for summary calculations;
+  it does not fit a forecasting model in this notebook.
+- **Matplotlib (`plt`):** renders the frequency summary charts and saves PNG
+  images under `notebooks/outputs/`.
+- **IPython display (`Markdown`, `display`):** formats headings and DataFrames
+  in the notebook output so the analysis can be read in sections.
+- **Python standard library (`Path`, `json`, `warnings`):** locates project
+  files, writes structured results, and surfaces small-sample warnings. These
+  modules are included with Python and are not installed from `requirements.txt`.
+
+This is descriptive analysis only: there is no model package call, forecast fit,
+or rolling test-origin evaluation in this notebook.
+
 ## Code cells
 
 1. **Cell 1 — Setup, 47 lines:** Locate the bundled CSV, configure the selected

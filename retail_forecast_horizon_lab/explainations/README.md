@@ -24,8 +24,9 @@ Line numbers refer to lines inside an executable notebook cell, starting at 1.
 They do not refer to the serialized `.ipynb` JSON file. The eight individual model
 notebooks share their setup, data, split, evaluation, and output cells. The
 [shared workflow guide](shared_workflow.md) explains those repeated cells line by
-line; each model guide explains its unique model cell and any model-specific
-limitations. The two analysis notebooks have their own guides.
+line, including what each imported package contributes; each model guide explains
+its unique model cell, package-specific calls, and model-specific limitations. The
+two analysis notebooks have their own guides.
 
 For terminology, metric formulas, data assumptions, test-set behavior, warnings,
 and common troubleshooting questions, see

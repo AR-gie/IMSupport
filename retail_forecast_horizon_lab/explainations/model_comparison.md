@@ -22,7 +22,12 @@ reference minimum.
 ## Code cell 7 — all model implementations (216 lines)
 
 This cell contains the same local model code as the individual notebooks. It
-imports each model library where required and defines:
+imports each model library where required and defines. pandas/NumPy support the
+common data and numeric operations; the model-specific packages are statsmodels
+for ARIMA/SARIMAX, Prophet for trend/seasonal forecasts, and scikit-learn for
+Random Forest. The other four methods are implemented directly in Python with
+pandas/NumPy. See the [package map](shared_workflow.md#package-map)
+for import roles and the individual model guides for line-by-line details.
 
 - **Lines 1–3, `forecast_naive`:** Repeat the last training value. See
   [Naive](naive.md).
@@ -42,6 +47,11 @@ imports each model library where required and defines:
   rate. See [Croston SBA](croston_sba.md).
 - **Lines 166–216, `forecast_weekly_profile`:** Allocate an estimated weekly
   level over future weekdays; daily-only. See [Weekly Profile](weekly_profile.md).
+
+All model functions receive one training partition and its future test dates.
+The following loop makes one fit/prediction call for each applicable
+model-frequency pair; it does not create rolling origins or feed test actuals
+back into later predictions.
 
 ## Code cell 8 — run models for all four frequencies (93 lines)
 

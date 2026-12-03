@@ -25,6 +25,14 @@ The evaluation runs this model separately on daily, weekly, monthly, and quarter
   its seasonal pattern over longer forecast horizons without reading test actuals.
 - **Line 18:** Return all predictions as a numeric NumPy array.
 
+## Package roles in this model
+
+This model is implemented directly rather than imported from a forecasting
+library. pandas supplies the training Series and its numeric conversion;
+`tolist()` makes a mutable history so each generated prediction can be appended.
+NumPy's `asarray` converts the final list back to the consistent array format
+expected by the shared evaluator.
+
 For the common data preparation and evaluation cells, see
 [Shared notebook workflow](shared_workflow.md).
 
