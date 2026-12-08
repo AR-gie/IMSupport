@@ -207,6 +207,35 @@ and yearly 1/1. Quarterly training remains below the reference minimum of eight.
 The minimums are reference guidance, not a guarantee of accuracy. A short training
 history can still allow a simple model to run while making its score unstable.
 
+## Where the forecast variables are defined
+
+The individual model function usually does not read the CSV, create its split,
+or calculate scores. Those jobs are divided among shared cells and the model
+cell:
+
+| Variable(s) | Location | Role |
+|---|---|---|
+| `FREQUENCIES`, `FREQUENCY`, `FORECAST_FREQUENCIES` | Code cell 1, lines 11–13 | `FREQUENCIES` lists all supported aggregation labels; `FREQUENCY` selects only the exploratory series and chart; `FORECAST_FREQUENCIES` controls the model-evaluation loop (daily, weekly, monthly, quarterly). |
+| `TRAIN_SHARE`, `QUARTERLY_TEST_PERIODS` | Code cell 1, lines 14–15 | Set the usual chronological training fraction to 0.70 and the quarterly holdout size to one period. |
+| `RANDOM_SEED` | Code cell 1, line 16 | Shared value 42. Random Forest uses it as `random_state`; Prophet uses it as its first fit seed. It is not a parameter for every model. |
+| `*_SEASONAL_PERIOD` constants | Code cell 1, lines 17–21 | Define cycle lengths used by Seasonal Naive, SARIMA, and daily Random Forest features. The value 7 means seven observations at the selected frequency when used for seasonal cycles, not universally seven calendar days. |
+| `raw`, `cleaned`, `series` | Code cells 3–4 | `raw` is loaded from the CSV; `cleaned` is produced by `clean_sales_rows(raw)`; `series` is the prepared series for the exploratory `FREQUENCY`. |
+| `date`, `units_sold` | Source CSV and code cell 2's `prepare_series` | `date` provides the time axis and `units_sold` is the forecast target. `prepare_series` aggregates units at the selected frequency and returns a dated Series named `units_sold`. |
+| `evaluation_series` | Code cell 8, inside the frequency loop | A separate prepared target for the current `evaluation_frequency`; the model evaluation does not simply reuse the exploratory `series`. |
+| `evaluation_train`, `evaluation_test` | Code cell 8, inside the frequency loop | The single chronological split of `evaluation_series`. `evaluation_train` is supplied as the model's `train`; `evaluation_test.index` is supplied as the model's future `index`. The test values are retained for scoring but are not passed to the model function. |
+| `MODEL_NAME`, `MODEL_SLUG`, `IS_DAILY_ONLY` | Code cell 8, lines 1–3 | Identify the current model run and create a daily-only applicability gate for Weekly Profile. They do not alter any of the seven general model equations; the gate only skips Weekly Profile at non-daily frequencies. |
+| `train`, `index`, `frequency` | Parameters in each model function in code cell 7 | Local names inside that function. They correspond to `evaluation_train`, `evaluation_test.index`, and `evaluation_frequency` at the code cell 8 call site. A model may discard `frequency`; Prophet and Random Forest use it to configure features. |
+| `forecast_values` | Code cell 8, immediately after the model call | Raw one-dimensional model output converted to float NumPy values. The runner verifies its length and that all values are finite. |
+| `prediction` | Code cell 8, after validation | Dated pandas Series made from the forecast values, clipped below at zero and indexed by `evaluation_test.index`. This is the aligned forecast used for metrics and tables. |
+| `metrics`, `prediction_table` | Code cell 8, after `prediction` exists | `metrics` compares the forecast with `evaluation_test`; `prediction_table` displays actuals, predictions, and signed errors by date. They are evaluation outputs, not model inputs. |
+| `frequency_results`, `frequency_status` | Code cell 8 | Store successful per-frequency series/splits/forecasts/metrics and explicit failed or not-applicable status details. |
+
+This separation matters for variable tracing: for example, an individual model's
+`train` parameter is not the whole `series`; it is the `evaluation_train` slice
+created for one frequency by the fixed chronological split. Likewise, the
+function returns an unindexed NumPy vector; the shared runner creates the
+date-indexed `prediction` Series after validating the result.
+
 ## Code cells 7–11 — individual model notebook workflow
 
 The unique model definition is in **code cell 7**; see that notebook's guide.

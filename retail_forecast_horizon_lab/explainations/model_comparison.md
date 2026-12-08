@@ -10,6 +10,25 @@ The notebook does not use rolling test origins or reveal test actuals during pre
 [shared workflow guide](shared_workflow.md) explains the repeated data and split
 cells.
 
+## The seven general models
+
+The seven refers to the models registered for all four evaluation frequencies.
+Weekly Profile is an additional, eighth method in the code cell, but it is a
+daily-only profile-based method and is not one of those seven general models.
+
+| Model | What it forecasts | Key model variables/configuration | Detailed definition |
+|---|---|---|---|
+| Naive | Repeats the last training value at every future step. | `train.iloc[-1]`, `len(index)`; `frequency` is unused. | [Naive guide](naive.md) |
+| Seasonal Naive | Repeats the value from one seasonal cycle earlier. | `period` selected by `frequency`; `history` appends generated forecasts for horizons beyond one cycle. | [Seasonal Naive guide](seasonal_naive.md) |
+| ARIMA(1,1,1) | Forecasts the non-seasonal series after one difference using one AR and one MA term. | `order=(1,1,1)`, `fitted`, `steps=len(index)`; no seasonal order. | [ARIMA guide](arima.md) |
+| SARIMA | Forecasts with non-seasonal and seasonal AR/difference/MA terms. | `order=(1,1,1)`, `seasonal_order=(1,1,1,period)`, `period` selected by frequency. | [SARIMA guide](sarima.md) |
+| Prophet | Fits a date-based trend and configured additive weekly seasonality. | Training frame columns `ds`/`y`; `prophet_options`, `RANDOM_SEED`, future `ds`, output `yhat`. | [Prophet guide](prophet.md) |
+| Random Forest | Learns from prior-demand lags and cyclic calendar features, then forecasts recursively. | `feature_rows`, `targets`, `_forest_features`, `RANDOM_SEED`, recursive `history`. | [Random Forest guide](random_forest.md) |
+| Croston SBA | Estimates a constant intermittent-demand rate from smoothed positive sizes and intervals. | `alpha=0.1`, `smoothed_size`, `smoothed_interval`, SBA rate. | [Croston SBA guide](croston_sba.md) |
+
+The precise inputs and result variables shared by every model are in
+[Where the forecast variables are defined](shared_workflow.md#where-the-forecast-variables-are-defined).
+
 ## Code cells 1–6 — shared setup
 
 These include a 52-line setup, 121-line helpers, raw inspection, cleaning,
@@ -22,7 +41,8 @@ reference minimum.
 ## Code cell 7 — all model implementations (216 lines)
 
 This cell contains the same local model code as the individual notebooks. It
-imports each model library where required and defines. pandas/NumPy support the
+imports each model library where required and defines model functions.
+pandas/NumPy support the
 common data and numeric operations; the model-specific packages are statsmodels
 for ARIMA/SARIMAX, Prophet for trend/seasonal forecasts, and scikit-learn for
 Random Forest. The other four methods are implemented directly in Python with

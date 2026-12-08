@@ -28,6 +28,13 @@ line, including what each imported package contributes; each model guide explain
 its unique model cell, package-specific calls, and model-specific limitations. The
 two analysis notebooks have their own guides.
 
+The seven general models are Naive, Seasonal Naive, ARIMA, SARIMA, Prophet,
+Random Forest, and Croston SBA. Weekly Profile is documented separately as an
+additional daily-only model, not as one of the seven general models. Each general
+model guide now includes its mathematical or algorithmic definition, the exact
+variable names and their notebook locations, and the function's line-by-line flow.
+The [model comparison guide](model_comparison.md) summarizes all seven.
+
 For terminology, metric formulas, data assumptions, test-set behavior, warnings,
 and common troubleshooting questions, see
 [Questions and glossary](questions_and_glossary.md).

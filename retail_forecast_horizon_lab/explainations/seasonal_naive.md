@@ -8,22 +8,64 @@ Seasonal Naive predicts each period by copying the value one full seasonal cycle
 earlier. For a forecast longer than one cycle, it uses its own earlier forecast
 values to extend that repeating pattern.
 
+## Formal definition and variables
+
+Let \(m\) be the number of periods in one seasonal cycle. For the first cycle
+ahead, the forecast repeats the matching training value. For later cycles, it
+repeats the model's own forecast from \(m\) steps earlier:
+
+\[
+\hat{y}_{T+h} =
+\begin{cases}
+y_{T+h-m}, & 1 \le h \le m \\
+\hat{y}_{T+h-m}, & h > m
+\end{cases}
+\]
+
+The cycle length is selected by `frequency`: daily \(m=7\), weekly \(m=52\),
+monthly \(m=12\), quarterly \(m=4\), and yearly \(m=1\). These values are
+configured in code cell 1 as `DAILY_SEASONAL_PERIOD`,
+`WEEKLY_SEASONAL_PERIOD`, `MONTHLY_SEASONAL_PERIOD`,
+`QUARTERLY_SEASONAL_PERIOD`, and `YEARLY_SEASONAL_PERIOD`. The yearly value is
+defined, but yearly is not in `FORECAST_FREQUENCIES` and is not run by the model
+evaluation loop.
+
+| Variable | Meaning and where it comes from |
+|---|---|
+| `train` | Training Series passed by code cell 8 as `evaluation_train`; its values initialize the seasonal history. |
+| `index` | Future test dates passed as `evaluation_test.index`. The function iterates over it to create exactly that many forecasts; it does not use the individual date values. |
+| `frequency` | Selects the cycle length in the dictionary assigned to `period`. An unsupported value raises a `KeyError` rather than silently selecting a different cycle. |
+| `period` | The selected cycle length \(m\), in observations of the current aggregation frequency, not always days. |
+| `history` | A new Python list made from `train.astype(float)`. It begins with training values and is extended only with forecasts. |
+| `predictions` | A list that accumulates the returned forecasts in chronological order. |
+| `history[-period]` | The value from exactly one cycle earlier relative to the next position; it can be an original training value or an earlier prediction. |
+
+The function is in code cell 7, lines 1–18. `train`, `index`, and
+`frequency` are function inputs; the code cell 8 runner supplies the first and
+second from the fixed split and passes `evaluation_frequency` as the third.
+`prediction`, `metrics`, and `prediction_table` are created after the model
+returns in code cell 8; they are evaluation outputs, not model parameters. See
+the [shared variable flow](shared_workflow.md#where-the-forecast-variables-are-defined).
+
 The evaluation runs this model separately on daily, weekly, monthly, and quarterly data. Daily, weekly, and monthly use chronological 70/30 splits; quarterly uses seven training periods and one test period. The notebook separates each frequency's prediction table, metrics, and individual diagnostic graphs. Quarterly remains visibly flagged as limited.
 
 ## Model code cell 7 — line-by-line
 
-- **Lines 1–5:** Declare the function and its three inputs: training series,
-  forecast dates, and aggregation frequency.
-- **Lines 6–12:** Select the seasonal cycle length: 7 daily periods, 52 weekly,
-  12 monthly, 4 quarterly, or 1 yearly.
-- **Line 13:** Copy training values to a mutable list, preserving the original
-  series.
-- **Line 14:** Create an empty list for predictions.
-- **Line 15:** Iterate once for each forecast date.
-- **Line 16:** Copy the value exactly one cycle behind the current position.
-- **Line 17:** Append that prediction to history. This allows the method to repeat
-  its seasonal pattern over longer forecast horizons without reading test actuals.
-- **Line 18:** Return all predictions as a numeric NumPy array.
+- **Lines 1–5:** Declare the function and its inputs. The type hints specify a
+  pandas training Series, a pandas date index, a frequency string, and a NumPy
+  result array.
+- **Lines 6–12:** Map the frequency string to a cycle length. The seasonal
+  constants used here are defined in code cell 1.
+- **Line 13:** Copy training values to a new float list called `history`; the
+  source `train` Series is not mutated.
+- **Line 14:** Initialize `predictions`, the list that will be returned.
+- **Line 15:** Run once for each item in `index`; the loop variable is `_`
+  because the timestamp itself is not used.
+- **Line 16:** Read `history[-period]`, the latest available value from one full
+  cycle earlier, and append it to `predictions`.
+- **Line 17:** Append the new prediction to `history`. This is what allows
+  horizons longer than one cycle while keeping test actuals out of the model.
+- **Line 18:** Convert the list to a float NumPy array for the common runner.
 
 ## Package roles in this model
 

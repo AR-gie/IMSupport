@@ -8,28 +8,58 @@ Prophet fits a trend model to training dates and units, then predicts the reques
 test dates. This notebook disables yearly seasonality, enables weekly seasonality
 only for daily frequency, and uses an additive seasonality mode.
 
+## Model definition and variable map
+
+Prophet represents the target as a trend plus configured seasonal effects and
+an error term. With this notebook's additive mode, the active components are
+combined additively rather than scaled as percentages of the trend. Its default
+linear trend uses changepoints to allow slope changes; `changepoint_prior_scale`
+controls how readily those changes are allowed. The notebook does not add
+holidays, custom seasonalities, or external regressors.
+
+| Variable | Meaning and where it comes from |
+|---|---|
+| `train` | Training Series passed by code cell 8 as `evaluation_train`; Prophet never receives the holdout target. |
+| `index` | Future holdout `DatetimeIndex`, passed by code cell 8 as `evaluation_test.index`. Unlike ARIMA, Prophet uses the actual dates to make its future frame. |
+| `frequency` | Selects whether built-in weekly seasonality is enabled: it is true only when `frequency == "daily"`. |
+| `frame` | A DataFrame built from training values with Prophet-required columns: `ds` is the training date and `y` is observed units. |
+| `prophet_options` | Configuration dictionary: weekly seasonality conditional on daily data; daily and yearly seasonality off; additive mode; initial changepoint prior 0.05. |
+| `model` | First configured `Prophet` instance, fitted with `RANDOM_SEED`, LBFGS, and 1,000 iterations. `RANDOM_SEED` is defined in shared code cell 1 as 42. |
+| `first_error` | The first caught `RuntimeError`; used in the final error message if the retry also fails. |
+| `retry_options`, `retry` | A second configuration/instance used only after the first `.fit()` raises `RuntimeError`. It lowers the changepoint prior to 0.01 and uses seed 43. |
+| `future` | A DataFrame containing only future `ds` dates from `index`; it has no `y` column and therefore no actual test values. |
+| `model.predict(future)["yhat"]` | Prophet's point prediction column; converted to a float NumPy array for the common runner. |
+
+The definition is in code cell 7, lines 1–39. Code cell 8 creates the fixed
+training/test split and passes `evaluation_train` and `evaluation_test.index`.
+The shared configuration, splitting, and output variables are mapped in the
+[shared workflow guide](shared_workflow.md#where-the-forecast-variables-are-defined).
+
 The evaluation runs this model separately on daily, weekly, monthly, and quarterly data. Daily, weekly, and monthly use chronological 70/30 splits; quarterly uses seven training periods and one test period. The notebook separates each frequency's prediction table, metrics, and individual diagnostic graphs. Quarterly remains visibly flagged as limited.
 
 ## Model code cell 7 — line-by-line
 
-- **Line 1:** Import the `Prophet` model class from the `prophet` package. Prophet
-  supplies the trend and seasonal forecasting model; pandas and NumPy remain
-  responsible for preparing and normalizing the input/output data.
-- **Line 2:** Define the local forecast function.
-- **Line 3:** Convert the training series to Prophet's required `ds` (date) and
-  `y` (target) columns. Test values are not included.
-- **Lines 4–10:** Configure weekly seasonality only for daily data, disable daily
-  and yearly seasonality, choose additive seasonality, and set
-  `changepoint_prior_scale` to 0.05.
-- **Lines 11–18:** Attempt the initial model fit with seed 42, LBFGS optimization,
-  and 1,000 iterations.
-- **Lines 19–24:** If that fit raises `RuntimeError`, prepare a retry with a lower
-  changepoint prior of 0.01 and a different fixed seed (43).
-- **Lines 25–32:** Fit the retry and use it if successful.
-- **Lines 33–37:** If the retry also raises `RuntimeError`, raise a new error
-  containing both failure messages instead of silently returning a fallback.
-- **Line 38:** Create a prediction frame containing only the requested dates.
-- **Line 39:** Predict `yhat` for those dates and return numeric values.
+- **Line 1:** Import Prophet's estimator. pandas constructs the input frames and
+  NumPy normalizes the returned values; neither is the forecasting model.
+- **Line 2:** Declare the function inputs: training Series, requested future
+  dates, and frequency.
+- **Line 3:** Build `frame` with Prophet's required names: `ds` for dates and
+  `y` for training target values. No test actuals are copied here.
+- **Lines 4–10:** Build `prophet_options`. Weekly seasonality is enabled only
+  for daily data; daily and yearly are disabled for all frequencies; additive
+  mode and a 0.05 changepoint prior are selected.
+- **Lines 11–18:** Create `model` and make the first fit attempt. `seed`,
+  `algorithm`, and `iter` configure reproducibility/optimization; the target
+  data remains `frame`.
+- **Lines 19–24:** Catch only a `RuntimeError` from the first fit, remember it
+  as `first_error`, and create a retry with prior 0.01. Other exception types
+  are not hidden by this retry.
+- **Lines 25–32:** Fit `retry` using seed `RANDOM_SEED + 1`; if successful,
+  assign that fitted instance to `model`.
+- **Lines 33–37:** If the retry raises `RuntimeError`, raise a new error
+  containing both failures instead of returning a fabricated forecast.
+- **Line 38:** Create `future`, containing only `ds` values from `index`.
+- **Line 39:** Predict `yhat` for those future dates and return a numeric array.
 
 `Prophet.fit` is given only the training DataFrame (`ds` means datestamp and `y`
 means observed target). The `future` DataFrame contains dates but no actual test
